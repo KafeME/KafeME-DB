@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:41:57.060Z",
+  "updatedAt": "2026-12-24T16:59:18.971Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -307,6 +307,39 @@
           "midletClass": "GloftPANI",
           "sizeBytes": 337614,
           "sha256": "ca26d0743490615129f6e74e045e93d0a910ebbaa3145d3ee27cad1f0deeac91"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-the-sands-of-time",
+      "title": "Prince Of Persia: The Sands Of Time",
+      "subtitle": "Turn back the sand before it buries a kingdom.",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 3.9,
+      "ratingCount": 56,
+      "releaseYear": 2004,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Turn back the sand before it buries a kingdom.",
+      "accentColor": "#c78528",
+      "description": "The Prince accidentally unleashes the Sands of Time - a terrifying force that absorbs every living thing it touches, and turns them into horrifying Sand creatures. He now has to undo the catastrophe he created. His only companion is Farah a beautiful, mysterious young Indian princess. And he doesn’t trust her. But she may turn out to be an invaluable ally after all...",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia-the-sands-of-time.png",
+      "bannerUrl": "",
+      "screenshots": [],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/prince_of_persia_san_240x320_144353.jar",
+          "fileName": "prince_of_persia_san_240x320_144353.jar",
+          "version": "1.0.1",
+          "midletClass": "cMIDlet",
+          "sizeBytes": 201612,
+          "sha256": "2ef1721cc5e88b175dafdae84756186478270d14cc6a39d6d501c7907adc6a4e"
         }
       ]
     }
