@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T16:59:18.971Z",
+  "updatedAt": "2026-12-24T17:16:10.969Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -340,6 +340,41 @@
           "midletClass": "cMIDlet",
           "sizeBytes": 201612,
           "sha256": "2ef1721cc5e88b175dafdae84756186478270d14cc6a39d6d501c7907adc6a4e"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-warrior-within",
+      "title": "Prince Of Persia: Warrior Within",
+      "subtitle": "Defy Your Fate. Master Time.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.3,
+      "ratingCount": 45,
+      "releaseYear": 2004,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Defy Your Fate. Master Time.",
+      "accentColor": "#ebb359",
+      "description": "A few years after The Sands of Time, the Prince is back home. But by staying alive, he has changed his destiny, and the Empress of Time is hunting him down. The latter has set an evil army on his trail. The Prince embarks on a pirate ship for a mysterious and perilous voyage to defy his fate, going to the place where the Sands of Time were born and finding a way to travel through time and prevent them from being created. His quest leads him into ancient, accursed palaces that conceal the ancestral fears of the human race.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia-warrior-within.png",
+      "bannerUrl": "assets/banners/prince-of-persia-warrior-within.jpg",
+      "screenshots": [
+        "assets/banners/prince-of-persia-warrior-within.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/POPWW_Nokia6280_EN_100.jar",
+          "fileName": "POPWW_Nokia6280_EN_100.jar",
+          "version": "1.0.0",
+          "midletClass": "cMIDlet",
+          "sizeBytes": 226718,
+          "sha256": "1a20ee2fca2f98e43afc5500cfb4ecc433396fa7b7d9b39afbd4395e9b245275"
         }
       ]
     }
