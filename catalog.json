@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:56:34.953Z",
+  "updatedAt": "2026-12-24T08:57:57.803Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -155,7 +155,7 @@
       "featuredTag": "FAN FAVORITE",
       "featuredHeadline": "Two legends converge in Constantinople",
       "accentColor": "#4D6C7D",
-      "description": "Uncover the final revelations of the brotherhood. Navigate bustling bazaars, soaring minarets, and underground vaults with hookblade mobility and fast-paced platforming.",
+      "description": "Play as Ezio and Altaïr at two different times in Constantinople’s great history and uncover the ultimate secrets of the Assassins’ Brotherhood. Eliminate plenty of dangerous enemies thanks to a wide range of assassination moves and tricks. Recruit assassins, and send them on missions so that they can gain experience to help you throughout the game, and use Da Vinci’s legendary flying machine in thrilling top-down levels.",
       "whatsNew": "Original MIDP-2.0 description and dual orientation builds included.",
       "iconUrl": "assets/icons/assassins-creed-revelations.png",
       "bannerUrl": "assets/banners/assassins-creed-revelations.jpg",
