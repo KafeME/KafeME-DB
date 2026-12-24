@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:12:07.789Z",
+  "updatedAt": "2026-12-24T11:13:03.711Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -11,7 +11,7 @@
       "subtitle": "Stealth Action Across the Holy Land",
       "vendor": "Gameloft SA",
       "category": "Action",
-      "ageRating": "12+",
+      "ageRating": "17+",
       "rating": 4.8,
       "ratingCount": 1420,
       "releaseYear": 2008,
@@ -236,7 +236,7 @@
       "subtitle": "Find all diamonds",
       "vendor": "Gameloft SA",
       "category": "Puzzle",
-      "ageRating": "9+",
+      "ageRating": "12+",
       "rating": 4.8,
       "ratingCount": 500,
       "releaseYear": 2008,
