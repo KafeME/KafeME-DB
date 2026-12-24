@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T07:23:03.447Z",
+  "updatedAt": "2026-12-24T07:38:13.311Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -113,9 +113,9 @@
       "description": "Battle across historic Rome with refined combat combos, grappling hooks, and tactical stealth missions. Built to shine at full 60 FPS with KafeME’s shader and haptic enhancements.",
       "whatsNew": "Dual-resolution archive verified for instant launch.",
       "iconUrl": "assets/icons/assassins-creed-brotherhood.png",
-      "bannerUrl": "assets/banners/ac-hero.jpg",
+      "bannerUrl": "assets/banners/assassins-creed-brotherhood.jpg",
       "screenshots": [
-        "assets/banners/ac-hero.jpg"
+        "assets/banners/assassins-creed-brotherhood.jpg"
       ],
       "variants": [
         {
