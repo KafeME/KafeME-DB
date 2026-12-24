@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KafeME Store Admin — ROM Upload Portal</title>
+  <meta name="description" content="Upload J2ME .jar ROMs, extract manifest metadata and icons automatically, and publish directly to the KafeME-DB GitHub repository." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a84ff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div>
+          <h1 class="brand-title">KafeME Store Admin</h1>
+          <p class="brand-sub">KafeME/KafeME-DB ROM Publisher</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="conn-pill" id="connPill">
+          <span class="conn-dot"></span>
+          <span id="connLabel">Not connected</span>
+        </span>
+        <button type="button" class="btn ghost" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle dark/light theme">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="../index.html" id="viewStoreLink" class="btn secondary">View Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- GitHub Connection Card -->
+    <section class="card auth-card" id="authCard">
+      <div class="card-head">
+        <div>
+          <h2>GitHub Repository Connection</h2>
+          <p class="muted">Authenticate with a GitHub Personal Access Token (<code>contents: write</code>) to upload ROMs directly into <code>KafeME/KafeME-DB</code>. Tokens stay only in your browser.</p>
+        </div>
+        <button type="button" class="btn ghost small" id="toggleAuthBtn">Hide</button>
+      </div>
+      <div class="auth-body" id="authBody">
+        <div class="field-grid cols-4">
+          <label class="field">
+            <span>Owner</span>
+            <input type="text" id="ghOwner" value="KafeME" placeholder="KafeME" />
+          </label>
+          <label class="field">
+            <span>Repository</span>
+            <input type="text" id="ghRepo" value="KafeME-DB" placeholder="KafeME-DB" />
+          </label>
+          <label class="field">
+            <span>Branch</span>
+            <input type="text" id="ghBranch" value="main" placeholder="main" />
+          </label>
+          <label class="field">
+            <span>GitHub Token (PAT)</span>
+            <input type="password" id="ghToken" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+          </label>
+        </div>
+        <div class="auth-actions">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="rememberToken" />
+            <span>Remember token in this browser</span>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="disconnectBtn">Disconnect</button>
+            <button type="button" class="btn primary" id="connectBtn">Connect &amp; Load Catalog</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Workspace: Uploader + Preview -->
+    <div class="workspace-grid">
+      <!-- Left: Editor Form -->
+      <section class="card editor-card">
+        <div class="card-head">
+          <div>
+            <h2 id="editorHeading">Add New J2ME Game</h2>
+            <p class="muted">Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill manifest details &amp; extract the game icon.</p>
+          </div>
+          <button type="button" class="btn ghost small hidden" id="cancelEditBtn">New Game</button>
+        </div>
+
+        <!-- ROM Dropzones -->
+        <div class="dropzone-grid">
+          <div class="dropzone" id="dropPortrait" data-orientation="portrait">
+            <input type="file" id="filePortrait" accept=".jar" hidden />
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <strong>Portrait 240×320</strong>
+            <span class="dz-status" id="portraitStatus">Drop .jar or click to browse</span>
+          </div>
+
+          <div class="dropzone" id="dropLandscape" data-orientation="landscape">
+            <input type="file" id="fileLandscape" accept=".jar" hidden />
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2.5" />
+                <line x1="18" y1="12" x2="18.01" y2="12" />
+              </svg>
+            </div>
+            <strong>Landscape 320×240</strong>
+            <span class="dz-status" id="landscapeStatus">Drop .jar or click to browse</span>
+          </div>
+        </div>
+
+        <!-- Artwork Uploads -->
+        <div class="artwork-row">
+          <div class="artwork-box">
+            <img id="iconPreviewImg" class="icon-preview" src="" alt="Icon preview" />
+            <div>
+              <strong>App Icon</strong>
+              <p class="tiny muted">Auto-extracted from JAR or upload PNG</p>
+              <label class="btn secondary tiny-btn">
+                Choose Icon
+                <input type="file" id="customIconFile" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="artwork-box">
+            <img id="bannerPreviewImg" class="banner-preview" src="" alt="Banner preview" />
+            <div>
+              <strong>Hero Banner</strong>
+              <p class="tiny muted">16:9 art for Today spotlight card</p>
+              <label class="btn secondary tiny-btn">
+                Choose Banner
+                <input type="file" id="customBannerFile" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadata Form -->
+        <form id="gameForm" class="meta-form" autocomplete="off">
+          <div class="field-grid cols-2">
+            <label class="field">
+              <span>Game Title *</span>
+              <input type="text" id="fTitle" required placeholder="e.g. Assassin's Creed II" />
+            </label>
+            <label class="field">
+              <span>Game ID (slug) *</span>
+              <input type="text" id="fId" required placeholder="e.g. assassins-creed-ii" />
+            </label>
+          </div>
+
+          <div class="field-grid cols-2">
+            <label class="field">
+              <span>Subtitle</span>
+              <input type="text" id="fSubtitle" placeholder="Short App Store tagline" />
+            </label>
+            <label class="field">
+              <span>Vendor / Publisher</span>
+              <input type="text" id="fVendor" placeholder="e.g. Gameloft SA" />
+            </label>
+          </div>
+
+          <div class="field-grid cols-4">
+            <label class="field">
+              <span>Category</span>
+              <select id="fCategory">
+                <option value="Action">Action</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Stealth">Stealth</option>
+                <option value="Racing">Racing</option>
+                <option value="RPG">RPG</option>
+                <option value="Puzzle">Puzzle</option>
+                <option value="Arcade">Arcade</option>
+                <option value="Strategy">Strategy</option>
+                <option value="Sports">Sports</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Age Rating</span>
+              <select id="fAgeRating">
+                <option value="4+">4+</option>
+                <option value="9+">9+</option>
+                <option value="12+" selected>12+</option>
+                <option value="17+">17+</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Rating (0–5)</span>
+              <input type="number" id="fRating" min="1" max="5" step="0.1" value="4.8" />
+            </label>
+            <label class="field">
+              <span>Release Year</span>
+              <input type="number" id="fYear" min="1999" max="2030" value="2010" />
+            </label>
+          </div>
+
+          <div class="field-grid cols-3">
+            <label class="field">
+              <span>Rating Count</span>
+              <input type="number" id="fRatingCount" min="0" value="500" />
+            </label>
+            <label class="field">
+              <span>Language</span>
+              <input type="text" id="fLanguage" value="EN" maxlength="10" />
+            </label>
+            <label class="field">
+              <span>Accent Color</span>
+              <div class="color-input-wrap">
+                <input type="color" id="fAccent" value="#0a84ff" />
+                <input type="text" id="fAccentHex" value="#0a84ff" maxlength="7" />
+              </div>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="fDescription" rows="3" placeholder="Tell players what makes this J2ME classic great..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>What’s New / Release Notes</span>
+            <input type="text" id="fWhatsNew" placeholder="e.g. Verified dual-resolution build for KafeME." />
+          </label>
+
+          <div class="featured-box">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="fFeatured" />
+              <span><strong>Feature in “Today” Hero Carousel</strong></span>
+            </label>
+            <div class="field-grid cols-2" id="featuredFields">
+              <label class="field">
+                <span>Featured Tag</span>
+                <input type="text" id="fFeaturedTag" placeholder="EDITOR’S CHOICE" />
+              </label>
+              <label class="field">
+                <span>Featured Headline</span>
+                <input type="text" id="fFeaturedHeadline" placeholder="Strike from the shadows" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Extra Screenshots -->
+          <div class="screenshots-upload">
+            <div class="shots-head">
+              <span>Additional Screenshots</span>
+              <label class="btn secondary tiny-btn">
+                Add Images
+                <input type="file" id="screenshotsInput" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              </label>
+            </div>
+            <div class="shots-strip" id="shotsStrip"></div>
+          </div>
+
+          <!-- Upload Progress -->
+          <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="progress-text" id="progressText">Preparing upload…</p>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn ghost" id="exportJsonBtn">Export catalog.json</button>
+            <button type="submit" class="btn primary" id="publishBtn">Publish to KafeME-DB</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Live Apple App Store Preview -->
+      <aside class="preview-column">
+        <div class="card sticky-preview">
+          <div class="card-head compact">
+            <h2>Live Store Preview</h2>
+            <span class="tag-mono">App Store UI</span>
+          </div>
+
+          <div class="preview-hero-card">
+            <img id="prevBanner" class="prev-hero-bg" src="" alt="" />
+            <div class="prev-hero-scrim"></div>
+            <div class="prev-hero-top">
+              <span id="prevTag">FEATURED</span>
+              <h3 id="prevHeadline">Your Game Headline</h3>
+            </div>
+            <div class="prev-hero-footer">
+              <img id="prevHeroIcon" class="prev-icon" src="" alt="" />
+              <div class="prev-meta">
+                <strong id="prevTitle">Game Title</strong>
+                <span id="prevSub">Action · Vendor</span>
+              </div>
+              <span class="prev-get">GET</span>
+            </div>
+          </div>
+
+          <div class="preview-row-card">
+            <img id="prevRowIcon" class="prev-row-icon" src="" alt="" />
+            <div class="prev-row-meta">
+              <strong id="prevRowTitle">Game Title</strong>
+              <span id="prevRowSub">Short tagline</span>
+              <div class="prev-badges" id="prevBadges"></div>
+            </div>
+            <span class="prev-get blue">GET</span>
+          </div>
+
+          <div class="manifest-summary hidden" id="manifestSummary">
+            <h4>Detected JAR Metadata</h4>
+            <div id="manifestDetails"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Existing Catalog Table -->
+    <section class="card catalog-card">
+      <div class="card-head">
+        <div>
+          <h2>Published Catalog (<span id="catalogCount">0</span>)</h2>
+          <p class="muted">Live entries from <code>catalog.json</code>. Edit details, toggle featured spotlights, or remove entries.</p>
+        </div>
+        <button type="button" class="btn secondary small" id="refreshCatalogBtn">Refresh</button>
+      </div>
+      <div class="catalog-table-wrap">
+        <table class="catalog-table">
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Category</th>
+              <th>Editions</th>
+              <th>Rating</th>
+              <th>Status</th>
+              <th class="align-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

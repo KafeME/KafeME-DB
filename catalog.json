@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "storeName": "KafeME Store",
+  "repository": "KafeME/KafeME-DB",
+  "branch": "main",
+  "updatedAt": "2026-12-24T05:30:00Z",
+  "games": [
+    {
+      "id": "assassins-creed",
+      "title": "Assassin’s Creed",
+      "subtitle": "Stealth Action Across the Holy Land",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.8,
+      "ratingCount": 1420,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": true,
+      "featuredTag": "EDITOR’S CHOICE",
+      "featuredHeadline": "Return to the rooftops of Acre & Jerusalem",
+      "accentColor": "#C47A2B",
+      "description": "Leap across medieval skylines, master stealth takedowns, and uncover ancient conspiracies in this landmark side-scrolling J2ME action classic. Optimized for crisp pixel-perfect play on both 240×320 portrait and 320×240 landscape layouts.",
+      "whatsNew": "Verified dual-resolution package with clean manifest metadata for KafeME MIDP-2.0 engine.",
+      "iconUrl": "assets/icons/assassins-creed.png",
+      "bannerUrl": "assets/banners/ac-hero.jpg",
+      "screenshots": [
+        "assets/banners/ac-hero.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AssassinsCreed.jar",
+          "fileName": "AssassinsCreed.jar",
+          "version": "1.0.2",
+          "midletClass": "GLoftASCR",
+          "sizeBytes": 646417,
+          "sha256": "2f8cab7bf99d473aecf5efd7ee1c6474da98826e9a004a9615497370a630acb9"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AssassinsCreed.jar",
+          "fileName": "AssassinsCreed.jar",
+          "version": "1.0.1",
+          "midletClass": "GLoftASCR",
+          "sizeBytes": 385009,
+          "sha256": "74ce2e943e26ebbf53ac6fa7c059fc2f34df44a90e24f090e58ea2ae166e6200"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-ii",
+      "title": "Assassin’s Creed II",
+      "subtitle": "A Renaissance Tale of Vengeance",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.9,
+      "ratingCount": 1890,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": true,
+      "featuredTag": "SERIES SPOTLIGHT",
+      "featuredHeadline": "Strike from the shadows of Florence & Venice",
+      "accentColor": "#3A6FA8",
+      "description": "Step into the boots of Ezio Auditore across Renaissance Italy. Combine acrobatic rooftop chases, hidden blade combat, and daring escapes in one of the most celebrated mobile adventures ever released on Java.",
+      "whatsNew": "Includes verified portrait and landscape editions ready for one-tap install.",
+      "iconUrl": "assets/icons/assassins-creed-ii.png",
+      "bannerUrl": "assets/banners/renaissance.jpg",
+      "screenshots": [
+        "assets/banners/renaissance.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AssassinsCreedII.jar",
+          "fileName": "AssassinsCreedII.jar",
+          "version": "1.2.4",
+          "midletClass": "GloftASC2",
+          "sizeBytes": 1036990,
+          "sha256": "873615205b07f5b2e31ee29c37dd147080b3b1aa21715cc6868696d7c13f16e5"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AssassinsCreedII.jar",
+          "fileName": "AssassinsCreedII.jar",
+          "version": "1.2.5",
+          "midletClass": "GloftASC2",
+          "sizeBytes": 703792,
+          "sha256": "d6a8971bba719a326fafa76c545d0bda203bf52c3dfadd726f2fb944fd0a0583"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-brotherhood",
+      "title": "Assassin’s Creed Brotherhood",
+      "subtitle": "Lead the Order in Rome",
+      "vendor": "Gameloft SA",
+      "category": "Stealth",
+      "ageRating": "12+",
+      "rating": 4.7,
+      "ratingCount": 980,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "CLASSIC PICK",
+      "featuredHeadline": "Unite the Brotherhood against the Borgia",
+      "accentColor": "#8C3B3B",
+      "description": "Battle across historic Rome with refined combat combos, grappling hooks, and tactical stealth missions. Built to shine at full 60 FPS with KafeME’s shader and haptic enhancements.",
+      "whatsNew": "Dual-resolution archive verified for instant launch.",
+      "iconUrl": "assets/icons/assassins-creed-brotherhood.png",
+      "bannerUrl": "assets/banners/ac-hero.jpg",
+      "screenshots": [
+        "assets/banners/ac-hero.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AssassinsCreedBrotherhood.jar",
+          "fileName": "AssassinsCreedBrotherhood.jar",
+          "version": "1.1.6",
+          "midletClass": "GloftASBR",
+          "sizeBytes": 1254626,
+          "sha256": "6da6eb14deda76dd8d691daa7db96ff9c67eb1f650195a48430d371ac5c89859"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AssassinsCreedBrotherhood.jar",
+          "fileName": "AssassinsCreedBrotherhood.jar",
+          "version": "1.3.4",
+          "midletClass": "GloftASBR",
+          "sizeBytes": 1045900,
+          "sha256": "2a8f160fe4e8a12e3c75f0dff01456fdf6b8c157a4eebe96df218e9f61e116d0"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-revelations",
+      "title": "Assassin’s Creed Revelations",
+      "subtitle": "Uncover the Final Truth",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 4.8,
+      "ratingCount": 1150,
+      "releaseYear": 2011,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FAN FAVORITE",
+      "featuredHeadline": "Two legends converge in Constantinople",
+      "accentColor": "#4D6C7D",
+      "description": "Uncover the final revelations of the brotherhood. Navigate bustling bazaars, soaring minarets, and underground vaults with hookblade mobility and fast-paced platforming.",
+      "whatsNew": "Original MIDP-2.0 description and dual orientation builds included.",
+      "iconUrl": "assets/icons/assassins-creed-revelations.png",
+      "bannerUrl": "assets/banners/renaissance.jpg",
+      "screenshots": [
+        "assets/banners/renaissance.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AssassinsCreedRevelations.jar",
+          "fileName": "AssassinsCreedRevelations.jar",
+          "version": "1.0.6",
+          "midletClass": "GloftACRE",
+          "sizeBytes": 1634897,
+          "sha256": "5c77c52812f712bc26e516ef2fc4c694e8d3b45370f394159243cdf995619cc7"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AssassinsCreedRevelations.jar",
+          "fileName": "AssassinsCreedRevelations.jar",
+          "version": "1.1.4",
+          "midletClass": "GloftACRE",
+          "sizeBytes": 1110010,
+          "sha256": "ebfda249b47cf49ec0147c4afbaa158c563e7636dec9ad614e53b8e6e6a6e865"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-iii",
+      "title": "Assassin’s Creed III",
+      "subtitle": "Fight for Freedom on the Frontier",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.8,
+      "ratingCount": 1540,
+      "releaseYear": 2012,
+      "language": "EN",
+      "featured": true,
+      "featuredTag": "NOW FEATURED",
+      "featuredHeadline": "Brave colonial cities & wild frontiers",
+      "accentColor": "#3B665A",
+      "description": "Witness the birth of a nation in a sweeping Java action-platformer. Hunt through misty forests, infiltrate fortified towns, and duel redcoat commanders with crisp responsive controls.",
+      "whatsNew": "High-resolution 96×96 icon extracted from the landscape edition.",
+      "iconUrl": "assets/icons/assassins-creed-iii.png",
+      "bannerUrl": "assets/banners/frontier.jpg",
+      "screenshots": [
+        "assets/banners/frontier.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AssassinsCreedIII.jar",
+          "fileName": "AssassinsCreedIII.jar",
+          "version": "1.0.1",
+          "midletClass": "GloftASC3",
+          "sizeBytes": 1714046,
+          "sha256": "9a4094b44c40310b3468f26fda1e5a491187201131554c7fb714c10b606ac024"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AssassinsCreedIII.jar",
+          "fileName": "AssassinsCreedIII.jar",
+          "version": "1.0.1",
+          "midletClass": "GloftASC3",
+          "sizeBytes": 1350276,
+          "sha256": "8b0b1788b8bfcef6b11860e27c033533b03d906d02300c8f2efbf891a1d41c9b"
+        }
+      ]
+    }
+  ]
+}
