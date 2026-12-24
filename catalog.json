@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T17:16:10.969Z",
+  "updatedAt": "2026-12-24T17:17:31.769Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -328,8 +328,10 @@
       "description": "The Prince accidentally unleashes the Sands of Time - a terrifying force that absorbs every living thing it touches, and turns them into horrifying Sand creatures. He now has to undo the catastrophe he created. His only companion is Farah a beautiful, mysterious young Indian princess. And he doesn’t trust her. But she may turn out to be an invaluable ally after all...",
       "whatsNew": "",
       "iconUrl": "assets/icons/prince-of-persia-the-sands-of-time.png",
-      "bannerUrl": "",
-      "screenshots": [],
+      "bannerUrl": "assets/banners/prince-of-persia-the-sands-of-time.jpg",
+      "screenshots": [
+        "assets/banners/prince-of-persia-the-sands-of-time.jpg"
+      ],
       "variants": [
         {
           "resolution": "240x320",
