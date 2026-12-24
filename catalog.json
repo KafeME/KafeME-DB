@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T06:58:27.769Z",
+  "updatedAt": "2026-12-24T07:23:03.447Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -68,9 +68,9 @@
       "description": "Step into the boots of Ezio Auditore across Renaissance Italy. Combine acrobatic rooftop chases, hidden blade combat, and daring escapes in one of the most celebrated mobile adventures ever released on Java.",
       "whatsNew": "Includes verified portrait and landscape editions ready for one-tap install.",
       "iconUrl": "assets/icons/assassins-creed-ii.png",
-      "bannerUrl": "assets/banners/renaissance.jpg",
+      "bannerUrl": "assets/banners/assassins-creed-ii.jpg",
       "screenshots": [
-        "assets/banners/renaissance.jpg"
+        "assets/banners/assassins-creed-ii.jpg"
       ],
       "variants": [
         {
