@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:54:13.072Z",
+  "updatedAt": "2026-12-24T08:56:34.953Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -110,7 +110,7 @@
       "featuredTag": "CLASSIC PICK",
       "featuredHeadline": "Unite the Brotherhood against the Borgia",
       "accentColor": "#8C3B3B",
-      "description": "Battle across historic Rome with refined combat combos, grappling hooks, and tactical stealth missions. Built to shine at full 60 FPS with KafeME’s shader and haptic enhancements.",
+      "description": "Live and breathe as Ezio, a legendary Master Assassin, in his enduring struggle against the powerful Templar Order. He must journey into Italy’s greatest city, Rome - the center of power, greed and corruption - to strike at the heart of the enemy. Defeating the corrupt tyrants entrenched there will require not only strength, but leadership, as Ezio commands an entire Brotherhood who will rally to his side. Only by working together can the Assassins defeat their mortal enemies. It’s time to join the Brotherhood.",
       "whatsNew": "Dual-resolution archive verified for instant launch.",
       "iconUrl": "assets/icons/assassins-creed-brotherhood.png",
       "bannerUrl": "assets/banners/assassins-creed-brotherhood.jpg",
