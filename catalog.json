@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:57:57.803Z",
+  "updatedAt": "2026-12-24T08:59:04.156Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -244,7 +244,7 @@
       "featured": true,
       "featuredTag": "EDITOR'S CHOICE",
       "featuredHeadline": "Cultist Classic",
-      "accentColor": "#0a84ff",
+      "accentColor": "#cb47ff",
       "description": "Cuddle up to the Diamond Rush quest, an adventure game mixing action and puzzle-solving, and enjoy many playing hours!",
       "whatsNew": "",
       "iconUrl": "assets/icons/diamond-rush.png",
