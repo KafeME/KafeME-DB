@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T07:45:57.381Z",
+  "updatedAt": "2026-12-24T07:49:41.054Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -158,9 +158,9 @@
       "description": "Uncover the final revelations of the brotherhood. Navigate bustling bazaars, soaring minarets, and underground vaults with hookblade mobility and fast-paced platforming.",
       "whatsNew": "Original MIDP-2.0 description and dual orientation builds included.",
       "iconUrl": "assets/icons/assassins-creed-revelations.png",
-      "bannerUrl": "assets/banners/renaissance.jpg",
+      "bannerUrl": "assets/banners/assassins-creed-revelations.jpg",
       "screenshots": [
-        "assets/banners/renaissance.jpg"
+        "assets/banners/assassins-creed-revelations.jpg"
       ],
       "variants": [
         {
