@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:51:17.891Z",
+  "updatedAt": "2026-12-24T08:54:13.072Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -65,7 +65,7 @@
       "featuredTag": "SERIES SPOTLIGHT",
       "featuredHeadline": "Strike from the shadows of Florence & Venice",
       "accentColor": "#3A6FA8",
-      "description": "Step into the boots of Ezio Auditore across Renaissance Italy. Combine acrobatic rooftop chases, hidden blade combat, and daring escapes in one of the most celebrated mobile adventures ever released on Java.",
+      "description": "Renaissance Italy, 1486. Ezio, the son of Florentine nobles, seeks vengeance for his family name that has been tainted by the powerful and corrupted families of Italy. Assassin's Creed II is an epic story of family, vengeance and conspiracy set in the pristine, yet brutal, backdrop of Renaissance Italy. This sequel retains the core gameplay experience that made the first opus a resounding success and features new experiences that will surprise and challenge players. Play Ezio, an assassin in this epic action / adventure game set in Renaissance Italy. Use assassin skills & tricks to get your revenge.",
       "whatsNew": "Includes verified portrait and landscape editions ready for one-tap install.",
       "iconUrl": "assets/icons/assassins-creed-ii.png",
       "bannerUrl": "assets/banners/assassins-creed-ii.jpg",
