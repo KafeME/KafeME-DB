@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T07:49:41.054Z",
+  "updatedAt": "2026-12-24T08:05:44.101Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -227,6 +227,41 @@
           "midletClass": "GloftASC3",
           "sizeBytes": 1350276,
           "sha256": "8b0b1788b8bfcef6b11860e27c033533b03d906d02300c8f2efbf891a1d41c9b"
+        }
+      ]
+    },
+    {
+      "id": "diamond-rush",
+      "title": "Diamond Rush",
+      "subtitle": "Find all diamonds",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": true,
+      "featuredTag": "EDITOR'S CHOICE",
+      "featuredHeadline": "Cultist Classic",
+      "accentColor": "#0a84ff",
+      "description": "Embark on the quest to find  hidden crystals in three different regions of Angkor Wat, Bavaria, and Tibet.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/diamond-rush.png",
+      "bannerUrl": "assets/banners/diamond-rush.png",
+      "screenshots": [
+        "assets/banners/diamond-rush.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/DiamondRush_Nokia_E50_EN_IGP_101.jar",
+          "fileName": "DiamondRush_Nokia_E50_EN_IGP_101.jar",
+          "version": "1.0.1",
+          "midletClass": "GloftDIRU",
+          "sizeBytes": 400635,
+          "sha256": "a50556f1e0230bf5f75e9a5506c53f2e4f629c2b42146e0e9ae0b986a846a5d2"
         }
       ]
     }
