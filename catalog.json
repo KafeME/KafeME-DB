@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:05:44.101Z",
+  "updatedAt": "2026-12-24T08:15:37.064Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -235,7 +235,7 @@
       "title": "Diamond Rush",
       "subtitle": "Find all diamonds",
       "vendor": "Gameloft SA",
-      "category": "Action",
+      "category": "Puzzle",
       "ageRating": "12+",
       "rating": 4.8,
       "ratingCount": 500,
