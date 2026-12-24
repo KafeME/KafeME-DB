@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:46:51.639Z",
+  "updatedAt": "2026-12-24T08:51:17.891Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -20,7 +20,7 @@
       "featuredTag": "EDITOR’S CHOICE",
       "featuredHeadline": "Return to the rooftops of Acre & Jerusalem",
       "accentColor": "#C47A2B",
-      "description": "Leap across medieval skylines, master stealth takedowns, and uncover ancient conspiracies in this landmark side-scrolling J2ME action classic. Optimized for crisp pixel-perfect play on both 240×320 portrait and 320×240 landscape layouts.",
+      "description": "Jerusalem, 1191 A.D. The Third Crusade is tearing the Holy Land apart. You play Altair, a disgraced Master Assassin, sent to kill eight men (both Saracens and Crusaders) in order to end the Third Crusade. Along the way, you discover that the men share a dark secret - one that threatens not only the Holy Land - but the entire world. Assassin’s Creed is the new franchise that redefines the action/adventure genre with an innovative, rich gameplay that provides a well-balanced mix of stealth, chaotic action and riddle-solving exploration in the midst of 4 vivid, responsive environments.",
       "whatsNew": "Verified dual-resolution package with clean manifest metadata for KafeME MIDP-2.0 engine.",
       "iconUrl": "assets/icons/assassins-creed.png",
       "bannerUrl": "assets/banners/assassins-creed.jpg",
