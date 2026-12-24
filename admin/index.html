@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KafeME Store Admin — ROM Upload Portal</title>
-  <meta name="description" content="Upload J2ME .jar ROMs, extract manifest metadata and icons automatically, and publish directly to the KafeME-DB GitHub repository." />
+  <meta name="description" content="Upload single or bulk J2ME .jar ROMs, bulk edit catalog metadata, and publish directly to the KafeME-DB GitHub repository." />
+  <meta name="theme-color" content="#0f1014" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a84ff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,34 +17,34 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">K</div>
-        <div>
-          <h1 class="brand-title">KafeME Store Admin</h1>
-          <p class="brand-sub">KafeME/KafeME-DB ROM Publisher</p>
+        <div class="brand-text">
+          <h1 class="brand-title">KafeME Admin</h1>
+          <p class="brand-sub">KafeME/KafeME-DB Publisher</p>
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="conn-pill" id="connPill">
+        <span class="conn-pill" id="connPill" title="GitHub connection status">
           <span class="conn-dot"></span>
-          <span id="connLabel">Not connected</span>
+          <span id="connLabel">Offline</span>
         </span>
-        <button type="button" class="btn ghost" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle dark/light theme">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="btn ghost icon-btn" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle dark/light theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
-        <a href="../index.html" id="viewStoreLink" class="btn secondary">View Store</a>
+        <a href="../index.html" id="viewStoreLink" class="btn secondary small-mobile">Store</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- GitHub Connection Card -->
+    <!-- GitHub Connection Card (auto-collapses after connecting for a clean mobile workspace) -->
     <section class="card auth-card" id="authCard">
-      <div class="card-head">
-        <div>
-          <h2>GitHub Repository Connection</h2>
-          <p class="muted">Authenticate with a GitHub Personal Access Token (<code>contents: write</code>) to upload ROMs directly into <code>KafeME/KafeME-DB</code>. Tokens stay only in your browser.</p>
+      <div class="card-head compact-head">
+        <div class="card-head-text">
+          <h2>GitHub Connection</h2>
+          <p class="muted">Token needs <code>Contents: Read and write</code> on <code>KafeME/KafeME-DB</code>.</p>
         </div>
         <button type="button" class="btn ghost small" id="toggleAuthBtn">Hide</button>
       </div>
@@ -73,25 +74,53 @@
           </label>
           <div class="btn-row">
             <button type="button" class="btn ghost" id="disconnectBtn">Disconnect</button>
-            <button type="button" class="btn primary" id="connectBtn">Connect &amp; Load Catalog</button>
+            <button type="button" class="btn primary" id="connectBtn">Connect</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Primary Workspace: Uploader + Preview -->
-    <div class="workspace-grid">
-      <!-- Left: Editor Form -->
+    <!-- Mode Switcher Tabs (single, bulk upload, catalog/bulk edit) -->
+    <nav class="mode-tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="mode-tab active" data-mode="single" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+        <span>Single Game</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="bulk" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Bulk Upload</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="catalog" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="4" rx="1" />
+          <rect x="3" y="10" width="18" height="4" rx="1" />
+          <rect x="3" y="16" width="18" height="4" rx="1" />
+        </svg>
+        <span>Catalog<span class="hide-mobile"> &amp; Bulk Edit</span> <span class="tab-badge" id="tabCatalogCount">0</span></span>
+      </button>
+    </nav>
+
+    <!-- ================================================================
+         MODE 1: Single Game Uploader / Editor + Live Preview
+         ================================================================ -->
+    <div class="workspace-grid" id="singleSection">
       <section class="card editor-card">
         <div class="card-head">
-          <div>
+          <div class="card-head-text">
             <h2 id="editorHeading">Add New J2ME Game</h2>
-            <p class="muted">Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill manifest details &amp; extract the game icon.</p>
+            <p class="muted">Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill metadata &amp; extract the icon.</p>
           </div>
           <button type="button" class="btn ghost small hidden" id="cancelEditBtn">New Game</button>
         </div>
 
-        <!-- ROM Dropzones -->
         <div class="dropzone-grid">
           <div class="dropzone" id="dropPortrait" data-orientation="portrait">
             <input type="file" id="filePortrait" accept=".jar" hidden />
@@ -102,7 +131,7 @@
               </svg>
             </div>
             <strong>Portrait 240×320</strong>
-            <span class="dz-status" id="portraitStatus">Drop .jar or click to browse</span>
+            <span class="dz-status" id="portraitStatus">Tap or drop .jar</span>
           </div>
 
           <div class="dropzone" id="dropLandscape" data-orientation="landscape">
@@ -114,17 +143,16 @@
               </svg>
             </div>
             <strong>Landscape 320×240</strong>
-            <span class="dz-status" id="landscapeStatus">Drop .jar or click to browse</span>
+            <span class="dz-status" id="landscapeStatus">Tap or drop .jar</span>
           </div>
         </div>
 
-        <!-- Artwork Uploads -->
         <div class="artwork-row">
           <div class="artwork-box">
             <img id="iconPreviewImg" class="icon-preview" src="" alt="Icon preview" />
-            <div>
+            <div class="artwork-meta">
               <strong>App Icon</strong>
-              <p class="tiny muted">Auto-extracted from JAR or upload PNG</p>
+              <p class="tiny muted">Auto-extracted or custom PNG</p>
               <label class="btn secondary tiny-btn">
                 Choose Icon
                 <input type="file" id="customIconFile" accept="image/png,image/jpeg,image/webp" hidden />
@@ -134,9 +162,9 @@
 
           <div class="artwork-box">
             <img id="bannerPreviewImg" class="banner-preview" src="" alt="Banner preview" />
-            <div>
+            <div class="artwork-meta">
               <strong>Hero Banner</strong>
-              <p class="tiny muted">16:9 art for Today spotlight card</p>
+              <p class="tiny muted">16:9 art for Today spotlight</p>
               <label class="btn secondary tiny-btn">
                 Choose Banner
                 <input type="file" id="customBannerFile" accept="image/png,image/jpeg,image/webp" hidden />
@@ -145,7 +173,6 @@
           </div>
         </div>
 
-        <!-- Metadata Form -->
         <form id="gameForm" class="meta-form" autocomplete="off">
           <div class="field-grid cols-2">
             <label class="field">
@@ -194,7 +221,7 @@
               </select>
             </label>
             <label class="field">
-              <span>Rating (0–5)</span>
+              <span>Rating (1–5)</span>
               <input type="number" id="fRating" min="1" max="5" step="0.1" value="4.8" />
             </label>
             <label class="field">
@@ -248,7 +275,6 @@
             </div>
           </div>
 
-          <!-- Extra Screenshots -->
           <div class="screenshots-upload">
             <div class="shots-head">
               <span>Additional Screenshots</span>
@@ -260,7 +286,6 @@
             <div class="shots-strip" id="shotsStrip"></div>
           </div>
 
-          <!-- Upload Progress -->
           <div class="progress-wrap hidden" id="progressWrap">
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             <p class="progress-text" id="progressText">Preparing upload…</p>
@@ -273,7 +298,6 @@
         </form>
       </section>
 
-      <!-- Right: Live Apple App Store Preview -->
       <aside class="preview-column">
         <div class="card sticky-preview">
           <div class="card-head compact">
@@ -316,19 +340,235 @@
       </aside>
     </div>
 
-    <!-- Existing Catalog Table -->
-    <section class="card catalog-card">
+    <!-- ================================================================
+         MODE 2: Bulk ROM Uploader
+         ================================================================ -->
+    <section class="card hidden" id="bulkUploadSection">
       <div class="card-head">
-        <div>
-          <h2>Published Catalog (<span id="catalogCount">0</span>)</h2>
-          <p class="muted">Live entries from <code>catalog.json</code>. Edit details, toggle featured spotlights, or remove entries.</p>
+        <div class="card-head-text">
+          <h2>Bulk Upload J2ME ROMs</h2>
+          <p class="muted">Select or drop multiple <code>.jar</code> files. Matching titles pair Portrait &amp; Landscape automatically and publish in one <code>catalog.json</code> commit.</p>
         </div>
-        <button type="button" class="btn secondary small" id="refreshCatalogBtn">Refresh</button>
+        <button type="button" class="btn ghost small hidden" id="bulkClearBtn">Clear Queue</button>
       </div>
+
+      <!-- Shared Batch Defaults -->
+      <div class="bulk-defaults">
+        <div class="field-grid cols-4">
+          <label class="field">
+            <span>Orientation Mode</span>
+            <select id="bulkOrientationMode">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="portrait">All Portrait (240×320)</option>
+              <option value="landscape">All Landscape (320×240)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Default Category</span>
+            <select id="bulkDefaultCategory">
+              <option value="Action">Action</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Stealth">Stealth</option>
+              <option value="Racing">Racing</option>
+              <option value="RPG">RPG</option>
+              <option value="Puzzle">Puzzle</option>
+              <option value="Arcade">Arcade</option>
+              <option value="Strategy">Strategy</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Default Age</span>
+            <select id="bulkDefaultAge">
+              <option value="4+">4+</option>
+              <option value="9+">9+</option>
+              <option value="12+" selected>12+</option>
+              <option value="17+">17+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Default Year</span>
+            <input type="number" id="bulkDefaultYear" min="1999" max="2030" value="2010" />
+          </label>
+        </div>
+        <div class="bulk-defaults-extra">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="bulkAutoGroup" checked />
+            <span>Auto-pair Portrait &amp; Landscape files with matching titles</span>
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="bulkDefaultFeatured" />
+            <span>Mark all as Featured</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Multi-file Dropzone -->
+      <div class="dropzone bulk-dropzone" id="bulkDropzone">
+        <input type="file" id="bulkFilesInput" accept=".jar" multiple hidden />
+        <div class="dz-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <strong>Tap or drop multiple .jar files</strong>
+        <span class="dz-status" id="bulkDropStatus">Metadata, icons, and SHA-256 hashes are extracted right in your browser</span>
+      </div>
+
+      <!-- Upload Queue -->
+      <div class="bulk-queue-wrap hidden" id="bulkQueueWrap">
+        <div class="bulk-queue-head">
+          <strong id="bulkQueueSummary">0 files queued</strong>
+          <label class="btn secondary small">
+            + Add More JARs
+            <input type="file" id="bulkFilesAddMore" accept=".jar" multiple hidden />
+          </label>
+        </div>
+        <div class="bulk-queue-list" id="bulkQueueList"></div>
+      </div>
+
+      <!-- Bulk Progress -->
+      <div class="progress-wrap hidden" id="bulkProgressWrap">
+        <div class="progress-bar"><div class="progress-fill" id="bulkProgressFill"></div></div>
+        <p class="progress-text" id="bulkProgressText">Ready to upload…</p>
+      </div>
+
+      <div class="form-footer">
+        <button type="button" class="btn ghost" id="bulkExportBtn">Export catalog.json</button>
+        <button type="button" class="btn primary" id="bulkPublishBtn" disabled>Upload &amp; Publish All</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MODE 3: Published Catalog + Search/Filter + Bulk Edit
+         ================================================================ -->
+    <section class="card catalog-card" id="catalogSection">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2>Published Catalog (<span id="catalogCount">0</span>)</h2>
+          <p class="muted">Select multiple games to bulk edit category, vendor, rating, featured status, or delete together.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn ghost small" id="catalogExportBtn">Export JSON</button>
+          <button type="button" class="btn secondary small" id="refreshCatalogBtn">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div class="catalog-toolbar">
+        <input type="search" id="catalogSearch" class="toolbar-search" placeholder="Search games, vendors, IDs…" autocomplete="off" />
+        <select id="catalogFilterCategory" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Action">Action</option>
+          <option value="Adventure">Adventure</option>
+          <option value="Stealth">Stealth</option>
+          <option value="Racing">Racing</option>
+          <option value="RPG">RPG</option>
+          <option value="Puzzle">Puzzle</option>
+          <option value="Arcade">Arcade</option>
+          <option value="Strategy">Strategy</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <select id="catalogFilterStatus" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="featured">Featured Only</option>
+          <option value="standard">Standard Only</option>
+        </select>
+      </div>
+
+      <!-- Bulk Edit Action Bar (visible when 1+ games selected) -->
+      <div class="bulk-edit-panel hidden" id="bulkEditPanel">
+        <div class="bulk-edit-head">
+          <div class="bulk-edit-count-group">
+            <strong id="bulkSelectedCount">0 selected</strong>
+            <button type="button" class="btn ghost small" id="bulkSelectVisibleBtn">Select Visible</button>
+            <button type="button" class="btn ghost small" id="bulkClearSelBtn">Clear</button>
+          </div>
+          <button type="button" class="btn danger small" id="bulkDeleteBtn">Delete Selected</button>
+        </div>
+
+        <div class="field-grid cols-4 bulk-edit-fields">
+          <label class="field">
+            <span>Category</span>
+            <select id="beCategory">
+              <option value="">— No change —</option>
+              <option value="Action">Action</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Stealth">Stealth</option>
+              <option value="Racing">Racing</option>
+              <option value="RPG">RPG</option>
+              <option value="Puzzle">Puzzle</option>
+              <option value="Arcade">Arcade</option>
+              <option value="Strategy">Strategy</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Vendor</span>
+            <input type="text" id="beVendor" placeholder="No change" />
+          </label>
+          <label class="field">
+            <span>Age Rating</span>
+            <select id="beAgeRating">
+              <option value="">— No change —</option>
+              <option value="4+">4+</option>
+              <option value="9+">9+</option>
+              <option value="12+">12+</option>
+              <option value="17+">17+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Featured</span>
+            <select id="beFeatured">
+              <option value="">— No change —</option>
+              <option value="true">Set Featured</option>
+              <option value="false">Set Standard</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Featured Tag</span>
+            <input type="text" id="beFeaturedTag" placeholder="No change" />
+          </label>
+          <label class="field">
+            <span>Rating (1–5)</span>
+            <input type="number" id="beRating" min="1" max="5" step="0.1" placeholder="No change" />
+          </label>
+          <label class="field">
+            <span>Release Year</span>
+            <input type="number" id="beYear" min="1999" max="2030" placeholder="No change" />
+          </label>
+          <label class="field">
+            <span>Language</span>
+            <input type="text" id="beLanguage" maxlength="10" placeholder="No change" />
+          </label>
+        </div>
+
+        <div class="bulk-edit-footer">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="beApplyAccent" />
+            <span>Update Accent Color:</span>
+            <input type="color" id="beAccent" value="#0a84ff" class="mini-color" />
+          </label>
+          <button type="button" class="btn primary" id="bulkApplyBtn">Apply to Selected</button>
+        </div>
+      </div>
+
+      <!-- Select-all bar for mobile cards + Desktop table -->
+      <div class="catalog-select-strip" id="catalogSelectStrip">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="selectAllCheckbox" />
+          <span>Select all visible games</span>
+        </label>
+        <span class="tiny muted" id="catalogShowingLabel"></span>
+      </div>
+
       <div class="catalog-table-wrap">
         <table class="catalog-table">
           <thead>
             <tr>
+              <th class="col-check"></th>
               <th>Game</th>
               <th>Category</th>
               <th>Editions</th>

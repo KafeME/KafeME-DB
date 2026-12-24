@@ -1,7 +1,8 @@
 /* ==========================================================================
    KafeME Store Admin — Direct GitHub API Publisher & Pure-JS JAR Inspector
-   Zero backend required: uploads JARs, extracted icons, banners, and updates
-   catalog.json directly in KafeME/KafeME-DB via GitHub Contents API.
+   Supports Single Upload/Edit, Bulk Multi-JAR Upload (auto-pairing Portrait &
+   Landscape editions), Bulk Edit (multi-select batch updates/delete), and
+   mobile-optimized management directly against KafeME/KafeME-DB.
    ========================================================================== */
 
 (() => {
@@ -15,12 +16,16 @@
     'data:image/svg+xml;utf8,' +
     encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/></svg>');
 
+  const CATEGORIES = ['Action', 'Adventure', 'Stealth', 'Racing', 'RPG', 'Puzzle', 'Arcade', 'Strategy', 'Sports'];
+  const STORE_WEB_URL = 'https://kafeme.github.io/KafeME-DB/';
+
   const state = {
     owner: 'KafeME',
     repo: 'KafeME-DB',
     branch: 'main',
     token: '',
     connected: false,
+    activeMode: 'single', // 'single' | 'bulk' | 'catalog'
     catalog: {
       schemaVersion: 1,
       storeName: 'KafeME Store',
@@ -31,25 +36,33 @@
     },
     catalogSha: null,
     editingId: null,
-    portraitJar: null,   // { file, fileName, bytes, sha256, sizeBytes, version, midletClass, manifest, iconDataUrl, iconBytes }
+    portraitJar: null,
     landscapeJar: null,
-    customIcon: null,    // { fileName, bytes, dataUrl, ext }
-    customBanner: null,  // { fileName, bytes, dataUrl, ext }
+    customIcon: null,
+    customBanner: null,
     existingIconUrl: '',
     existingBannerUrl: '',
     existingScreenshots: [],
-    newScreenshots: [],  // [{ fileName, bytes, dataUrl, ext }]
+    newScreenshots: [],
+    // Bulk upload queue: [{ uid, id, title, vendor, category, ageRating, year, featured, status, errorMsg, portrait, landscape }]
+    bulkQueue: [],
+    // Bulk edit selection
+    selectedIds: new Set(),
+    catalogSearch: '',
+    catalogFilterCategory: 'all',
+    catalogFilterStatus: 'all',
   };
 
   const $ = (id) => document.getElementById(id);
-
   const dom = {};
 
   function cacheDom() {
     [
       'connPill', 'connLabel', 'themeToggleBtn', 'toggleAuthBtn', 'authBody',
       'ghOwner', 'ghRepo', 'ghBranch', 'ghToken', 'rememberToken',
-      'connectBtn', 'disconnectBtn', 'editorHeading', 'cancelEditBtn',
+      'connectBtn', 'disconnectBtn',
+      'singleSection', 'bulkUploadSection', 'catalogSection', 'tabCatalogCount',
+      'editorHeading', 'cancelEditBtn',
       'dropPortrait', 'filePortrait', 'portraitStatus',
       'dropLandscape', 'fileLandscape', 'landscapeStatus',
       'iconPreviewImg', 'customIconFile', 'bannerPreviewImg', 'customBannerFile',
@@ -62,19 +75,30 @@
       'prevBanner', 'prevTag', 'prevHeadline', 'prevHeroIcon', 'prevTitle', 'prevSub',
       'prevRowIcon', 'prevRowTitle', 'prevRowSub', 'prevBadges',
       'manifestSummary', 'manifestDetails',
-      'catalogCount', 'catalogTableBody', 'refreshCatalogBtn', 'adminToast',
+      // Bulk Upload
+      'bulkOrientationMode', 'bulkDefaultCategory', 'bulkDefaultAge', 'bulkDefaultYear',
+      'bulkAutoGroup', 'bulkDefaultFeatured', 'bulkDropzone', 'bulkFilesInput', 'bulkFilesAddMore',
+      'bulkDropStatus', 'bulkQueueWrap', 'bulkQueueSummary', 'bulkQueueList', 'bulkClearBtn',
+      'bulkProgressWrap', 'bulkProgressFill', 'bulkProgressText', 'bulkExportBtn', 'bulkPublishBtn',
+      // Catalog & Bulk Edit
+      'catalogCount', 'catalogExportBtn', 'refreshCatalogBtn',
+      'catalogSearch', 'catalogFilterCategory', 'catalogFilterStatus',
+      'bulkEditPanel', 'bulkSelectedCount', 'bulkSelectVisibleBtn', 'bulkClearSelBtn', 'bulkDeleteBtn',
+      'beCategory', 'beVendor', 'beAgeRating', 'beFeatured', 'beFeaturedTag',
+      'beRating', 'beYear', 'beLanguage', 'beApplyAccent', 'beAccent', 'bulkApplyBtn',
+      'selectAllCheckbox', 'catalogShowingLabel', 'catalogTableBody', 'adminToast',
     ].forEach((id) => { dom[id] = $(id); });
   }
 
   /* --------------------------------------------------------------------------
-     Utilities: Toast, Base64, SHA-256, Slugs
+     Utilities: Toast, Base64, SHA-256, Slugs, URLs
      -------------------------------------------------------------------------- */
   let toastTimer = null;
   function showToast(msg) {
     dom.adminToast.textContent = msg;
     dom.adminToast.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => dom.adminToast.classList.add('hidden'), 3200);
+    toastTimer = setTimeout(() => dom.adminToast.classList.add('hidden'), 3400);
   }
 
   function bytesToBase64(bytes) {
@@ -117,8 +141,6 @@
     }[ch]));
   }
 
-  const STORE_WEB_URL = 'https://kafeme.github.io/KafeME-DB/';
-
   function isStandaloneAdminHost() {
     const h = location.hostname;
     const isLocal = h === 'localhost' || h === '127.0.0.1' || location.protocol === 'file:';
@@ -128,22 +150,38 @@
 
   function rawAssetUrl(relPath) {
     if (!relPath) return '';
-    if (/^https?:\/\//i.test(relPath) || relPath.startsWith('data:')) return relPath;
-    if (state.connected || location.protocol === 'file:' || isStandaloneAdminHost()) {
-      return `https://raw.githubusercontent.com/${state.owner}/${state.repo}/${state.branch}/${relPath.replace(/^\//, '')}`;
-    }
-    return `../${relPath.replace(/^\//, '')}`;
+    if (relPath.startsWith('data:')) return relPath;
+    const base = /^https?:\/\//i.test(relPath)
+      ? relPath
+      : (state.connected || location.protocol === 'file:' || isStandaloneAdminHost())
+        ? `https://raw.githubusercontent.com/${state.owner}/${state.repo}/${state.branch}/${relPath.replace(/^\//, '')}`
+        : `../${relPath.replace(/^\//, '')}`;
+    const ver = state.catalog?.updatedAt;
+    if (!ver) return base;
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}v=${encodeURIComponent(ver)}`;
+  }
+
+  function setMode(mode) {
+    state.activeMode = mode;
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    dom.singleSection.classList.toggle('hidden', mode !== 'single');
+    dom.bulkUploadSection.classList.toggle('hidden', mode !== 'bulk');
+    // Keep catalog visible under single on desktop, or dedicated on catalog tab (always visible when mode === 'catalog')
+    dom.catalogSection.classList.toggle('hidden', mode === 'bulk');
   }
 
   /* --------------------------------------------------------------------------
-     Pure-JS ZIP + J2ME MANIFEST.MF + Icon Extractor
-     Uses native DecompressionStream('deflate-raw') — zero external libraries.
+     Pure-JS ZIP + J2ME MANIFEST.MF + Icon Extractor + Orientation Detector
      -------------------------------------------------------------------------- */
   async function extractZipEntries(arrayBuffer) {
     const bytes = new Uint8Array(arrayBuffer);
     const view = new DataView(arrayBuffer);
 
-    // Find End of Central Directory record (0x06054b50)
     let eocdOffset = -1;
     const minOffset = Math.max(0, bytes.length - 65557);
     for (let i = bytes.length - 22; i >= minOffset; i--) {
@@ -215,6 +253,13 @@
     return out;
   }
 
+  function detectOrientationHint(fileName, manifest) {
+    const hay = `${fileName} ${Object.entries(manifest).map(([k, v]) => `${k}:${v}`).join(' ')}`.toLowerCase();
+    if (/320\s*[x×*,_-]\s*240|landscape/.test(hay)) return 'landscape';
+    if (/240\s*[x×*,_-]\s*320|portrait/.test(hay)) return 'portrait';
+    return 'portrait';
+  }
+
   async function inspectJarFile(file) {
     const arrayBuffer = await file.arrayBuffer();
     const bytes = new Uint8Array(arrayBuffer);
@@ -267,6 +312,7 @@
       version: manifest['MIDlet-Version'] || '1.0',
       description: manifest['MIDlet-Description'] || '',
       midletClass: mid1[2] || 'MainMIDlet',
+      detectedOrientation: detectOrientationHint(file.name, manifest),
       iconBytes,
       iconDataUrl,
     };
@@ -307,11 +353,7 @@
 
   async function putRepoFile(repoPath, base64Content, message) {
     const sha = await getFileShaIfExists(repoPath);
-    const body = {
-      message,
-      content: base64Content,
-      branch: state.branch,
-    };
+    const body = { message, content: base64Content, branch: state.branch };
     if (sha) body.sha = sha;
     return ghRequest(`/repos/${state.owner}/${state.repo}/contents/${repoPath}`, {
       method: 'PUT',
@@ -320,18 +362,16 @@
     });
   }
 
-  async function deleteRepoFile(repoPath, message) {
-    const sha = await getFileShaIfExists(repoPath);
-    if (!sha) return;
-    await ghRequest(`/repos/${state.owner}/${state.repo}/contents/${repoPath}`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, sha, branch: state.branch }),
-    });
+  async function commitCatalogJson(message) {
+    state.catalog.updatedAt = new Date().toISOString();
+    await putRepoFile(
+      'catalog.json',
+      textToBase64(JSON.stringify(state.catalog, null, 2) + '\n'),
+      message
+    );
   }
 
   async function loadCatalogFromRemoteOrLocal() {
-    // 1. If connected with token, read directly from GitHub API for latest SHA
     if (state.token) {
       try {
         const data = await ghRequest(`/repos/${state.owner}/${state.repo}/contents/catalog.json?ref=${encodeURIComponent(state.branch)}`);
@@ -340,6 +380,7 @@
           Uint8Array.from(atob(data.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))
         );
         state.catalog = JSON.parse(decoded);
+        pruneSelection();
         renderCatalogTable();
         return true;
       } catch (err) {
@@ -347,14 +388,15 @@
       }
     }
 
-    // 2. Fallback: local relative ../catalog.json (only when co-hosted) or raw.githubusercontent.com
-    const rawUrl = `https://raw.githubusercontent.com/${state.owner}/${state.repo}/${state.branch}/catalog.json`;
-    const urls = isStandaloneAdminHost() ? [rawUrl] : ['../catalog.json', rawUrl];
+    const bust = `t=${Date.now()}`;
+    const rawUrl = `https://raw.githubusercontent.com/${state.owner}/${state.repo}/${state.branch}/catalog.json?${bust}`;
+    const urls = isStandaloneAdminHost() ? [rawUrl] : [`../catalog.json?${bust}`, rawUrl];
     for (const url of urls) {
       try {
         const res = await fetch(url, { cache: 'no-store' });
         if (res.ok) {
           state.catalog = await res.json();
+          pruneSelection();
           renderCatalogTable();
           return true;
         }
@@ -370,15 +412,14 @@
     state.token = dom.ghToken.value.trim();
 
     if (!state.token) {
-      showToast('Enter a GitHub Personal Access Token to publish.');
+      showToast('Enter a GitHub token to publish changes.');
       return;
     }
 
     try {
       dom.connectBtn.disabled = true;
       dom.connectBtn.textContent = 'Connecting…';
-      const repoInfo = await ghRequest(`/repos/${state.owner}/${state.repo}`);
-      const canPush = repoInfo.permissions?.push ?? true;
+      await ghRequest(`/repos/${state.owner}/${state.repo}`);
       state.connected = true;
       if (dom.rememberToken.checked) {
         localStorage.setItem('kafeme_admin_token', state.token);
@@ -387,19 +428,20 @@
         localStorage.removeItem('kafeme_admin_token');
       }
       dom.connPill.classList.add('connected');
-      dom.connLabel.textContent = canPush
-        ? `Connected · ${state.owner}/${state.repo}`
-        : 'Connected (Read-only)';
+      dom.connLabel.textContent = `${state.repo}`;
+      // Auto-collapse auth box once connected so phones have more room
+      dom.authBody.classList.add('hidden');
+      dom.toggleAuthBtn.textContent = 'Show';
       await loadCatalogFromRemoteOrLocal();
       showToast(`Connected to ${state.owner}/${state.repo}`);
     } catch (err) {
       state.connected = false;
       dom.connPill.classList.remove('connected');
-      dom.connLabel.textContent = 'Connection failed';
+      dom.connLabel.textContent = 'Error';
       showToast(`GitHub error: ${err.message}`);
     } finally {
       dom.connectBtn.disabled = false;
-      dom.connectBtn.textContent = 'Connect & Load Catalog';
+      dom.connectBtn.textContent = 'Connect';
     }
   }
 
@@ -410,12 +452,14 @@
     localStorage.removeItem('kafeme_admin_token');
     sessionStorage.removeItem('kafeme_admin_token');
     dom.connPill.classList.remove('connected');
-    dom.connLabel.textContent = 'Not connected';
+    dom.connLabel.textContent = 'Offline';
+    dom.authBody.classList.remove('hidden');
+    dom.toggleAuthBtn.textContent = 'Hide';
     showToast('Disconnected from GitHub');
   }
 
   /* --------------------------------------------------------------------------
-     Handle JAR Drops & Image Uploads
+     Single Game Uploader / Editor
      -------------------------------------------------------------------------- */
   async function handleJarSelected(file, orientation) {
     if (!file) return;
@@ -435,7 +479,6 @@
       dropEl.classList.add('loaded');
       statusEl.textContent = `${info.fileName} · v${info.version} · ${formatBytes(info.sizeBytes)}`;
 
-      // Auto-fill form fields if empty (or creating a new game)
       if (!state.editingId) {
         if (!dom.fTitle.value.trim()) {
           dom.fTitle.value = info.title;
@@ -449,7 +492,7 @@
 
       renderManifestSummary(info, orientation);
       updatePreview();
-      showToast(`Parsed ${info.fileName} (${info.midletClass})`);
+      showToast(`Parsed ${info.fileName}`);
     } catch (err) {
       statusEl.textContent = `Error: ${err.message}`;
       showToast(`JAR parse error: ${err.message}`);
@@ -482,7 +525,7 @@
     };
   }
 
-  function wireDropzone(el, input, orientation) {
+  function wireSingleDropzone(el, input, orientation) {
     el.addEventListener('click', () => input.click());
     input.addEventListener('change', (e) => {
       if (e.target.files?.[0]) handleJarSelected(e.target.files[0], orientation);
@@ -505,9 +548,6 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-     Live Preview & Form Management
-     -------------------------------------------------------------------------- */
   function currentIconPreviewUrl() {
     return (
       state.customIcon?.dataUrl ||
@@ -601,8 +641,8 @@
     dom.fAccentHex.value = '#0a84ff';
     dom.dropPortrait.classList.remove('loaded');
     dom.dropLandscape.classList.remove('loaded');
-    dom.portraitStatus.textContent = 'Drop .jar or click to browse';
-    dom.landscapeStatus.textContent = 'Drop .jar or click to browse';
+    dom.portraitStatus.textContent = 'Tap or drop .jar';
+    dom.landscapeStatus.textContent = 'Tap or drop .jar';
     dom.filePortrait.value = '';
     dom.fileLandscape.value = '';
     dom.manifestSummary.classList.add('hidden');
@@ -614,6 +654,7 @@
   }
 
   function loadGameIntoEditor(game) {
+    setMode('single');
     resetEditor();
     state.editingId = game.id;
     dom.editorHeading.textContent = `Edit: ${game.title}`;
@@ -652,82 +693,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* --------------------------------------------------------------------------
-     Catalog Table
-     -------------------------------------------------------------------------- */
-  function renderCatalogTable() {
-    const games = state.catalog.games || [];
-    dom.catalogCount.textContent = String(games.length);
-    if (!games.length) {
-      dom.catalogTableBody.innerHTML = '<tr><td colspan="6" class="muted">No games in catalog yet.</td></tr>';
-      return;
-    }
-
-    dom.catalogTableBody.innerHTML = games.map((g) => {
-      const editions = (g.variants || []).map((v) => `<span class="badge-mini">${escapeHtml(v.resolution.replace('x', '×'))}</span>`).join(' ');
-      return `
-        <tr>
-          <td>
-            <div class="tbl-game">
-              <img src="${escapeHtml(rawAssetUrl(g.iconUrl) || PLACEHOLDER_ICON)}" alt="" />
-              <div>
-                <strong>${escapeHtml(g.title)}</strong>
-                <span>${escapeHtml(g.vendor || '')}</span>
-              </div>
-            </div>
-          </td>
-          <td>${escapeHtml(g.category || 'Action')}</td>
-          <td>${editions || '—'}</td>
-          <td>★ ${Number(g.rating || 4.8).toFixed(1)}</td>
-          <td><span class="status-badge${g.featured ? ' featured' : ''}">${g.featured ? 'Featured' : 'Standard'}</span></td>
-          <td class="align-right">
-            <div class="tbl-actions">
-              <button type="button" class="btn secondary small" data-edit="${escapeHtml(g.id)}">Edit</button>
-              <button type="button" class="btn danger small" data-delete="${escapeHtml(g.id)}">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join('');
-
-    dom.catalogTableBody.querySelectorAll('[data-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const g = state.catalog.games.find((x) => x.id === btn.dataset.edit);
-        if (g) loadGameIntoEditor(g);
-      });
-    });
-
-    dom.catalogTableBody.querySelectorAll('[data-delete]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const id = btn.dataset.delete;
-        const g = state.catalog.games.find((x) => x.id === id);
-        if (!g) return;
-        if (!confirm(`Remove “${g.title}” from catalog.json?`)) return;
-        state.catalog.games = state.catalog.games.filter((x) => x.id !== id);
-        state.catalog.updatedAt = new Date().toISOString();
-        if (state.connected && state.token) {
-          try {
-            await putRepoFile(
-              'catalog.json',
-              textToBase64(JSON.stringify(state.catalog, null, 2) + '\n'),
-              `Remove ${g.title} from store catalog`
-            );
-            showToast(`Removed ${g.title} from KafeME-DB`);
-          } catch (err) {
-            showToast(`Delete failed: ${err.message}`);
-          }
-        } else {
-          showToast(`Removed ${g.title} locally — Export catalog.json or Connect to push`);
-        }
-        renderCatalogTable();
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     Publish Workflow
-     -------------------------------------------------------------------------- */
-  function setProgress(pct, text) {
+  function setSingleProgress(pct, text) {
     dom.progressWrap.classList.remove('hidden');
     dom.progressFill.style.width = `${pct}%`;
     dom.progressText.textContent = text;
@@ -751,20 +717,11 @@
 
     if (state.portraitJar) {
       const path = `Roms/Portrait/${state.portraitJar.fileName}`;
-      uploadTasks.push({
-        label: `Uploading Portrait JAR (${state.portraitJar.fileName})…`,
-        path,
-        base64: bytesToBase64(state.portraitJar.bytes),
-      });
+      uploadTasks.push({ label: `Uploading Portrait JAR (${state.portraitJar.fileName})…`, path, base64: bytesToBase64(state.portraitJar.bytes) });
       const entry = {
-        resolution: '240x320',
-        orientation: 'portrait',
-        path,
-        fileName: state.portraitJar.fileName,
-        version: state.portraitJar.version,
-        midletClass: state.portraitJar.midletClass,
-        sizeBytes: state.portraitJar.sizeBytes,
-        sha256: state.portraitJar.sha256,
+        resolution: '240x320', orientation: 'portrait', path,
+        fileName: state.portraitJar.fileName, version: state.portraitJar.version,
+        midletClass: state.portraitJar.midletClass, sizeBytes: state.portraitJar.sizeBytes, sha256: state.portraitJar.sha256,
       };
       const idx = variants.findIndex((v) => v.orientation === 'portrait');
       if (idx >= 0) variants[idx] = entry;
@@ -773,20 +730,11 @@
 
     if (state.landscapeJar) {
       const path = `Roms/Landscape/${state.landscapeJar.fileName}`;
-      uploadTasks.push({
-        label: `Uploading Landscape JAR (${state.landscapeJar.fileName})…`,
-        path,
-        base64: bytesToBase64(state.landscapeJar.bytes),
-      });
+      uploadTasks.push({ label: `Uploading Landscape JAR (${state.landscapeJar.fileName})…`, path, base64: bytesToBase64(state.landscapeJar.bytes) });
       const entry = {
-        resolution: '320x240',
-        orientation: 'landscape',
-        path,
-        fileName: state.landscapeJar.fileName,
-        version: state.landscapeJar.version,
-        midletClass: state.landscapeJar.midletClass,
-        sizeBytes: state.landscapeJar.sizeBytes,
-        sha256: state.landscapeJar.sha256,
+        resolution: '320x240', orientation: 'landscape', path,
+        fileName: state.landscapeJar.fileName, version: state.landscapeJar.version,
+        midletClass: state.landscapeJar.midletClass, sizeBytes: state.landscapeJar.sizeBytes, sha256: state.landscapeJar.sha256,
       };
       const idx = variants.findIndex((v) => v.orientation === 'landscape');
       if (idx >= 0) variants[idx] = entry;
@@ -798,50 +746,35 @@
       return;
     }
 
-    // Icon resolution: custom uploaded icon > extracted JAR icon > existing icon
     let iconUrl = state.existingIconUrl;
     if (state.customIcon) {
       iconUrl = `assets/icons/${id}.${state.customIcon.ext}`;
-      uploadTasks.push({
-        label: 'Uploading custom icon…',
-        path: iconUrl,
-        base64: bytesToBase64(state.customIcon.bytes),
-      });
+      uploadTasks.push({ label: 'Uploading custom icon…', path: iconUrl, base64: bytesToBase64(state.customIcon.bytes) });
     } else if (state.landscapeJar?.iconBytes || state.portraitJar?.iconBytes) {
       const iconBytes = state.landscapeJar?.iconBytes || state.portraitJar?.iconBytes;
       iconUrl = `assets/icons/${id}.png`;
-      uploadTasks.push({
-        label: 'Uploading extracted JAR icon…',
-        path: iconUrl,
-        base64: bytesToBase64(iconBytes),
-      });
+      uploadTasks.push({ label: 'Uploading extracted icon…', path: iconUrl, base64: bytesToBase64(iconBytes) });
     }
 
     let bannerUrl = state.existingBannerUrl;
+    const oldBannerUrl = state.existingBannerUrl;
     if (state.customBanner) {
       bannerUrl = `assets/banners/${id}.${state.customBanner.ext}`;
-      uploadTasks.push({
-        label: 'Uploading hero banner…',
-        path: bannerUrl,
-        base64: bytesToBase64(state.customBanner.bytes),
-      });
+      uploadTasks.push({ label: 'Uploading hero banner…', path: bannerUrl, base64: bytesToBase64(state.customBanner.bytes) });
     }
 
-    const screenshots = [...state.existingScreenshots];
+    const screenshots = state.existingScreenshots.map((s) => (
+      state.customBanner && oldBannerUrl && s === oldBannerUrl ? bannerUrl : s
+    ));
     state.newScreenshots.forEach((shot, i) => {
       const shotPath = `assets/screenshots/${id}-${Date.now()}-${i}.${shot.ext}`;
-      uploadTasks.push({
-        label: `Uploading screenshot ${i + 1}…`,
-        path: shotPath,
-        base64: bytesToBase64(shot.bytes),
-      });
+      uploadTasks.push({ label: `Uploading screenshot ${i + 1}…`, path: shotPath, base64: bytesToBase64(shot.bytes) });
       screenshots.push(shotPath);
     });
     if (!screenshots.length && bannerUrl) screenshots.push(bannerUrl);
 
     const newGameObj = {
-      id,
-      title,
+      id, title,
       subtitle: dom.fSubtitle.value.trim(),
       vendor: dom.fVendor.value.trim() || 'Unknown Studio',
       category: dom.fCategory.value,
@@ -856,20 +789,16 @@
       accentColor: dom.fAccentHex.value.trim() || '#0a84ff',
       description: dom.fDescription.value.trim(),
       whatsNew: dom.fWhatsNew.value.trim(),
-      iconUrl,
-      bannerUrl,
-      screenshots,
-      variants,
+      iconUrl, bannerUrl, screenshots, variants,
     };
 
     const existingIdx = state.catalog.games.findIndex((g) => g.id === (state.editingId || id));
     if (existingIdx >= 0) state.catalog.games[existingIdx] = newGameObj;
     else state.catalog.games.push(newGameObj);
-    state.catalog.updatedAt = new Date().toISOString();
 
     if (!state.connected || !state.token) {
       renderCatalogTable();
-      showToast('Saved locally! Connect GitHub token above to upload, or click Export catalog.json.');
+      showToast('Saved locally! Connect GitHub token to publish or export catalog.json.');
       return;
     }
 
@@ -878,28 +807,511 @@
       const totalSteps = uploadTasks.length + 1;
       for (let i = 0; i < uploadTasks.length; i++) {
         const t = uploadTasks[i];
-        setProgress(Math.round((i / totalSteps) * 100), `${t.label} (${i + 1}/${totalSteps})`);
+        setSingleProgress(Math.round((i / totalSteps) * 100), `${t.label} (${i + 1}/${totalSteps})`);
         await putRepoFile(t.path, t.base64, `${existing ? 'Update' : 'Add'} ${title}: ${t.path}`);
       }
-      setProgress(Math.round((uploadTasks.length / totalSteps) * 100), 'Updating catalog.json…');
-      await putRepoFile(
-        'catalog.json',
-        textToBase64(JSON.stringify(state.catalog, null, 2) + '\n'),
-        `${existing ? 'Update' : 'Publish'} ${title} in store catalog`
-      );
-      setProgress(100, `Published “${title}” to ${state.owner}/${state.repo}!`);
+      setSingleProgress(Math.round((uploadTasks.length / totalSteps) * 100), 'Updating catalog.json…');
+      await commitCatalogJson(`${existing ? 'Update' : 'Publish'} ${title} in store catalog`);
+      setSingleProgress(100, `Published “${title}”!`);
       showToast(`Published ${title} to KafeME-DB`);
       renderCatalogTable();
       setTimeout(() => {
         dom.progressWrap.classList.add('hidden');
         resetEditor();
-      }, 1600);
+      }, 1500);
     } catch (err) {
-      setProgress(0, `Error: ${err.message}`);
+      setSingleProgress(0, `Error: ${err.message}`);
       showToast(`Publish failed: ${err.message}`);
     } finally {
       dom.publishBtn.disabled = false;
     }
+  }
+
+  /* --------------------------------------------------------------------------
+     Bulk Upload Queue (multi-JAR parse, auto-pairing, single catalog commit)
+     -------------------------------------------------------------------------- */
+  async function addFilesToBulkQueue(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f.name.toLowerCase().endsWith('.jar'));
+    if (!files.length) {
+      showToast('Select one or more .jar files.');
+      return;
+    }
+
+    const mode = dom.bulkOrientationMode.value;
+    const autoGroup = dom.bulkAutoGroup.checked;
+    const defaultCat = dom.bulkDefaultCategory.value;
+    const defaultAge = dom.bulkDefaultAge.value;
+    const defaultYear = Number(dom.bulkDefaultYear.value) || 2010;
+    const defaultFeatured = dom.bulkDefaultFeatured.checked;
+
+    dom.bulkDropStatus.textContent = `Parsing ${files.length} JAR file(s)…`;
+    let added = 0;
+    let failed = 0;
+
+    for (const file of files) {
+      try {
+        const info = await inspectJarFile(file);
+        const orientation = mode === 'auto' ? info.detectedOrientation : mode;
+        const cleanSlug = slugify(info.title) || slugify(info.fileName.replace(/\.jar$/i, ''));
+
+        let item = autoGroup ? state.bulkQueue.find((q) => q.id === cleanSlug && q.status === 'ready') : null;
+        if (!item) {
+          item = {
+            uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            id: cleanSlug,
+            title: info.title,
+            vendor: info.vendor,
+            category: defaultCat,
+            ageRating: defaultAge,
+            year: defaultYear,
+            featured: defaultFeatured,
+            description: info.description || '',
+            status: 'ready',
+            errorMsg: '',
+            portrait: null,
+            landscape: null,
+          };
+          state.bulkQueue.push(item);
+        }
+
+        if (orientation === 'landscape') item.landscape = info;
+        else item.portrait = info;
+        added++;
+      } catch (err) {
+        failed++;
+        console.warn('Bulk JAR parse error:', file.name, err);
+      }
+    }
+
+    dom.bulkDropStatus.textContent = failed
+      ? `Parsed ${added} JAR(s), ${failed} skipped due to error`
+      : `Added ${added} JAR(s) to queue`;
+    renderBulkQueue();
+    showToast(`Queued ${added} ROM file(s)`);
+  }
+
+  function renderBulkQueue() {
+    const hasItems = state.bulkQueue.length > 0;
+    dom.bulkQueueWrap.classList.toggle('hidden', !hasItems);
+    dom.bulkClearBtn.classList.toggle('hidden', !hasItems);
+    dom.bulkPublishBtn.disabled = !hasItems;
+
+    const jarCount = state.bulkQueue.reduce((acc, q) => acc + (q.portrait ? 1 : 0) + (q.landscape ? 1 : 0), 0);
+    dom.bulkQueueSummary.textContent = `${state.bulkQueue.length} game(s) · ${jarCount} JAR file(s) queued`;
+
+    dom.bulkQueueList.innerHTML = state.bulkQueue.map((item) => {
+      const iconSrc = item.landscape?.iconDataUrl || item.portrait?.iconDataUrl || PLACEHOLDER_ICON;
+      const fileChips = [
+        item.portrait ? `<span class="badge-mini">240×320 · ${escapeHtml(item.portrait.fileName)}</span>` : '',
+        item.landscape ? `<span class="badge-mini">320×240 · ${escapeHtml(item.landscape.fileName)}</span>` : '',
+      ].filter(Boolean).join('');
+
+      const catOpts = CATEGORIES.map((c) => (
+        `<option value="${c}"${item.category === c ? ' selected' : ''}>${c}</option>`
+      )).join('');
+
+      const canSwap = (item.portrait && !item.landscape) || (item.landscape && !item.portrait);
+      const swapLabel = item.portrait ? 'Switch → 320×240' : 'Switch → 240×320';
+      const statusLabel = item.status === 'done'
+        ? 'Published'
+        : item.status === 'uploading'
+          ? 'Uploading…'
+          : item.status === 'error'
+            ? (item.errorMsg || 'Error')
+            : 'Ready';
+
+      return `
+        <div class="bulk-item ${item.status}" data-uid="${escapeHtml(item.uid)}">
+          <div class="bulk-item-top">
+            <img class="bulk-item-icon" src="${iconSrc}" alt="" />
+            <div class="bulk-item-head">
+              <strong>${escapeHtml(item.title)}</strong>
+              <div class="bulk-item-files">${fileChips}</div>
+            </div>
+            <span class="bulk-status ${item.status}">${escapeHtml(statusLabel)}</span>
+          </div>
+          <div class="bulk-row-controls">
+            <input type="text" data-b-field="title" value="${escapeHtml(item.title)}" placeholder="Title" aria-label="Game title" />
+            <input type="text" data-b-field="vendor" value="${escapeHtml(item.vendor)}" placeholder="Vendor" aria-label="Vendor" />
+            <select data-b-field="category" aria-label="Category">${catOpts}</select>
+            ${canSwap ? `<button type="button" class="btn secondary small" data-b-swap>${swapLabel}</button>` : `<label class="checkbox-inline"><input type="checkbox" data-b-field="featured"${item.featured ? ' checked' : ''} /><span>Featured</span></label>`}
+            <button type="button" class="btn danger small" data-b-remove aria-label="Remove item">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    dom.bulkQueueList.querySelectorAll('.bulk-item').forEach((row) => {
+      const uid = row.dataset.uid;
+      const item = state.bulkQueue.find((q) => q.uid === uid);
+      if (!item) return;
+
+      row.querySelectorAll('[data-b-field]').forEach((input) => {
+        const evt = input.type === 'checkbox' || input.tagName === 'SELECT' ? 'change' : 'input';
+        input.addEventListener(evt, () => {
+          const f = input.dataset.bField;
+          item[f] = input.type === 'checkbox' ? input.checked : input.value;
+          if (f === 'title') {
+            item.id = slugify(input.value) || item.id;
+            row.querySelector('.bulk-item-head strong').textContent = input.value || 'Untitled';
+          }
+        });
+      });
+
+      const swapBtn = row.querySelector('[data-b-swap]');
+      if (swapBtn) {
+        swapBtn.addEventListener('click', () => {
+          if (item.portrait && !item.landscape) {
+            item.landscape = item.portrait;
+            item.portrait = null;
+          } else if (item.landscape && !item.portrait) {
+            item.portrait = item.landscape;
+            item.landscape = null;
+          }
+          renderBulkQueue();
+        });
+      }
+
+      row.querySelector('[data-b-remove]').addEventListener('click', () => {
+        state.bulkQueue = state.bulkQueue.filter((q) => q.uid !== uid);
+        renderBulkQueue();
+      });
+    });
+  }
+
+  function setBulkProgress(pct, text) {
+    dom.bulkProgressWrap.classList.remove('hidden');
+    dom.bulkProgressFill.style.width = `${pct}%`;
+    dom.bulkProgressText.textContent = text;
+  }
+
+  async function publishBulkQueue() {
+    const pending = state.bulkQueue.filter((q) => q.status !== 'done' && (q.portrait || q.landscape));
+    if (!pending.length) {
+      showToast('No ready games in queue.');
+      return;
+    }
+
+    const canPush = state.connected && state.token;
+    dom.bulkPublishBtn.disabled = true;
+    let totalFiles = 0;
+    pending.forEach((item) => {
+      if (item.portrait) totalFiles++;
+      if (item.landscape) totalFiles++;
+      if (item.landscape?.iconBytes || item.portrait?.iconBytes) totalFiles++;
+    });
+    const totalSteps = totalFiles + 1;
+    let completedSteps = 0;
+    let publishedCount = 0;
+
+    for (const item of pending) {
+      item.status = 'uploading';
+      item.errorMsg = '';
+      renderBulkQueue();
+
+      try {
+        const existing = state.catalog.games.find((g) => g.id === item.id);
+        const variants = existing ? [...(existing.variants || [])] : [];
+
+        if (item.portrait) {
+          const path = `Roms/Portrait/${item.portrait.fileName}`;
+          if (canPush) {
+            setBulkProgress(Math.round((completedSteps / totalSteps) * 100), `Uploading ${item.portrait.fileName}…`);
+            await putRepoFile(path, bytesToBase64(item.portrait.bytes), `Bulk upload ${item.title}: ${path}`);
+            completedSteps++;
+          }
+          const entry = {
+            resolution: '240x320', orientation: 'portrait', path,
+            fileName: item.portrait.fileName, version: item.portrait.version,
+            midletClass: item.portrait.midletClass, sizeBytes: item.portrait.sizeBytes, sha256: item.portrait.sha256,
+          };
+          const idx = variants.findIndex((v) => v.orientation === 'portrait');
+          if (idx >= 0) variants[idx] = entry;
+          else variants.unshift(entry);
+        }
+
+        if (item.landscape) {
+          const path = `Roms/Landscape/${item.landscape.fileName}`;
+          if (canPush) {
+            setBulkProgress(Math.round((completedSteps / totalSteps) * 100), `Uploading ${item.landscape.fileName}…`);
+            await putRepoFile(path, bytesToBase64(item.landscape.bytes), `Bulk upload ${item.title}: ${path}`);
+            completedSteps++;
+          }
+          const entry = {
+            resolution: '320x240', orientation: 'landscape', path,
+            fileName: item.landscape.fileName, version: item.landscape.version,
+            midletClass: item.landscape.midletClass, sizeBytes: item.landscape.sizeBytes, sha256: item.landscape.sha256,
+          };
+          const idx = variants.findIndex((v) => v.orientation === 'landscape');
+          if (idx >= 0) variants[idx] = entry;
+          else variants.push(entry);
+        }
+
+        let iconUrl = existing?.iconUrl || '';
+        const iconBytes = item.landscape?.iconBytes || item.portrait?.iconBytes;
+        if (iconBytes) {
+          iconUrl = `assets/icons/${item.id}.png`;
+          if (canPush) {
+            setBulkProgress(Math.round((completedSteps / totalSteps) * 100), `Uploading icon for ${item.title}…`);
+            await putRepoFile(iconUrl, bytesToBase64(iconBytes), `Add icon for ${item.title}`);
+            completedSteps++;
+          }
+        }
+
+        const gameObj = {
+          ...(existing || {}),
+          id: item.id,
+          title: item.title.trim() || 'Untitled Game',
+          subtitle: existing?.subtitle || `${item.category} Classic`,
+          vendor: item.vendor.trim() || 'Unknown Studio',
+          category: item.category,
+          ageRating: item.ageRating,
+          rating: existing?.rating ?? 4.8,
+          ratingCount: existing?.ratingCount ?? 0,
+          releaseYear: Number(item.year) || 2010,
+          language: existing?.language || 'EN',
+          featured: Boolean(item.featured),
+          featuredTag: existing?.featuredTag || 'FEATURED',
+          featuredHeadline: existing?.featuredHeadline || item.title.trim(),
+          accentColor: existing?.accentColor || '#0a84ff',
+          description: existing?.description || item.description || `Classic J2ME ${item.category.toLowerCase()} game verified for KafeME.`,
+          whatsNew: existing?.whatsNew || 'Added via KafeME Bulk Uploader.',
+          iconUrl,
+          bannerUrl: existing?.bannerUrl || 'assets/banners/ac-hero.jpg',
+          screenshots: existing?.screenshots?.length ? existing.screenshots : ['assets/banners/ac-hero.jpg'],
+          variants,
+        };
+
+        const existingIdx = state.catalog.games.findIndex((g) => g.id === item.id);
+        if (existingIdx >= 0) state.catalog.games[existingIdx] = gameObj;
+        else state.catalog.games.push(gameObj);
+
+        item.status = 'done';
+        publishedCount++;
+      } catch (err) {
+        item.status = 'error';
+        item.errorMsg = err.message.slice(0, 42);
+      }
+      renderBulkQueue();
+    }
+
+    if (canPush && publishedCount > 0) {
+      try {
+        setBulkProgress(Math.round((completedSteps / totalSteps) * 100), 'Committing catalog.json…');
+        await commitCatalogJson(`Bulk publish ${publishedCount} game(s) to store catalog`);
+        setBulkProgress(100, `Published ${publishedCount} game(s) to ${state.owner}/${state.repo}!`);
+        showToast(`Bulk published ${publishedCount} game(s)!`);
+      } catch (err) {
+        setBulkProgress(0, `catalog.json commit failed: ${err.message}`);
+        showToast(`Catalog commit failed: ${err.message}`);
+      }
+    } else if (publishedCount > 0) {
+      setBulkProgress(100, `Added ${publishedCount} game(s) locally — Export catalog.json or Connect to push.`);
+      showToast(`Added ${publishedCount} game(s) locally`);
+    }
+
+    renderCatalogTable();
+    dom.bulkPublishBtn.disabled = false;
+  }
+
+  /* --------------------------------------------------------------------------
+     Catalog Filtering, Mobile Card Table & Bulk Edit
+     -------------------------------------------------------------------------- */
+  function filteredCatalogGames() {
+    const q = state.catalogSearch.trim().toLowerCase();
+    return (state.catalog.games || []).filter((g) => {
+      if (state.catalogFilterCategory !== 'all' && g.category !== state.catalogFilterCategory) return false;
+      if (state.catalogFilterStatus === 'featured' && !g.featured) return false;
+      if (state.catalogFilterStatus === 'standard' && g.featured) return false;
+      if (q) {
+        const hay = `${g.title} ${g.vendor} ${g.id} ${g.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function pruneSelection() {
+    const existing = new Set((state.catalog.games || []).map((g) => g.id));
+    for (const id of Array.from(state.selectedIds)) {
+      if (!existing.has(id)) state.selectedIds.delete(id);
+    }
+  }
+
+  function updateBulkEditUI(visibleGames) {
+    const count = state.selectedIds.size;
+    dom.bulkEditPanel.classList.toggle('hidden', count === 0);
+    dom.bulkSelectedCount.textContent = `${count} selected`;
+
+    const allVisSelected = visibleGames.length > 0 && visibleGames.every((g) => state.selectedIds.has(g.id));
+    dom.selectAllCheckbox.checked = allVisSelected;
+    dom.selectAllCheckbox.indeterminate = !allVisSelected && visibleGames.some((g) => state.selectedIds.has(g.id));
+  }
+
+  function renderCatalogTable() {
+    const allGames = state.catalog.games || [];
+    const visible = filteredCatalogGames();
+    dom.catalogCount.textContent = String(allGames.length);
+    dom.tabCatalogCount.textContent = String(allGames.length);
+    dom.catalogShowingLabel.textContent = visible.length === allGames.length
+      ? `${allGames.length} games`
+      : `Showing ${visible.length} of ${allGames.length}`;
+
+    updateBulkEditUI(visible);
+
+    if (!visible.length) {
+      dom.catalogTableBody.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px;">No matching games found.</td></tr>';
+      return;
+    }
+
+    dom.catalogTableBody.innerHTML = visible.map((g) => {
+      const checked = state.selectedIds.has(g.id);
+      const editions = (g.variants || []).map((v) => `<span class="badge-mini">${escapeHtml(v.resolution.replace('x', '×'))}</span>`).join(' ');
+      const statusBadge = `<span class="status-badge${g.featured ? ' featured' : ''}">${g.featured ? 'Featured' : 'Standard'}</span>`;
+      const ratingText = `★ ${Number(g.rating || 4.8).toFixed(1)}`;
+      return `
+        <tr class="${checked ? 'selected' : ''}" data-row-id="${escapeHtml(g.id)}">
+          <td class="col-check">
+            <input type="checkbox" class="row-checkbox" data-select="${escapeHtml(g.id)}" aria-label="Select ${escapeHtml(g.title)}"${checked ? ' checked' : ''} />
+          </td>
+          <td class="col-game">
+            <div class="tbl-game">
+              <img src="${escapeHtml(rawAssetUrl(g.iconUrl) || PLACEHOLDER_ICON)}" alt="" />
+              <div>
+                <strong>${escapeHtml(g.title)}</strong>
+                <span>${escapeHtml(g.vendor || '')}</span>
+              </div>
+            </div>
+          </td>
+          <td class="col-meta-group">
+            <span class="badge-mini">${escapeHtml(g.category || 'Action')}</span>
+            ${editions}
+            <span class="badge-mini">${ratingText}</span>
+            ${statusBadge}
+          </td>
+          <td class="col-category">${escapeHtml(g.category || 'Action')}</td>
+          <td class="col-editions">${editions || '—'}</td>
+          <td class="col-rating">${ratingText}</td>
+          <td class="col-status">${statusBadge}</td>
+          <td class="col-actions align-right">
+            <div class="tbl-actions">
+              <button type="button" class="btn secondary small" data-edit="${escapeHtml(g.id)}">Edit</button>
+              <button type="button" class="btn danger small" data-delete="${escapeHtml(g.id)}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    dom.catalogTableBody.querySelectorAll('[data-select]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) state.selectedIds.add(cb.dataset.select);
+        else state.selectedIds.delete(cb.dataset.select);
+        cb.closest('tr')?.classList.toggle('selected', cb.checked);
+        updateBulkEditUI(visible);
+      });
+    });
+
+    dom.catalogTableBody.querySelectorAll('[data-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = state.catalog.games.find((x) => x.id === btn.dataset.edit);
+        if (g) loadGameIntoEditor(g);
+      });
+    });
+
+    dom.catalogTableBody.querySelectorAll('[data-delete]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.delete;
+        const g = state.catalog.games.find((x) => x.id === id);
+        if (!g) return;
+        if (!confirm(`Remove “${g.title}” from catalog.json?`)) return;
+        state.catalog.games = state.catalog.games.filter((x) => x.id !== id);
+        state.selectedIds.delete(id);
+        await saveCatalogAfterMutation(`Remove ${g.title} from store catalog`, `Removed ${g.title}`);
+      });
+    });
+  }
+
+  async function saveCatalogAfterMutation(commitMessage, successToast) {
+    renderCatalogTable();
+    if (state.connected && state.token) {
+      try {
+        await commitCatalogJson(commitMessage);
+        showToast(`${successToast} (published)`);
+      } catch (err) {
+        showToast(`GitHub save failed: ${err.message}`);
+      }
+    } else {
+      showToast(`${successToast} locally — Export JSON or Connect to push`);
+    }
+  }
+
+  function resetBulkEditFields() {
+    dom.beCategory.value = '';
+    dom.beVendor.value = '';
+    dom.beAgeRating.value = '';
+    dom.beFeatured.value = '';
+    dom.beFeaturedTag.value = '';
+    dom.beRating.value = '';
+    dom.beYear.value = '';
+    dom.beLanguage.value = '';
+    dom.beApplyAccent.checked = false;
+  }
+
+  async function applyBulkEdit() {
+    const ids = Array.from(state.selectedIds);
+    if (!ids.length) return;
+
+    const patch = {};
+    if (dom.beCategory.value) patch.category = dom.beCategory.value;
+    if (dom.beVendor.value.trim()) patch.vendor = dom.beVendor.value.trim();
+    if (dom.beAgeRating.value) patch.ageRating = dom.beAgeRating.value;
+    if (dom.beFeatured.value === 'true') patch.featured = true;
+    if (dom.beFeatured.value === 'false') patch.featured = false;
+    if (dom.beFeaturedTag.value.trim()) patch.featuredTag = dom.beFeaturedTag.value.trim();
+    if (dom.beRating.value !== '') {
+      const r = Number(dom.beRating.value);
+      if (r >= 1 && r <= 5) patch.rating = r;
+    }
+    if (dom.beYear.value !== '') {
+      const y = Number(dom.beYear.value);
+      if (y >= 1999 && y <= 2030) patch.releaseYear = y;
+    }
+    if (dom.beLanguage.value.trim()) patch.language = dom.beLanguage.value.trim();
+    if (dom.beApplyAccent.checked) patch.accentColor = dom.beAccent.value;
+
+    if (!Object.keys(patch).length) {
+      showToast('Choose at least one field to update.');
+      return;
+    }
+
+    dom.bulkApplyBtn.disabled = true;
+    let changed = 0;
+    state.catalog.games = state.catalog.games.map((g) => {
+      if (state.selectedIds.has(g.id)) {
+        changed++;
+        return { ...g, ...patch };
+      }
+      return g;
+    });
+
+    await saveCatalogAfterMutation(
+      `Bulk edit ${changed} game(s) (${Object.keys(patch).join(', ')})`,
+      `Updated ${changed} game(s)`
+    );
+    resetBulkEditFields();
+    state.selectedIds.clear();
+    renderCatalogTable();
+    dom.bulkApplyBtn.disabled = false;
+  }
+
+  async function deleteSelectedGames() {
+    const count = state.selectedIds.size;
+    if (!count) return;
+    if (!confirm(`Remove ${count} selected game(s) from catalog.json?`)) return;
+    state.catalog.games = state.catalog.games.filter((g) => !state.selectedIds.has(g.id));
+    state.selectedIds.clear();
+    await saveCatalogAfterMutation(`Bulk remove ${count} game(s) from store catalog`, `Removed ${count} game(s)`);
   }
 
   function exportCatalogJson() {
@@ -921,11 +1333,17 @@
       const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', cur);
       localStorage.setItem('kafeme_admin_theme', cur);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', cur === 'light' ? '#f2f3f7' : '#0f1014');
     });
 
     dom.toggleAuthBtn.addEventListener('click', () => {
       const hidden = dom.authBody.classList.toggle('hidden');
       dom.toggleAuthBtn.textContent = hidden ? 'Show' : 'Hide';
+    });
+
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
     });
 
     dom.connectBtn.addEventListener('click', connectGitHub);
@@ -935,32 +1353,28 @@
       showToast('Catalog refreshed');
     });
 
-    wireDropzone(dom.dropPortrait, dom.filePortrait, 'portrait');
-    wireDropzone(dom.dropLandscape, dom.fileLandscape, 'landscape');
-
+    // Single editor
+    wireSingleDropzone(dom.dropPortrait, dom.filePortrait, 'portrait');
+    wireSingleDropzone(dom.dropLandscape, dom.fileLandscape, 'landscape');
     dom.customIconFile.addEventListener('change', async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      state.customIcon = await readImageFile(f);
-      updatePreview();
+      if (e.target.files?.[0]) {
+        state.customIcon = await readImageFile(e.target.files[0]);
+        updatePreview();
+      }
     });
-
     dom.customBannerFile.addEventListener('change', async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      state.customBanner = await readImageFile(f);
-      updatePreview();
+      if (e.target.files?.[0]) {
+        state.customBanner = await readImageFile(e.target.files[0]);
+        updatePreview();
+      }
     });
-
     dom.screenshotsInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      for (const f of files) {
+      for (const f of Array.from(e.target.files || [])) {
         state.newScreenshots.push(await readImageFile(f));
       }
       e.target.value = '';
       renderShotsStrip();
     });
-
     dom.fTitle.addEventListener('input', () => {
       if (!state.editingId) dom.fId.value = slugify(dom.fTitle.value);
       updatePreview();
@@ -973,10 +1387,76 @@
     dom.fAccentHex.addEventListener('input', () => {
       if (/^#[0-9a-fA-F]{6}$/.test(dom.fAccentHex.value)) dom.fAccent.value = dom.fAccentHex.value;
     });
-
     dom.cancelEditBtn.addEventListener('click', resetEditor);
     dom.gameForm.addEventListener('submit', publishGame);
     dom.exportJsonBtn.addEventListener('click', exportCatalogJson);
+
+    // Bulk upload
+    dom.bulkDropzone.addEventListener('click', () => dom.bulkFilesInput.click());
+    dom.bulkFilesInput.addEventListener('change', (e) => {
+      if (e.target.files?.length) addFilesToBulkQueue(e.target.files);
+      e.target.value = '';
+    });
+    dom.bulkFilesAddMore.addEventListener('change', (e) => {
+      if (e.target.files?.length) addFilesToBulkQueue(e.target.files);
+      e.target.value = '';
+    });
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dom.bulkDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dom.bulkDropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dom.bulkDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dom.bulkDropzone.classList.remove('dragover');
+      });
+    });
+    dom.bulkDropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer?.files?.length) addFilesToBulkQueue(e.dataTransfer.files);
+    });
+    dom.bulkClearBtn.addEventListener('click', () => {
+      state.bulkQueue = [];
+      dom.bulkDropStatus.textContent = 'Metadata, icons, and SHA-256 hashes are extracted right in your browser';
+      dom.bulkProgressWrap.classList.add('hidden');
+      renderBulkQueue();
+    });
+    dom.bulkPublishBtn.addEventListener('click', publishBulkQueue);
+    dom.bulkExportBtn.addEventListener('click', exportCatalogJson);
+
+    // Catalog search/filter & bulk edit
+    dom.catalogExportBtn.addEventListener('click', exportCatalogJson);
+    dom.catalogSearch.addEventListener('input', (e) => {
+      state.catalogSearch = e.target.value;
+      renderCatalogTable();
+    });
+    dom.catalogFilterCategory.addEventListener('change', (e) => {
+      state.catalogFilterCategory = e.target.value;
+      renderCatalogTable();
+    });
+    dom.catalogFilterStatus.addEventListener('change', (e) => {
+      state.catalogFilterStatus = e.target.value;
+      renderCatalogTable();
+    });
+    dom.selectAllCheckbox.addEventListener('change', (e) => {
+      const visible = filteredCatalogGames();
+      visible.forEach((g) => {
+        if (e.target.checked) state.selectedIds.add(g.id);
+        else state.selectedIds.delete(g.id);
+      });
+      renderCatalogTable();
+    });
+    dom.bulkSelectVisibleBtn.addEventListener('click', () => {
+      filteredCatalogGames().forEach((g) => state.selectedIds.add(g.id));
+      renderCatalogTable();
+    });
+    dom.bulkClearSelBtn.addEventListener('click', () => {
+      state.selectedIds.clear();
+      renderCatalogTable();
+    });
+    dom.bulkApplyBtn.addEventListener('click', applyBulkEdit);
+    dom.bulkDeleteBtn.addEventListener('click', deleteSelectedGames);
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -997,8 +1477,6 @@
     wireEvents();
     updatePreview();
     await loadCatalogFromRemoteOrLocal();
-    if (savedToken) {
-      connectGitHub();
-    }
+    if (savedToken) connectGitHub();
   });
 })();
