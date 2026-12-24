@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:15:01.769Z",
+  "updatedAt": "2026-12-24T11:16:11.046Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -101,7 +101,7 @@
       "subtitle": "Lead the Order in Rome",
       "vendor": "Gameloft SA",
       "category": "Stealth",
-      "ageRating": "12+",
+      "ageRating": "17+",
       "rating": 4.7,
       "ratingCount": 980,
       "releaseYear": 2010,
