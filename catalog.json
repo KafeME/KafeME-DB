@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:59:04.156Z",
+  "updatedAt": "2026-12-24T10:03:35.293Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -262,6 +262,51 @@
           "midletClass": "GloftDIRU",
           "sizeBytes": 400635,
           "sha256": "a50556f1e0230bf5f75e9a5506c53f2e4f629c2b42146e0e9ae0b986a846a5d2"
+        }
+      ]
+    },
+    {
+      "id": "paris-nights",
+      "title": "Paris Nights",
+      "subtitle": "Be in the spotlight of Paris",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.3,
+      "ratingCount": 45,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Be in the spotlight of Paris",
+      "accentColor": "#0a84ff",
+      "description": "Welcome, mon ami, to Paris! This is the international top fantasy destination, where all your dreams may come true. Experience the City of Lights in a unique way, as no one has before. Meet past and present French personalities as you explore the most famous places in the world, such as the Eiffel Tower, the prestigious Champs-Elysees Avenue, and many more. Start a new life in a timeless adventure full of ups and downs, but the French joy of life will offer you the chance to find true love, embrace a promising career, and experience legendary encounters. Bon voyage! Make all your dreams come true in Paris! Live exciting adventures, find true love, and reach success in a social sim game for mobile phones.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/paris-nights.png",
+      "bannerUrl": "assets/banners/paris-nights.png",
+      "screenshots": [
+        "assets/banners/paris-nights.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/ParisNights_1MB_Nokia_N73_EN_IGPL_EU_111.jar",
+          "fileName": "ParisNights_1MB_Nokia_N73_EN_IGPL_EU_111.jar",
+          "version": "1.1.1",
+          "midletClass": "GloftPANI",
+          "sizeBytes": 1015011,
+          "sha256": "18551e382a8f26471148cbed55cc7a8777dfae36f59d2dfa79862a56958de27b"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/ParisNights_Nokia_E5_EN_IGP_EU_103_E71.jar",
+          "fileName": "ParisNights_Nokia_E5_EN_IGP_EU_103_E71.jar",
+          "version": "1.0.3",
+          "midletClass": "GloftPANI",
+          "sizeBytes": 337614,
+          "sha256": "ca26d0743490615129f6e74e045e93d0a910ebbaa3145d3ee27cad1f0deeac91"
         }
       ]
     }
