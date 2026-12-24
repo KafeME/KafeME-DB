@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:17:47.929Z",
+  "updatedAt": "2026-12-24T11:18:57.346Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -191,7 +191,7 @@
       "subtitle": "Fight for Freedom on the Frontier",
       "vendor": "Gameloft SA",
       "category": "Action",
-      "ageRating": "12+",
+      "ageRating": "17+",
       "rating": 4.8,
       "ratingCount": 1540,
       "releaseYear": 2012,
