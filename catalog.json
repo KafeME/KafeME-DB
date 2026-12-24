@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T05:30:00Z",
+  "updatedAt": "2026-12-24T06:58:27.769Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -23,9 +23,9 @@
       "description": "Leap across medieval skylines, master stealth takedowns, and uncover ancient conspiracies in this landmark side-scrolling J2ME action classic. Optimized for crisp pixel-perfect play on both 240×320 portrait and 320×240 landscape layouts.",
       "whatsNew": "Verified dual-resolution package with clean manifest metadata for KafeME MIDP-2.0 engine.",
       "iconUrl": "assets/icons/assassins-creed.png",
-      "bannerUrl": "assets/banners/ac-hero.jpg",
+      "bannerUrl": "assets/banners/assassins-creed.jpg",
       "screenshots": [
-        "assets/banners/ac-hero.jpg"
+        "assets/banners/assassins-creed.jpg"
       ],
       "variants": [
         {
