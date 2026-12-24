@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T08:46:07.045Z",
+  "updatedAt": "2026-12-24T08:46:51.639Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -65,7 +65,7 @@
       "featuredTag": "SERIES SPOTLIGHT",
       "featuredHeadline": "Strike from the shadows of Florence & Venice",
       "accentColor": "#3A6FA8",
-      "description": "Renaissance Italy, 1486. Ezio, the son of Florentine nobles, seeks vengeance for his family name that has been tainted by the powerful and corrupted families of Italy. Assassin's Creed II is an epic story of family, vengeance and conspiracy set in the pristine, yet brutal, backdrop of Renaissance Italy. This sequel retains the core gameplay experience that made the first opus a resounding success and features new experiences that will surprise and challenge players. Play Ezio, an assassin in this epic action / adventure game set in Renaissance Italy. Use assassin skills & tricks to get your revenge.",
+      "description": "Step into the boots of Ezio Auditore across Renaissance Italy. Combine acrobatic rooftop chases, hidden blade combat, and daring escapes in one of the most celebrated mobile adventures ever released on Java.",
       "whatsNew": "Includes verified portrait and landscape editions ready for one-tap install.",
       "iconUrl": "assets/icons/assassins-creed-ii.png",
       "bannerUrl": "assets/banners/assassins-creed-ii.jpg",
@@ -200,7 +200,7 @@
       "featuredTag": "NOW FEATURED",
       "featuredHeadline": "Brave colonial cities & wild frontiers",
       "accentColor": "#3B665A",
-      "description": "Witness the birth of a nation in a sweeping Java action-platformer. Hunt through misty forests, infiltrate fortified towns, and duel redcoat commanders with crisp responsive controls.",
+      "description": "After years of conflict, the 13 American colonies and Britain are on the brink of all-out war. Out of the embers of his burning village, a new assassin will rise. Play as Connor, born of Mohawk and British descent, and fight for freedom and justice. Eliminate your foes with an expanded arsenal of weaponry including the tomahawk and the signature assassin’s blade. Explore different levels where you’ll participate in amazing naval battles and travel to different cities including New York & Boston.",
       "whatsNew": "High-resolution 96×96 icon extracted from the landscape edition.",
       "iconUrl": "assets/icons/assassins-creed-iii.png",
       "bannerUrl": "assets/banners/assassins-creed-iii.jpg",
