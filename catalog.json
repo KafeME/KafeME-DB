@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T07:38:13.311Z",
+  "updatedAt": "2026-12-24T07:43:44.897Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -203,9 +203,9 @@
       "description": "Witness the birth of a nation in a sweeping Java action-platformer. Hunt through misty forests, infiltrate fortified towns, and duel redcoat commanders with crisp responsive controls.",
       "whatsNew": "High-resolution 96×96 icon extracted from the landscape edition.",
       "iconUrl": "assets/icons/assassins-creed-iii.png",
-      "bannerUrl": "assets/banners/frontier.jpg",
+      "bannerUrl": "assets/banners/assassins-creed-iii.jpg",
       "screenshots": [
-        "assets/banners/frontier.jpg"
+        "assets/banners/assassins-creed-iii.jpg"
       ],
       "variants": [
         {
