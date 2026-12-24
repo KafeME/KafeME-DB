@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:21:24.102Z",
+  "updatedAt": "2026-12-24T11:39:11.429Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -13,8 +13,8 @@
       "category": "Action",
       "ageRating": "17+",
       "rating": 4.8,
-      "ratingCount": 1420,
-      "releaseYear": 2008,
+      "ratingCount": 142,
+      "releaseYear": 2007,
       "language": "EN",
       "featured": true,
       "featuredTag": "EDITOR’S CHOICE",
