@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T11:18:57.346Z",
+  "updatedAt": "2026-12-24T11:21:24.102Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -236,7 +236,7 @@
       "subtitle": "Find all diamonds",
       "vendor": "Gameloft SA",
       "category": "Puzzle",
-      "ageRating": "12+",
+      "ageRating": "9+",
       "rating": 4.8,
       "ratingCount": 500,
       "releaseYear": 2008,
