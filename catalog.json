@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T17:22:51.181Z",
+  "updatedAt": "2026-12-24T17:29:41.847Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -377,6 +377,51 @@
           "midletClass": "cMIDlet",
           "sizeBytes": 226718,
           "sha256": "1a20ee2fca2f98e43afc5500cfb4ecc433396fa7b7d9b39afbd4395e9b245275"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-the-two-thrones",
+      "title": "Prince Of Persia: The Two Thrones",
+      "subtitle": "One warrior. Two souls.",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "17+",
+      "rating": 4.6,
+      "ratingCount": 65,
+      "releaseYear": 2005,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "One warrior. Two souls.",
+      "accentColor": "#dec362",
+      "description": "The Prince returns to his home in Babylon after enduring a multitude of journeys. But where he expects to find a safe haven, he discovers his war-torn kingdom dominated by the evil Vizier, who has become a bloodthirsty tyrant. As the Prince reaches the town, the troops are killing all the king’s opponents and capturing their women. The Prince will do everything he can to stop this massacre and restore justice. In addition to finding his homeland in shambles, he soon discovers that all those battles that he had to face have left their traces—his mind has become the battleground for a frightening showdown with his dark side, the Dark Prince, who will take over his body little by little. This time, the Prince will have to confront his worst enemies: The Vizier…and himself.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia-the-two-thrones.png",
+      "bannerUrl": "assets/banners/prince-of-persia-the-two-thrones.jpg",
+      "screenshots": [
+        "assets/banners/prince-of-persia-the-two-thrones.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/POPTT_Motorola_V8_EN_IGP_101 (1).jar",
+          "fileName": "POPTT_Motorola_V8_EN_IGP_101 (1).jar",
+          "version": "1.0.1",
+          "midletClass": "GloftPPTT",
+          "sizeBytes": 386894,
+          "sha256": "772188873038a2812ea9ff404a95fa917da9b13145dfda60c9debf14a98c289d"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/PPTT_Nokia_E61_EN_IGP_103.jar",
+          "fileName": "PPTT_Nokia_E61_EN_IGP_103.jar",
+          "version": "1.0.3",
+          "midletClass": "b",
+          "sizeBytes": 334147,
+          "sha256": "83924498f14cc01ea139bf9a1f22028857e066088f6d11eebe2d3fb1c2b99f5d"
         }
       ]
     }
