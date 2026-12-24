@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-24T10:03:35.293Z",
+  "updatedAt": "2026-12-24T10:05:24.137Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -270,7 +270,7 @@
       "title": "Paris Nights",
       "subtitle": "Be in the spotlight of Paris",
       "vendor": "Gameloft SA",
-      "category": "Action",
+      "category": "Strategy",
       "ageRating": "12+",
       "rating": 4.3,
       "ratingCount": 45,
