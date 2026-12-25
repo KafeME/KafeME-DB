@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T09:59:31.929Z",
+  "updatedAt": "2026-12-25T10:16:42.966Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -772,6 +772,51 @@
           "midletClass": "CastlevaniaOoS",
           "sizeBytes": 535919,
           "sha256": "a4fd23f49e1716e38cb6f1a1456bb19b5fc87a87c8bdf70de9fb74db93187027"
+        }
+      ]
+    },
+    {
+      "id": "castlevania-aria-of-sorrow",
+      "title": "Castlevania: Aria Of Sorrow",
+      "subtitle": "Awaken the Dark Power",
+      "vendor": "Konami",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 4.7,
+      "ratingCount": 45,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Awaken the Dark Power",
+      "accentColor": "#0a84ff",
+      "description": "Konami’s highly acclaimed Castlevania series continues on mobile with an adaptation of the award winning Game Boy Advance title, Aria of Sorrow. In the year 2035 Soma Cruz witnesses the first solar eclipse of the 21st century when he suddenly blacks out - only to awaken inside a mysterious castle. As Soma, you must use all you skill to escape the castle's labyrinths and perilous monsters. Along the way you must capture the souls of vanquished enemies to improve your abilities and escape the castle. An unrivalled platform action and adventure game, Castlevania Aria of Sorrow superb gameplay and state of the art graphics!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/castlevania-aria-of-sorrow.png",
+      "bannerUrl": "assets/banners/castlevania-aria-of-sorrow.jpg",
+      "screenshots": [
+        "assets/banners/castlevania-aria-of-sorrow.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/glu_castlevaniaaos_motorola_e1000_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "fileName": "glu_castlevaniaaos_motorola_e1000_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "version": "1.0.0",
+          "midletClass": "SorrowMIDlet",
+          "sizeBytes": 452513,
+          "sha256": "bf47a9ac468e60c16215d7b3e9c6d987b079b17c500a8da2903f7498c8b395b0"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Castlevania-AriaOfSorrow_E61.jar",
+          "fileName": "Castlevania-AriaOfSorrow_E61.jar",
+          "version": "1.0.0",
+          "midletClass": "SorrowMIDlet",
+          "sizeBytes": 413882,
+          "sha256": "a0438b11d454b631653f6699b6f3efa48593d52f58186fb7160e0cb997067e3a"
         }
       ]
     }
