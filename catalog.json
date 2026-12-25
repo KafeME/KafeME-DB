@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T06:47:00.562Z",
+  "updatedAt": "2026-12-25T07:16:04.119Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -592,6 +592,51 @@
           "midletClass": "tr",
           "sizeBytes": 515738,
           "sha256": "75607016ebe1a4eb0251ea66453133b2ff3162c1e78b94814e6492a3e9945650"
+        }
+      ]
+    },
+    {
+      "id": "silent-hill-mobile",
+      "title": "Silent Hill Mobile",
+      "subtitle": "The orphans are still waiting.",
+      "vendor": "Konami",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4,
+      "ratingCount": 65,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The orphans are still waiting.",
+      "accentColor": "#f00e0e",
+      "description": "The terrifying Silent Hill makes its mobile debut with a brand new storyline and an innovative first person, point-and-click gameplay mechanic. Set in the abandoned orphanage of Silent Hill, a maze of dark corridors leads you to encounters with grotesque monsters. The only way to survive is to solve a series of puzzles by gathering clues and useful items. As you progress, the twists and turns of the story unfold to reveal startling truths about the people and stories surrounding Silent Hill, giving a new perspective to some of the past events that have occurred in this evil town where nightmares come to life! You can experience the story from the perspective of 3 different characters, so there are plenty of secrets to uncover! With rich, high quality graphics, eerie sound effects and a deeply frightening and mysterious story, this truly is an atmospheric and disturbing experience in keeping with the Silent Hill series. Can you survive the nightmare!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/silent-hill-mobile.png",
+      "bannerUrl": "assets/banners/silent-hill-mobile.png",
+      "screenshots": [
+        "assets/banners/silent-hill-mobile.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/glu_silenthill_motorola_v8_de_en_es_fr_it_pt_v0_1_0_full.jar",
+          "fileName": "glu_silenthill_motorola_v8_de_en_es_fr_it_pt_v0_1_0_full.jar",
+          "version": "0.1.0",
+          "midletClass": "M",
+          "sizeBytes": 512811,
+          "sha256": "ca9a874ce7c7fb11ed444701b65e967919d3d7c0bcf73f80a9fcf825fb6a4be7"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/glu_silenthill_nokia_e61_de_en_es_fr_it_pt_v0_1_0_full.jar",
+          "fileName": "glu_silenthill_nokia_e61_de_en_es_fr_it_pt_v0_1_0_full.jar",
+          "version": "0.1.0",
+          "midletClass": "M",
+          "sizeBytes": 659522,
+          "sha256": "3fd61207f9530d66c3100718df8d755cb1d9d59db37af21087c68c510fa8a1ad"
         }
       ]
     }
