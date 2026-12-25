@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T14:40:58.895Z",
+  "updatedAt": "2026-12-25T14:57:07.307Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1087,6 +1087,51 @@
           "midletClass": "GloftGRIO",
           "sizeBytes": 931926,
           "sha256": "fad42450520aea47af3c7efdfdc7b887ff277e9750f28f3f8bc557f08f7a5837"
+        }
+      ]
+    },
+    {
+      "id": "gangstar-city",
+      "title": "Gangstar City",
+      "subtitle": "Rule L.A. or die trying.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.8,
+      "ratingCount": 46,
+      "releaseYear": 2013,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Rule L.A. or die trying.",
+      "accentColor": "#bd0b0b",
+      "description": "Your brother has been kidnapped and now you have to take out every thug that stands between you and him. Run your own district: Collect money from shops, throw giant house parties, attract gangsters, and guard your crib. Whip out every dirty trick and deadly weapon in your arsenal to take on tons of jobs and make a name for yourself in the L.A. underground. Rob banks, fight police, kidnap enemies and more. Expand your domination over 4 different districts, from sunny Santa Monica to the famous streets of Hollywood. In Gangstar City, you'll become the king of L.A. or die trying!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/gangstar-city.png",
+      "bannerUrl": "assets/banners/gangstar-city.png",
+      "screenshots": [
+        "assets/banners/gangstar-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/GangstarCity_SonyEricsson_K800i_EN_IGP_IAP_EU_111.jar",
+          "fileName": "GangstarCity_SonyEricsson_K800i_EN_IGP_IAP_EU_111.jar",
+          "version": "1.1.1",
+          "midletClass": "GloftGATP",
+          "sizeBytes": 1660194,
+          "sha256": "13a1ccd770ffad573490af434dc3ab8e45126719204f7a11f39ab642c7865944"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/GangstarCity_Nokia_C3_00_EN_IGP_IAP_EU_115.jar",
+          "fileName": "GangstarCity_Nokia_C3_00_EN_IGP_IAP_EU_115.jar",
+          "version": "1.1.5",
+          "midletClass": "GloftGATP",
+          "sizeBytes": 807592,
+          "sha256": "982fc751b2b09845945d3b66d61624c2fc6af84bc9ba5d052e52dcea8b67b1ee"
         }
       ]
     }
