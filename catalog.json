@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T03:37:15.131Z",
+  "updatedAt": "2026-12-25T03:57:30.809Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -467,6 +467,51 @@
           "midletClass": "GloftPP10",
           "sizeBytes": 441459,
           "sha256": "e9c4536b4a22a3a5eeffcb8a98c22027b67afec02b7bcc8f81327b8900bf3fa3"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-classic",
+      "title": "Prince of Persia Classic",
+      "subtitle": "The legendary dungeon escape, reborn.",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 4.6,
+      "ratingCount": 50,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The legendary dungeon escape, reborn.",
+      "accentColor": "#d6b913",
+      "description": "Discover or rediscover one of the most legendary titles in video-game history on your mobile! Relive the intensity of the original \"Prince of Persia\" game, released in 1989, in a completely reworked version! Rediscover all of the original levels revamped with new graphics and dynamic lighting effects that will immerse in the atmosphere of the most famous castle of ancient Persia... Become the Prince and use all his special moves to avoid deadly traps, fight guards you encounter, face the terrifying Jaffar and perhaps save the legendary Princess....",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia-classic.png",
+      "bannerUrl": "assets/banners/prince-of-persia-classic.png",
+      "screenshots": [
+        "assets/banners/prince-of-persia-classic.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/PopClassic_SonyEricssonK800_K770_K790_K810_K850_S500_T650_W580_W850_W880_EN_IGP_Europe_106.jar",
+          "fileName": "PopClassic_SonyEricssonK800_K770_K790_K810_K850_S500_T650_W580_W850_W880_EN_IGP_Europe_106.jar",
+          "version": "1.0.6",
+          "midletClass": "GloftPOPC",
+          "sizeBytes": 632618,
+          "sha256": "782518fe13a8877b974343dcab76509feb59b595556601b60d9e9da85022f02a"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/PrinceOfPersia-Classic_s40v6-C3-00.jar",
+          "fileName": "PrinceOfPersia-Classic_s40v6-C3-00.jar",
+          "version": "1.0.0",
+          "midletClass": "GloftPOPC",
+          "sizeBytes": 623719,
+          "sha256": "35e433e651499c37829fac7289705c02f0ec388ae558615de1a97a15db6e8464"
         }
       ]
     }
