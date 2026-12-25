@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T16:23:41.559Z",
+  "updatedAt": "2026-12-25T16:24:46.181Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1182,7 +1182,7 @@
     },
     {
       "id": "miami-nights-2",
-      "title": "Miami Nights 2",
+      "title": "Miami Nights 2: The City is Yours!",
       "subtitle": "Life in the Spotlight",
       "vendor": "Gameloft SA",
       "category": "Strategy",
