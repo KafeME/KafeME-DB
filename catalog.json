@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T10:43:03.139Z",
+  "updatedAt": "2026-12-25T13:00:23.458Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -907,6 +907,51 @@
           "midletClass": "GloftJDMP",
           "sizeBytes": 871443,
           "sha256": "7f3a3888994401235357aff892e825eba7482e40109d5654198b2f44bcf9df70"
+        }
+      ]
+    },
+    {
+      "id": "gangstar-crime-city",
+      "title": "Gangstar Crime City",
+      "subtitle": "Streets don't forgive.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.3,
+      "ratingCount": 26,
+      "releaseYear": 2006,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Streets don't forgive.",
+      "accentColor": "#eb7623",
+      "description": "You’ve just arrived from your hometown to escape your past. Now you’ve decided to make a name for yourself in one of the gangs in your new stomping grounds. You never back away from danger or even let morals stand in your way. Plus you’ve got mad skills when it comes to handling weapons and driving with attitude in the wild inner-city. So you have everything you’ll need to become the biggest gang leader that the city has ever known! Of course, you’ll have to start at the bottom by first settling your debt with Kingpin, the neighborhood godfather who organized your arrival.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/gangstar-crime-city.png",
+      "bannerUrl": "assets/banners/gangstar-crime-city.png",
+      "screenshots": [
+        "assets/banners/gangstar-crime-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Gangstar_Sony-Ericsson_K850i_EN_IGP_100 (1).jar",
+          "fileName": "Gangstar_Sony-Ericsson_K850i_EN_IGP_100 (1).jar",
+          "version": "1.0.0",
+          "midletClass": "GloftGANG",
+          "sizeBytes": 375224,
+          "sha256": "50e3aa13bc54f930db6f02eff6267c81bca7fb9d06ee10f9f644950b4bd80463"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/GangstarCrimeCity_NOKIA_E71_EN_IGPL_102.jar",
+          "fileName": "GangstarCrimeCity_NOKIA_E71_EN_IGPL_102.jar",
+          "version": "1.0.2",
+          "midletClass": "GloftGANG",
+          "sizeBytes": 383939,
+          "sha256": "faf2ee1516c49c724116f1711acc9a2222e95a35071a4a14a9687732bdf327a0"
         }
       ]
     }
