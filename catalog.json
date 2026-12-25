@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T10:16:42.966Z",
+  "updatedAt": "2026-12-25T10:21:12.260Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -817,6 +817,51 @@
           "midletClass": "SorrowMIDlet",
           "sizeBytes": 413882,
           "sha256": "a0438b11d454b631653f6699b6f3efa48593d52f58186fb7160e0cb997067e3a"
+        }
+      ]
+    },
+    {
+      "id": "castlevania-dawn-of-sorrow",
+      "title": "Castlevania: Dawn of Sorrow",
+      "subtitle": "A New Lord of Darkness Rises",
+      "vendor": "Konami",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.5,
+      "ratingCount": 52,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "A New Lord of Darkness Rises",
+      "accentColor": "#cccccc",
+      "description": "Play one of the greatest Castlevania adventures - ever! The year is 2036. Assume the role of high school student Soma Cruz, and stop a mysterious cult from resurrecting their evil lord and master! Infiltrate their stronghold in order to save yourself and protect the lives of your friends! Master weapons, magic spells and even the souls of your enemies! Use all your skills to command your allies and defeat devastating bosses in this impressive new Castlevania game on mobile. With outstanding graphics, impressive bosses and unique RPG elements, Castlevania Dawn of Sorrow is all you can expect from a huge action game on your mobile!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/castlevania-dawn-of-sorrow.png",
+      "bannerUrl": "assets/banners/castlevania-dawn-of-sorrow.jpg",
+      "screenshots": [
+        "assets/banners/castlevania-dawn-of-sorrow.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/glu_castledos_nokia_n95_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "fileName": "glu_castledos_nokia_n95_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "version": "1.0.0",
+          "midletClass": "DOSMidlet",
+          "sizeBytes": 637322,
+          "sha256": "4abfc639093c1a78c76d760390588b43af3af1e008f1cf1023392b2e7a17b099"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/glu_castledos_nokia_e71_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "fileName": "glu_castledos_nokia_e71_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "version": "1.0.0",
+          "midletClass": "DOSMidlet",
+          "sizeBytes": 637353,
+          "sha256": "9bb6733088cbce8b35a2615e5cdc00150d1cd4b404523aea6f4a6b9b959fc8c9"
         }
       ]
     }
