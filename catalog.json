@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T16:07:28.414Z",
+  "updatedAt": "2026-12-25T16:23:41.559Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1222,6 +1222,51 @@
           "midletClass": "GloftMMN2",
           "sizeBytes": 647271,
           "sha256": "dd808e9b01af96f906f085a1baff9b1756180555df566cdf9cb435b19c47cd86"
+        }
+      ]
+    },
+    {
+      "id": "new-york-nights-success-in-the-city",
+      "title": "New York Nights: Success in the City",
+      "subtitle": "Flirt, hustle, make it big.",
+      "vendor": "Gameloft SA",
+      "category": "Strategy",
+      "ageRating": "12+",
+      "rating": 4,
+      "ratingCount": 39,
+      "releaseYear": 2005,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Flirt, hustle, make it big.",
+      "accentColor": "#fcd55d",
+      "description": "The first New York Life simulation on your mobile phone! Be prepared for twists and surprises from the fun and unpredictable storyline. Work, live, date and make it!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/new-york-nights-success-in-the-city.png",
+      "bannerUrl": "assets/banners/new-york-nights-success-in-the-city.png",
+      "screenshots": [
+        "assets/banners/new-york-nights-success-in-the-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/NewYorkNights-SuccessInTheCity_s40v5-N5310.jar",
+          "fileName": "NewYorkNights-SuccessInTheCity_s40v5-N5310.jar",
+          "version": "1.0.0",
+          "midletClass": "GloftNYN",
+          "sizeBytes": 280242,
+          "sha256": "f428f15e8cf7d0476a5804245eda4c883c4401d0b6d5af49f52a0f7a81a076af"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NewYorkNights_SamsungI607_EN_IGP_CGMRC_ATandT_101.jar",
+          "fileName": "NewYorkNights_SamsungI607_EN_IGP_CGMRC_ATandT_101.jar",
+          "version": "1.0.1",
+          "midletClass": "GloftNYN",
+          "sizeBytes": 263458,
+          "sha256": "8ffe1808c7f23be95a0068528c6931cf2656bbff85711c0e26ea763e2d1c975a"
         }
       ]
     }
