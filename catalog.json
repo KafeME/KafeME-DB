@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T15:45:32.102Z",
+  "updatedAt": "2026-12-25T16:07:28.414Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1177,6 +1177,51 @@
           "midletClass": "GloftMMN",
           "sizeBytes": 385280,
           "sha256": "b1600f109f5d6e9cc7d6cf42f2d2ca692a92d28aec3d2f630f242a6bc81e71a2"
+        }
+      ]
+    },
+    {
+      "id": "miami-nights-2",
+      "title": "Miami Nights 2",
+      "subtitle": "Life in the Spotlight",
+      "vendor": "Gameloft SA",
+      "category": "Strategy",
+      "ageRating": "12+",
+      "rating": 4.2,
+      "ratingCount": 51,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Life in the Spotlight",
+      "accentColor": "#a41dab",
+      "description": "Build a prestigious career and enter the envied circle of Miami’s most powerful. Your new-found celebrity status will make you encounter characters so crazy and unexpected they will seem drawn from a movie script. All non-playable characters have a human-like memory so don’t offend them or they might come and beat you up later in the game. Use your notoriety to flirt, kiss, seduce and more... But don’t forget to manage your relationships, especially with your ex(es), otherwise they will come and stalk you at your door.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/miami-nights-2.png",
+      "bannerUrl": "assets/banners/miami-nights-2.png",
+      "screenshots": [
+        "assets/banners/miami-nights-2.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/MiamiNights2_1MB_SonyEricsson_K800i_EN_IGP_EU_107.jar",
+          "fileName": "MiamiNights2_1MB_SonyEricsson_K800i_EN_IGP_EU_107.jar",
+          "version": "1.0.7",
+          "midletClass": "GloftMMN2",
+          "sizeBytes": 1004883,
+          "sha256": "fcd0d7cffbf26b6ea5c147c209063a44f118fad823f9cd260aadf5e72b1c60c6"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/MiamiNights2_Nokia_E71_EN_IGP_EU_108.jar",
+          "fileName": "MiamiNights2_Nokia_E71_EN_IGP_EU_108.jar",
+          "version": "1.0.8",
+          "midletClass": "GloftMMN2",
+          "sizeBytes": 647271,
+          "sha256": "dd808e9b01af96f906f085a1baff9b1756180555df566cdf9cb435b19c47cd86"
         }
       ]
     }
