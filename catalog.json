@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T07:42:23.453Z",
+  "updatedAt": "2026-12-25T09:59:31.929Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -727,6 +727,51 @@
           "midletClass": "GameMidlet",
           "sizeBytes": 596324,
           "sha256": "1e27bf57b4ede74221c7985381353dbd6735c30a56d4d8f95b54168226d6f2c8"
+        }
+      ]
+    },
+    {
+      "id": "castlevania-order-of-shadows",
+      "title": "Castlevania: Order of Shadows",
+      "subtitle": "Break the Order before the night wakes.",
+      "vendor": "Konami",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 4.3,
+      "ratingCount": 50,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Break the Order before the night wakes.",
+      "accentColor": "#1593d6",
+      "description": "Another part of one of the most popular console games. You will find large-scale battles with ghosts, vampires, skeletons and more powerful ancient evil in the face of many bosses. Events of a new chapter \"The Call of the shadows,\" take place in a completely new territory, detailed and modeled in order to make the gameplay truly exciting.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/castlevania-order-of-shadows.png",
+      "bannerUrl": "assets/banners/castlevania-order-of-shadows.png",
+      "screenshots": [
+        "assets/banners/castlevania-order-of-shadows.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/connect2media_f_SonyEricsson_A100i_K800i_en_castlevaniaorderofshadows_v0_0_7.jar",
+          "fileName": "connect2media_f_SonyEricsson_A100i_K800i_en_castlevaniaorderofshadows_v0_0_7.jar",
+          "version": "0.0.7",
+          "midletClass": "CastlevaniaOoS",
+          "sizeBytes": 533655,
+          "sha256": "296496a6ce12e2711414dbb9ab364c1b191dcfcc2b2e525f6f56983028814576"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/connect2media_castlevaniaorderofshadows_en_Nokia_E61_v0_0_10_E71.jar",
+          "fileName": "connect2media_castlevaniaorderofshadows_en_Nokia_E61_v0_0_10_E71.jar",
+          "version": "0.0.10",
+          "midletClass": "CastlevaniaOoS",
+          "sizeBytes": 535919,
+          "sha256": "a4fd23f49e1716e38cb6f1a1456bb19b5fc87a87c8bdf70de9fb74db93187027"
         }
       ]
     }
