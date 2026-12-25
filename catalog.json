@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T16:24:46.181Z",
+  "updatedAt": "2026-12-25T16:41:39.768Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1267,6 +1267,51 @@
           "midletClass": "GloftNYN",
           "sizeBytes": 263458,
           "sha256": "8ffe1808c7f23be95a0068528c6931cf2656bbff85711c0e26ea763e2d1c975a"
+        }
+      ]
+    },
+    {
+      "id": "new-york-nights-2-friends-for-life",
+      "title": "New York Nights 2: Friends For Life",
+      "subtitle": "Split the rent, steal the spotlight",
+      "vendor": "Gameloft SA",
+      "category": "Strategy",
+      "ageRating": "12+",
+      "rating": 4.3,
+      "ratingCount": 62,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Split the rent, steal the spotlight",
+      "accentColor": "#f0f03c",
+      "description": "Itching to start a new life? Think New York is a fascinating city full of opportunities? Then it’s high time you made your wildest dreams of success come true by downloading New York Nights 2: Friends for Life onto your mobile phone! You'll be fresh off the plane at a New York airport and then in a taxi bound for Greenwich Village where a great apartment is waiting for you. Of course, this is just the beginning of an adventure full of ups and downs, where you'll have the opportunity to take a huge bite out of the Big Apple and live your social, professional, and love lives any way you like!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/new-york-nights-2-friends-for-life.png",
+      "bannerUrl": "assets/banners/new-york-nights-2-friends-for-life.png",
+      "screenshots": [
+        "assets/banners/new-york-nights-2-friends-for-life.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/NewYorkNights2_SamsungZ540V_EN_IGP_EUR_104_F400.jar",
+          "fileName": "NewYorkNights2_SamsungZ540V_EN_IGP_EUR_104_F400.jar",
+          "version": "1.0.4",
+          "midletClass": "GloftNYN2",
+          "sizeBytes": 653115,
+          "sha256": "a128a13de58f2dfc3f5a58cacda76cdc528dd9818d33b9acf5bcaa4c547da3d5"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NewYorkNights2-FriendsForLife_s40v6-C3-00.jar",
+          "fileName": "NewYorkNights2-FriendsForLife_s40v6-C3-00.jar",
+          "version": "1.0.5",
+          "midletClass": "GloftNYN2",
+          "sizeBytes": 680916,
+          "sha256": "823d24f65fba61e19786b25d6cae42d05c439f97eb6b92d500261294707f7ad0"
         }
       ]
     }
