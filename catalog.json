@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T13:00:23.458Z",
+  "updatedAt": "2026-12-25T13:07:11.551Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -912,7 +912,7 @@
     },
     {
       "id": "gangstar-crime-city",
-      "title": "Gangstar Crime City",
+      "title": "Gangstar: Crime City",
       "subtitle": "Streets don't forgive.",
       "vendor": "Gameloft SA",
       "category": "Action",
