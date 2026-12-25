@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T07:29:16.159Z",
+  "updatedAt": "2026-12-25T07:42:23.453Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -682,6 +682,51 @@
           "midletClass": "M",
           "sizeBytes": 485822,
           "sha256": "a4878533c8f2f0bda20e62ccfe1791295370623fbe3857caff849beec6aa5f1c"
+        }
+      ]
+    },
+    {
+      "id": "silent-hill-mobile-3",
+      "title": "Silent Hill Mobile 3",
+      "subtitle": "The mansion remembers its sin.",
+      "vendor": "Konami",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.5,
+      "ratingCount": 56,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The mansion remembers its sin.",
+      "accentColor": "#c41d1d",
+      "description": "Silent Hill Mobile 3 is the worthy finale of the Silent Hill series which has been acclaimed by critics and fans alike. Reveal the dark secrets of this mysterious town and defeat the horror you are confronted with for the last time. Returning to the creepy orphanage, take control of two different characters, Emilie and Vincent, and try to solve the mystery of what really happened many years ago. Follow the deeply disturbing story in this atmospheric point-and-click adventure, in which you have to pass through the normal world and an alternate version of reality filled with horrifying monsters. The only way to survive is to solve a series of puzzles by gathering clues and useful items. Will you make it out alive?",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/silent-hill-mobile-3.png",
+      "bannerUrl": "assets/banners/silent-hill-mobile-3.png",
+      "screenshots": [
+        "assets/banners/silent-hill-mobile-3.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/connect2media_silenthillmobile3_en_Nokia_5320_v1_0_24_N73.jar",
+          "fileName": "connect2media_silenthillmobile3_en_Nokia_5320_v1_0_24_N73.jar",
+          "version": "1.0.24",
+          "midletClass": "GameMidlet",
+          "sizeBytes": 598237,
+          "sha256": "18ae8cdf77806cbd011d6341ce920e8930e25aad8bce0252b52ef2a153f2cbc9"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/connect2media_silenthillmobile3_en_Nokia_E61_v1_0_20_E71.jar",
+          "fileName": "connect2media_silenthillmobile3_en_Nokia_E61_v1_0_20_E71.jar",
+          "version": "1.0.20",
+          "midletClass": "GameMidlet",
+          "sizeBytes": 596324,
+          "sha256": "1e27bf57b4ede74221c7985381353dbd6735c30a56d4d8f95b54168226d6f2c8"
         }
       ]
     }
