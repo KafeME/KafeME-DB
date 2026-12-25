@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T14:23:53.852Z",
+  "updatedAt": "2026-12-25T14:40:58.895Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1042,6 +1042,51 @@
           "midletClass": "GloftGAN3",
           "sizeBytes": 906858,
           "sha256": "498bfc0ec7aebc19f27fed810f203fae63e4037848575c68cf861b38a3a67d6e"
+        }
+      ]
+    },
+    {
+      "id": "gangstar-4-rio-city-of-saints",
+      "title": "Gangstar 4  Rio: City of Saints",
+      "subtitle": "Revenge in the City of Saints.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.8,
+      "ratingCount": 52,
+      "releaseYear": 2011,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Revenge in the City of Saints.",
+      "accentColor": "#0a84ff",
+      "description": "For the first time ever in a sandbox game, you can explore the fascinating and dangerous city of Rio de Janeiro. Strike back at those who tried to kill you and left you for dead. With a new face and new reason to live, you’ll infiltrate your former gang and find out who needs to pay. With countless thrilling missions to play plus new weapons and vehicles like a jetpack and tank, you’ll become totally immersed in the gang life of Brazil’s most notorious city.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/gangstar-4-rio-city-of-saints.png",
+      "bannerUrl": "assets/banners/gangstar-4-rio-city-of-saints.png",
+      "screenshots": [
+        "assets/banners/gangstar-4-rio-city-of-saints.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Gangstar_Rio_SonyEricsson_K800i_EN_IGP_EU_109.jar",
+          "fileName": "Gangstar_Rio_SonyEricsson_K800i_EN_IGP_EU_109.jar",
+          "version": "1.0.9",
+          "midletClass": "GloftGRIO",
+          "sizeBytes": 1484334,
+          "sha256": "bb4828edd6a97719a9b2b05ebab815ee0affd0ff5eb677e48a1e6610932c416b"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Gangstar_Rio_Nokia_E71_EN_IGP_EU_108.jar",
+          "fileName": "Gangstar_Rio_Nokia_E71_EN_IGP_EU_108.jar",
+          "version": "1.0.8",
+          "midletClass": "GloftGRIO",
+          "sizeBytes": 931926,
+          "sha256": "fad42450520aea47af3c7efdfdc7b887ff277e9750f28f3f8bc557f08f7a5837"
         }
       ]
     }
