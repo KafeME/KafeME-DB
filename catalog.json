@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T14:14:13.551Z",
+  "updatedAt": "2026-12-25T14:23:53.852Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -997,6 +997,51 @@
           "midletClass": "GloftGAN2",
           "sizeBytes": 375574,
           "sha256": "901ed94de9899b1cb7817c7b53ff1ec76daac1ac60e17d897506ea3d9420e5f0"
+        }
+      ]
+    },
+    {
+      "id": "gangstar-3-miami-vindication",
+      "title": "Gangstar 3: Miami Vindication",
+      "subtitle": "Own Miami. Save your blood.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.2,
+      "ratingCount": 76,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Own Miami. Save your blood.",
+      "accentColor": "#de6e18",
+      "description": "Plunge into Miami gang life and live a fast-paced adventure in the streets of America’s wildest city. Gangstar: Miami Vindication features the most memorable crime story ever in a mobile game, set in hot locations across the city, indoors and out. Defeat the rival Armada gang, free your kidnapped little brother, and become the king of the city! Enjoy new amazing vehicles to drive, from regular cars & motorcycles to jet skis and even a helicopter!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/gangstar-3-miami-vindication.png",
+      "bannerUrl": "assets/banners/gangstar-3-miami-vindication.png",
+      "screenshots": [
+        "assets/banners/gangstar-3-miami-vindication.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Gangstar3_LARGE_SonyEricsson_K800i_EN_IGP_EU_118 (1).jar",
+          "fileName": "Gangstar3_LARGE_SonyEricsson_K800i_EN_IGP_EU_118 (1).jar",
+          "version": "1.1.8",
+          "midletClass": "GloftGAN3",
+          "sizeBytes": 1299284,
+          "sha256": "242af4df336b4704f48a9fb2c01e5fcd2e6740622ff44d3906c0b8cee773774f"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Gangstar3_Nokia_E5_EN_IGP_EU_108_E71.jar",
+          "fileName": "Gangstar3_Nokia_E5_EN_IGP_EU_108_E71.jar",
+          "version": "1.0.8",
+          "midletClass": "GloftGAN3",
+          "sizeBytes": 906858,
+          "sha256": "498bfc0ec7aebc19f27fed810f203fae63e4037848575c68cf861b38a3a67d6e"
         }
       ]
     }
