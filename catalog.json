@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T03:57:30.809Z",
+  "updatedAt": "2026-12-25T05:42:29.210Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -512,6 +512,51 @@
           "midletClass": "GloftPOPC",
           "sizeBytes": 623719,
           "sha256": "35e433e651499c37829fac7289705c02f0ec388ae558615de1a97a15db6e8464"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-2008-reboot",
+      "title": "Prince of Persia 2008 Reboot",
+      "subtitle": "A new epic journey begins",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "rating": 4.6,
+      "ratingCount": 52,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "A new epic journey begins",
+      "accentColor": "#e06900",
+      "description": "The Prince is back in a new kind of adventure where cooperation with the mysterious Elika will let you perform actions never before seen on a mobile. Partnered with Elika, prepare for amazing acrobatics and fight gigantic monsters with a mix of magic and electrifying combat techniques! To save the world from a magical menace that has contaminated everything in its path, you must be ready for anything: ride a dragon, swing from precariously high ropes and fight a multitude of enemies in gigantic environments full of traps and secrets to discover. Save the world from a menace with your partner, Elika! Fight monsters and ride dragons in this 3D platform adventure game on mobile!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia-2008-reboot.png",
+      "bannerUrl": "assets/banners/prince-of-persia-2008-reboot.jpg",
+      "screenshots": [
+        "assets/banners/prince-of-persia-2008-reboot.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/PrinceofPersia_1MB_Nokia_E52_EN_IGPL_EU_106_N86.jar",
+          "fileName": "PrinceofPersia_1MB_Nokia_E52_EN_IGPL_EU_106_N86.jar",
+          "version": "1.0.6",
+          "midletClass": "GloftPOPZ",
+          "sizeBytes": 959601,
+          "sha256": "a89092bd95f0ad6c2cce117e7ba9b1116461b99f5868d058356f8c4855502009"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/PrinceofPersia_NOKIA_E71_EN_IGPL_EU_100_E72.jar",
+          "fileName": "PrinceofPersia_NOKIA_E71_EN_IGPL_EU_100_E72.jar",
+          "version": "1.0.0",
+          "midletClass": "GloftPOPZ",
+          "sizeBytes": 605308,
+          "sha256": "24d90111af22d07ff8ac839d239566919878437561b6f60fcf21faf50e1517f5"
         }
       ]
     }
