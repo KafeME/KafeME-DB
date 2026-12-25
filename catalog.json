@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T05:42:29.210Z",
+  "updatedAt": "2026-12-25T06:47:00.562Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -557,6 +557,41 @@
           "midletClass": "GloftPOPZ",
           "sizeBytes": 605308,
           "sha256": "24d90111af22d07ff8ac839d239566919878437561b6f60fcf21faf50e1517f5"
+        }
+      ]
+    },
+    {
+      "id": "alien-shooter-3d",
+      "title": "Alien Shooter 3D",
+      "subtitle": "Defeat the lurking monsters.",
+      "vendor": "NET Lizard",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4,
+      "ratingCount": 50,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Defeat the lurking monsters.",
+      "accentColor": "#56a137",
+      "description": "Infinite darkness, ominous passages of a military complex became the residence of evil. Thousands of blood-thirsty monsters got into premises of military laboratory. Destroy monsters at any cost! They should not break loose! The various accoutrements, weapon and explosive will be given to you. They are strangers! And all of them should die! Otherwise all of us will be dead. The mankind has only one chance!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/alien-shooter-3d.png",
+      "bannerUrl": "assets/banners/alien-shooter-3d.jpg",
+      "screenshots": [
+        "assets/banners/alien-shooter-3d.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AlienShooter3D_EN_SerW900.jar",
+          "fileName": "AlienShooter3D_EN_SerW900.jar",
+          "version": "1.0",
+          "midletClass": "tr",
+          "sizeBytes": 515738,
+          "sha256": "75607016ebe1a4eb0251ea66453133b2ff3162c1e78b94814e6492a3e9945650"
         }
       ]
     }
