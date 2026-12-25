@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T14:57:07.307Z",
+  "updatedAt": "2026-12-25T15:26:29.945Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "gangstar-4-rio-city-of-saints",
-      "title": "Gangstar 4  Rio: City of Saints",
+      "title": "Gangstar Rio: City of Saints",
       "subtitle": "Revenge in the City of Saints.",
       "vendor": "Gameloft SA",
       "category": "Action",
