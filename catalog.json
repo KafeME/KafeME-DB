@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T10:22:31.633Z",
+  "updatedAt": "2026-12-25T10:43:03.139Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -862,6 +862,51 @@
           "midletClass": "DOSMidlet",
           "sizeBytes": 637353,
           "sha256": "9bb6733088cbce8b35a2615e5cdc00150d1cd4b404523aea6f4a6b9b959fc8c9"
+        }
+      ]
+    },
+    {
+      "id": "danger-dash",
+      "title": "Danger Dash",
+      "subtitle": "Only a real runner will survive!",
+      "vendor": "Gameloft SA",
+      "category": "Arcade",
+      "ageRating": "9+",
+      "rating": 4.6,
+      "ratingCount": 54,
+      "releaseYear": 2013,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Only a real runner will survive!",
+      "accentColor": "#ccc541",
+      "description": "Are you an adventurer? Push your speed to the limit & escape from evil tigers in exotic settings! Run, dodge obstacles & collect Artefacts, unlock levels & new characters! Track your ranking & leave all your friends in the dust!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/danger-dash.png",
+      "bannerUrl": "assets/banners/danger-dash.png",
+      "screenshots": [
+        "assets/banners/danger-dash.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/DangerDash_Sony_Ericsson_K800i_EN_IGP_IAP_EU_105.jar",
+          "fileName": "DangerDash_Sony_Ericsson_K800i_EN_IGP_IAP_EU_105.jar",
+          "version": "1.0.5",
+          "midletClass": "GloftJDMP",
+          "sizeBytes": 1313388,
+          "sha256": "8609ac0fc1a44d1ce0626fa467522755446fb8155d1d2a39412a30e739915dfe"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/DangerDash_Nokia_C3-00_EN_IGP_IAP_EU_108.jar",
+          "fileName": "DangerDash_Nokia_C3-00_EN_IGP_IAP_EU_108.jar",
+          "version": "1.0.8",
+          "midletClass": "GloftJDMP",
+          "sizeBytes": 871443,
+          "sha256": "7f3a3888994401235357aff892e825eba7482e40109d5654198b2f44bcf9df70"
         }
       ]
     }
