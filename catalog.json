@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T07:27:53.053Z",
+  "updatedAt": "2026-12-25T07:29:16.159Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -643,7 +643,7 @@
     {
       "id": "silent-hill-mobile-2",
       "title": "Silent Hill Mobile 2",
-      "subtitle": "",
+      "subtitle": "The hospital never discharges.",
       "vendor": "Konami",
       "category": "Action",
       "ageRating": "17+",
@@ -653,7 +653,7 @@
       "language": "EN",
       "featured": false,
       "featuredTag": "FEATURED",
-      "featuredHeadline": "",
+      "featuredHeadline": "The hospital never discharges.",
       "accentColor": "#ed2121",
       "description": "The darkness of Silent Hill descends upon us once again. This is the second mobile outing for the horrifying Silent Hill series and is a follow up to last year’s critically acclaimed mobile debut. Set in the town’s eerie hospital, there are plenty of suitably disturbed puzzles to master and hideous monsters to overcome while exploring sinister corridors and unfolding the twisted plot. Follow two parallel storylines, uncover secrets, and discover what brought Lucas and Vincent to this evil town. Featuring first person view, point-and-click gameplay, with high quality graphics, atmospheric sound effects and an immersive, deeply disturbing story, this adaption of the legendary horror series offers a truly scary and authentic Silent Hill experience!",
       "whatsNew": "",
