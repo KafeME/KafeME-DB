@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T07:16:04.119Z",
+  "updatedAt": "2026-12-25T07:27:53.053Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -637,6 +637,51 @@
           "midletClass": "M",
           "sizeBytes": 659522,
           "sha256": "3fd61207f9530d66c3100718df8d755cb1d9d59db37af21087c68c510fa8a1ad"
+        }
+      ]
+    },
+    {
+      "id": "silent-hill-mobile-2",
+      "title": "Silent Hill Mobile 2",
+      "subtitle": "",
+      "vendor": "Konami",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.3,
+      "ratingCount": 82,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "",
+      "accentColor": "#ed2121",
+      "description": "The darkness of Silent Hill descends upon us once again. This is the second mobile outing for the horrifying Silent Hill series and is a follow up to last year’s critically acclaimed mobile debut. Set in the town’s eerie hospital, there are plenty of suitably disturbed puzzles to master and hideous monsters to overcome while exploring sinister corridors and unfolding the twisted plot. Follow two parallel storylines, uncover secrets, and discover what brought Lucas and Vincent to this evil town. Featuring first person view, point-and-click gameplay, with high quality graphics, atmospheric sound effects and an immersive, deeply disturbing story, this adaption of the legendary horror series offers a truly scary and authentic Silent Hill experience!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/silent-hill-mobile-2.png",
+      "bannerUrl": "assets/banners/silent-hill-mobile-2.jpg",
+      "screenshots": [
+        "assets/banners/silent-hill-mobile-2.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/glu_shmobile2_sonye_k850_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "fileName": "glu_shmobile2_sonye_k850_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "version": "1.0.0",
+          "midletClass": "M",
+          "sizeBytes": 486695,
+          "sha256": "89bc80b08afe26a9680d1284de4a9e8f26aec4da16576c613207e2a12bc3f95f"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/glu_silenthillmobile2_nokia_e61_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "fileName": "glu_silenthillmobile2_nokia_e61_de_en_es_fr_it_pt_v1_0_0_full.jar",
+          "version": "1.0.0",
+          "midletClass": "M",
+          "sizeBytes": 485822,
+          "sha256": "a4878533c8f2f0bda20e62ccfe1791295370623fbe3857caff849beec6aa5f1c"
         }
       ]
     }
