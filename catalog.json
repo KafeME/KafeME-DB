@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T10:21:12.260Z",
+  "updatedAt": "2026-12-25T10:22:31.633Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -825,7 +825,7 @@
       "title": "Castlevania: Dawn of Sorrow",
       "subtitle": "A New Lord of Darkness Rises",
       "vendor": "Konami",
-      "category": "Action",
+      "category": "Adventure",
       "ageRating": "12+",
       "rating": 4.5,
       "ratingCount": 52,
