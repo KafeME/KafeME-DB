@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T08:00:19.929Z",
+  "updatedAt": "2026-12-26T08:11:03.135Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1354,9 +1354,9 @@
     },
     {
       "id": "prince-of-persia-2008-reboot",
-      "title": "Prince of Persia 2008 Reboot",
-      "platform": "j2me",
-      "linkedJ2meId": null,
+      "title": "Prince of Persia HD",
+      "platform": "symbian",
+      "linkedJ2meId": "prince-of-persia-2008-reboot",
       "subtitle": "A new legend rises from the sands.",
       "vendor": "Gameloft SA",
       "category": "Adventure",
@@ -1380,22 +1380,12 @@
         {
           "resolution": "240x320",
           "orientation": "portrait",
-          "path": "Roms/Portrait/PrinceofPersia_1MB_Nokia_E52_EN_IGPL_EU_106_N86.jar",
-          "fileName": "PrinceofPersia_1MB_Nokia_E52_EN_IGPL_EU_106_N86.jar",
-          "version": "1.0.6",
-          "midletClass": "GloftPOPZ",
-          "sizeBytes": 959601,
-          "sha256": "a89092bd95f0ad6c2cce117e7ba9b1116461b99f5868d058356f8c4855502009"
-        },
-        {
-          "resolution": "320x240",
-          "orientation": "landscape",
-          "path": "Roms/Landscape/PrinceofPersia_NOKIA_E71_EN_IGPL_EU_100_E72.jar",
-          "fileName": "PrinceofPersia_NOKIA_E71_EN_IGPL_EU_100_E72.jar",
-          "version": "1.0.0",
-          "midletClass": "GloftPOPZ",
-          "sizeBytes": 605308,
-          "sha256": "24d90111af22d07ff8ac839d239566919878437561b6f60fcf21faf50e1517f5"
+          "path": "Roms/Symbian/PrinceOfPersiaHD_NokiaN95_ML_104_signed (N81, N82, N96).sisx",
+          "fileName": "PrinceOfPersiaHD_NokiaN95_ML_104_signed (N81, N82, N96).sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5257272,
+          "sha256": "07e96c96cb04cccd2a4a2c1ea3068c3ccfff2ceedb5e4ec24b8b952c7c0d239f"
         }
       ]
     }
