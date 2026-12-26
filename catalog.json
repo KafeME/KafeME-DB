@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T17:25:26.015Z",
+  "updatedAt": "2026-12-26T17:26:40.864Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -16,7 +16,7 @@
       "ratingCount": 142,
       "releaseYear": 2007,
       "language": "EN",
-      "featured": true,
+      "featured": false,
       "featuredTag": "EDITOR’S CHOICE",
       "featuredHeadline": "Return to the rooftops of Acre & Jerusalem",
       "accentColor": "#C47A2B",
@@ -61,7 +61,7 @@
       "ratingCount": 1890,
       "releaseYear": 2009,
       "language": "EN",
-      "featured": true,
+      "featured": false,
       "featuredTag": "SERIES SPOTLIGHT",
       "featuredHeadline": "Strike from the shadows of Florence & Venice",
       "accentColor": "#3A6FA8",
