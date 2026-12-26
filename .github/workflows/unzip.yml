@@ -1,0 +1,35 @@
+name: Auto Unarchive Zips
+
+on:
+  push:
+    paths:
+      - '**.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and remove zip files
+        run: |
+          find . -type f -name "*.zip" -not -path '*/.*' | while read -r zipfile; do
+            dir=$(dirname "$zipfile")
+            echo "Extracting $zipfile into $dir..."
+            unzip -o -q "$zipfile" -d "$dir"
+            rm "$zipfile"
+          done
+
+      - name: Commit and push extracted files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Extract zip archives and remove original files"
+            git push
+          fi
