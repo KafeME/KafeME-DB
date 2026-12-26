@@ -1,27 +1,27 @@
-name: Auto Unarchive Zips
+name: Auto Unarchive 7z
 
 on:
   push:
     paths:
-      - '**.zip'
+      - '**.7z'
 
 permissions:
   contents: write
 
 jobs:
-  unzip:
+  unarchive:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract and remove zip files
+      - name: Extract and remove 7z files
         run: |
-          find . -type f -name "*.zip" -not -path '*/.*' | while read -r zipfile; do
-            dir=$(dirname "$zipfile")
-            echo "Extracting $zipfile into $dir..."
-            unzip -o -q "$zipfile" -d "$dir"
-            rm "$zipfile"
+          find . -type f -name "*.7z" -not -path '*/.*' | while read -r archive; do
+            dir=$(dirname "$archive")
+            echo "Extracting $archive into $dir..."
+            7z x "$archive" -o"$dir" -y
+            rm "$archive"
           done
 
       - name: Commit and push extracted files
@@ -30,6 +30,6 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Extract zip archives and remove original files"
+            git commit -m "Extract 7z archives and remove original files"
             git push
           fi
