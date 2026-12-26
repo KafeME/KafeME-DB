@@ -74,7 +74,7 @@
       'symbianNameWrap', 'symbianRomName', 'clearLinkedSymbianBtn',
       'iconPreviewImg', 'customIconFile', 'bannerPreviewImg', 'customBannerFile',
       'gameForm', 'fTitle', 'fId', 'fSubtitle', 'fVendor', 'fCategory',
-      'fAgeRating', 'fNsfw', 'fRating', 'fYear', 'fRatingCount', 'fLanguage',
+      'fAgeRating', 'fRating', 'fYear', 'fRatingCount', 'fLanguage',
       'fAccent', 'fAccentHex', 'fDescription', 'fWhatsNew',
       'fFeatured', 'featuredFields', 'fFeaturedTag', 'fFeaturedHeadline',
       'screenshotsInput', 'shotsStrip', 'progressWrap', 'progressFill', 'progressText',
@@ -91,7 +91,7 @@
       'catalogCount', 'catalogExportBtn', 'refreshCatalogBtn',
       'catalogSearch', 'catalogFilterCategory', 'catalogFilterStatus',
       'bulkEditPanel', 'bulkSelectedCount', 'bulkSelectVisibleBtn', 'bulkClearSelBtn', 'bulkDeleteBtn',
-      'beCategory', 'beVendor', 'beAgeRating', 'beNsfw', 'beFeatured', 'beFeaturedTag',
+      'beCategory', 'beVendor', 'beAgeRating', 'beFeatured', 'beFeaturedTag',
       'beRating', 'beYear', 'beLanguage', 'beApplyAccent', 'beAccent', 'bulkApplyBtn',
       'selectAllCheckbox', 'catalogShowingLabel', 'catalogTableBody', 'adminToast',
     ].forEach((id) => { dom[id] = $(id); });
@@ -674,7 +674,7 @@
     const symL = state.symbianLandscapeRom || (ctx.existingIsSymbian ? ctx.existing?.variants?.find((v) => v.orientation === 'landscape') : ctx.existingLinkedSym?.variants?.find((v) => v.orientation === 'landscape'));
     if (symP) badges.push('<span class="badge-mini badge-symbian">N95</span>');
     if (symL) badges.push('<span class="badge-mini badge-symbian">E71</span>');
-    if (dom.fNsfw?.checked || dom.fAgeRating.value === '18+') {
+    if (dom.fAgeRating.value === '18+') {
       badges.push('<span class="badge-mini badge-nsfw">18+</span>');
     }
     badges.push(`<span class="badge-mini">★ ${Number(dom.fRating.value || 4.8).toFixed(1)}</span>`);
@@ -719,7 +719,6 @@
     state.newScreenshots = [];
     dom.gameForm.reset();
     dom.fAgeRating.value = '12+';
-    if (dom.fNsfw) dom.fNsfw.checked = false;
     dom.fRating.value = '4.8';
     dom.fYear.value = '2010';
     dom.fRatingCount.value = '500';
@@ -813,9 +812,7 @@
     dom.fSubtitle.value = game.subtitle || '';
     dom.fVendor.value = game.vendor || '';
     dom.fCategory.value = game.category || 'Action';
-    const isNsfw = isNsfwEntry(game);
-    dom.fAgeRating.value = isNsfw ? '18+' : (game.ageRating || '12+');
-    if (dom.fNsfw) dom.fNsfw.checked = isNsfw;
+    dom.fAgeRating.value = isNsfwEntry(game) ? '18+' : (game.ageRating || '12+');
     dom.fRating.value = game.rating ?? 4.8;
     dom.fYear.value = game.releaseYear ?? 2010;
     dom.fRatingCount.value = game.ratingCount ?? 0;
@@ -931,8 +928,8 @@
       return;
     }
 
-    const isNsfw = Boolean(dom.fNsfw?.checked) || dom.fAgeRating.value === '18+';
-    const ageRating = isNsfw ? '18+' : dom.fAgeRating.value;
+    const ageRating = dom.fAgeRating.value;
+    const isNsfw = ageRating === '18+';
 
     const uploadTasks = [];
 
@@ -1535,7 +1532,6 @@
     dom.beCategory.value = '';
     dom.beVendor.value = '';
     dom.beAgeRating.value = '';
-    if (dom.beNsfw) dom.beNsfw.value = '';
     dom.beFeatured.value = '';
     dom.beFeaturedTag.value = '';
     dom.beRating.value = '';
@@ -1553,13 +1549,7 @@
     if (dom.beVendor.value.trim()) patch.vendor = dom.beVendor.value.trim();
     if (dom.beAgeRating.value) {
       patch.ageRating = dom.beAgeRating.value;
-      if (dom.beAgeRating.value === '18+') patch.nsfw = true;
-    }
-    if (dom.beNsfw?.value === 'true') {
-      patch.nsfw = true;
-      patch.ageRating = '18+';
-    } else if (dom.beNsfw?.value === 'false') {
-      patch.nsfw = false;
+      patch.nsfw = dom.beAgeRating.value === '18+';
     }
     if (dom.beFeatured.value === 'true') patch.featured = true;
     if (dom.beFeatured.value === 'false') patch.featured = false;
@@ -1585,9 +1575,7 @@
     state.catalog.games = state.catalog.games.map((g) => {
       if (state.selectedIds.has(g.id)) {
         changed++;
-        const next = { ...g, ...patch };
-        if (patch.nsfw === false && next.ageRating === '18+') next.ageRating = '17+';
-        return next;
+        return { ...g, ...patch };
       }
       return g;
     });
@@ -1694,17 +1682,8 @@
       });
     }
 
-    if (dom.fAgeRating && dom.fNsfw) {
-      dom.fAgeRating.addEventListener('change', () => {
-        if (dom.fAgeRating.value === '18+') dom.fNsfw.checked = true;
-        else if (dom.fNsfw.checked) dom.fNsfw.checked = false;
-        updatePreview();
-      });
-      dom.fNsfw.addEventListener('change', () => {
-        if (dom.fNsfw.checked) dom.fAgeRating.value = '18+';
-        else if (dom.fAgeRating.value === '18+') dom.fAgeRating.value = '17+';
-        updatePreview();
-      });
+    if (dom.fAgeRating) {
+      dom.fAgeRating.addEventListener('change', updatePreview);
     }
     dom.customIconFile.addEventListener('change', async (e) => {
       if (e.target.files?.[0]) {
