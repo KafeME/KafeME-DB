@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T17:14:13.849Z",
+  "updatedAt": "2026-12-26T17:25:26.015Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1482,6 +1482,44 @@
           "midletClass": "SexVisit",
           "sizeBytes": 247694,
           "sha256": "da25e3964329c0d1bfb1422ef5ad8a32295bb6ce02db17bc814962a55829878b"
+        }
+      ]
+    },
+    {
+      "id": "spider-man-3",
+      "title": "Spider-Man 3",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "The greatest battle lies within",
+      "vendor": "Sony Pictures",
+      "category": "Action",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 72,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The greatest battle lies within",
+      "accentColor": "#b81f1f",
+      "description": "Spider-Man is in for the fight of his life against a lethal mix of villains Play as Spider-Man in a web-slinging adventure. Can you stop villains New Goblin, Sandman, and Venom from capturing New York?",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/spider-man-3.png",
+      "bannerUrl": "assets/banners/spider-man-3.jpg",
+      "screenshots": [
+        "assets/banners/spider-man-3.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/spider-man3_sgh-d600_de_en_es_fr_it_pt_v1_0_3.jar",
+          "fileName": "spider-man3_sgh-d600_de_en_es_fr_it_pt_v1_0_3.jar",
+          "version": "1.0.3",
+          "midletClass": "spiderman3MIDlet",
+          "sizeBytes": 505015,
+          "sha256": "44232824789e3f8179040cfe74a28106a641f9a46f45d53e4a2a68a014ff102c"
         }
       ]
     }
