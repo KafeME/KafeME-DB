@@ -121,14 +121,13 @@
           <button type="button" class="btn ghost small hidden" id="cancelEditBtn">New Game</button>
         </div>
 
-        <!-- Platform / Mode Selector: J2ME vs Standalone Symbian vs Linked Symbian -->
-        <div class="platform-selector" id="platformSelector" role="radiogroup" aria-label="Game platform">
-          <button type="button" class="platform-btn active" data-platform-mode="j2me">J2ME (.jar)</button>
-          <button type="button" class="platform-btn" data-platform-mode="symbian_standalone">Symbian (Standalone)</button>
-          <button type="button" class="platform-btn" data-platform-mode="symbian_linked">Symbian (Linked)</button>
+        <!-- Unified 4-Slot Upload System: Portrait/Landscape J2ME + Portrait/Landscape Symbian -->
+        <div class="upload-mode-bar" id="uploadModeBar">
+          <span class="release-mode-pill" id="releaseModePill">Waiting for ROM</span>
+          <span class="tiny muted" id="releaseModeHint">Upload a J2ME ROM first for standalone or linked Symbian, or a Symbian ROM first for standalone Symbian.</span>
         </div>
 
-        <div class="dropzone-grid" id="j2meDropzones">
+        <div class="dropzone-grid four-slots" id="allRomDropzones">
           <div class="dropzone" id="dropPortrait" data-orientation="portrait">
             <input type="file" id="filePortrait" accept=".jar" hidden />
             <div class="dz-icon">
@@ -137,7 +136,8 @@
                 <line x1="12" y1="18" x2="12.01" y2="18" />
               </svg>
             </div>
-            <strong>Portrait 240×320</strong>
+            <strong>Portrait J2ME</strong>
+            <span class="dz-sub">240×320 · .jar</span>
             <span class="dz-status" id="portraitStatus">Tap or drop .jar</span>
           </div>
 
@@ -149,42 +149,48 @@
                 <line x1="18" y1="12" x2="18.01" y2="12" />
               </svg>
             </div>
-            <strong>Landscape 320×240</strong>
+            <strong>Landscape J2ME</strong>
+            <span class="dz-sub">320×240 · .jar</span>
             <span class="dz-status" id="landscapeStatus">Tap or drop .jar</span>
+          </div>
+
+          <div class="dropzone symbian-dropzone" id="dropSymbianPortrait" data-symbian-orientation="portrait">
+            <input type="file" id="fileSymbianPortrait" accept=".sis,.sisx,.n-gage,.ngage" hidden />
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M9.5 7h5M9.5 11h5M12 17h.01" />
+              </svg>
+            </div>
+            <strong>Portrait Symbian</strong>
+            <span class="dz-sub">240×320 · Nokia N95</span>
+            <span class="dz-status" id="symbianPortraitStatus">Tap or drop .sis/.sisx/.n-gage</span>
+          </div>
+
+          <div class="dropzone symbian-dropzone" id="dropSymbianLandscape" data-symbian-orientation="landscape">
+            <input type="file" id="fileSymbianLandscape" accept=".sis,.sisx,.n-gage,.ngage" hidden />
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2.5" />
+                <path d="M7 9.5v5M11 9.5v5M17 12h.01" />
+              </svg>
+            </div>
+            <strong>Landscape Symbian</strong>
+            <span class="dz-sub">320×240 · Nokia E71</span>
+            <span class="dz-status" id="symbianLandscapeStatus">Tap or drop .sis/.sisx/.n-gage</span>
           </div>
         </div>
 
-        <!-- Symbian ROM Dropzone & Optional Link to Existing J2ME Game -->
-        <div class="symbian-upload-panel hidden" id="symbianUploadPanel">
-          <div class="dropzone symbian-dropzone" id="dropSymbian">
-            <input type="file" id="fileSymbian" accept=".sis,.sisx,.n-gage,.ngage" hidden />
-            <div class="dz-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="3" />
-                <path d="M9 7h6M9 11h6M12 16h.01" />
-              </svg>
-            </div>
-            <strong>Symbian S60v3 / N-Gage ROM (Nokia N95)</strong>
-            <span class="dz-status" id="symbianStatus">Tap or drop .sis / .sisx / .n-gage</span>
-          </div>
-
-          <div class="symbian-name-wrap hidden" id="symbianNameWrap">
-            <label class="field">
-              <span>Symbian Game Name *</span>
-              <input type="text" id="symbianRomName" placeholder="e.g. Asphalt 3: Street Rules HD" />
+        <!-- Shown ONLY when J2ME is primary AND a Portrait/Landscape Symbian ROM is attached -->
+        <div class="symbian-name-wrap hidden" id="symbianNameWrap">
+          <div class="symbian-name-head">
+            <label class="field" style="flex:1">
+              <span>Linked Symbian Game Name *</span>
+              <input type="text" id="symbianRomName" placeholder="e.g. Assassin's Creed HD" />
             </label>
-            <p class="tiny muted">Synced with Game Title below. Uploaded to <code>Roms/Symbian/</code> and shown in the Store’s High Res tab.</p>
+            <button type="button" class="btn ghost small" id="clearLinkedSymbianBtn">Clear Symbian</button>
           </div>
-
-          <div class="symbian-link-wrap hidden" id="symbianLinkWrap">
-            <label class="field">
-              <span>Link to Existing J2ME Game *</span>
-              <select id="fLinkedJ2meId">
-                <option value="">— Select a J2ME game —</option>
-              </select>
-            </label>
-            <p class="tiny muted">Appears under “High Res version available” on the selected J2ME game’s page.</p>
-          </div>
+          <p class="tiny muted">All other details (icon, banner, screenshots, description, category, 18+ rating, vendor, year) sync automatically from the J2ME release.</p>
         </div>
 
         <div class="artwork-row">
@@ -258,6 +264,7 @@
                 <option value="9+">9+</option>
                 <option value="12+" selected>12+</option>
                 <option value="17+">17+</option>
+                <option value="18+">18+ (NSFW)</option>
               </select>
             </label>
             <label class="field">
@@ -302,6 +309,10 @@
             <label class="checkbox-inline">
               <input type="checkbox" id="fFeatured" />
               <span><strong>Feature in “Today” Hero Carousel</strong></span>
+            </label>
+            <label class="checkbox-inline" style="margin-top:6px;">
+              <input type="checkbox" id="fNsfw" />
+              <span><strong>18+ / NSFW Listing</strong> <span class="tiny muted">(hidden until user enables NSFW in Content Preferences)</span></span>
             </label>
             <div class="field-grid cols-2" id="featuredFields">
               <label class="field">
@@ -424,6 +435,7 @@
               <option value="9+">9+</option>
               <option value="12+" selected>12+</option>
               <option value="17+">17+</option>
+              <option value="18+">18+ (NSFW)</option>
             </select>
           </label>
           <label class="field">
@@ -515,6 +527,8 @@
           <option value="all">All Status</option>
           <option value="featured">Featured Only</option>
           <option value="standard">Standard Only</option>
+          <option value="nsfw">NSFW (18+) Only</option>
+          <option value="sfw">SFW Only</option>
         </select>
       </div>
 
@@ -557,6 +571,15 @@
               <option value="9+">9+</option>
               <option value="12+">12+</option>
               <option value="17+">17+</option>
+              <option value="18+">18+ (NSFW)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>NSFW (18+)</span>
+            <select id="beNsfw">
+              <option value="">— No change —</option>
+              <option value="true">Mark 18+ NSFW</option>
+              <option value="false">Mark Safe (SFW)</option>
             </select>
           </label>
           <label class="field">

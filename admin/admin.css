@@ -513,58 +513,73 @@ code {
   align-items: start;
 }
 
-.platform-selector {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 4px;
-  margin-bottom: 14px;
+.upload-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
   border-radius: 12px;
   background: var(--surface-3);
   border: 1px solid var(--border);
 }
 
-.platform-btn {
-  border: none;
-  border-radius: 9px;
-  padding: 8px 10px;
-  font-size: 12px;
-  font-weight: 700;
+.release-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--surface-2);
   color: var(--muted);
-  background: transparent;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.release-mode-pill.j2me {
+  background: rgba(10, 132, 255, 0.16);
+  color: #60a5fa;
+  border-color: rgba(10, 132, 255, 0.35);
+}
+.release-mode-pill.linked {
+  background: linear-gradient(115deg, rgba(10, 132, 255, 0.22) 0%, rgba(168, 85, 247, 0.24) 55%, rgba(236, 72, 153, 0.22) 100%);
+  color: #e9d5ff;
+  border-color: rgba(168, 85, 247, 0.45);
+}
+.release-mode-pill.symbian {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.38);
 }
 
-.platform-btn.active {
-  background: var(--accent, #0a84ff);
-  color: #ffffff;
-}
-
-.platform-btn.active[data-platform-mode^="symbian"] {
-  background: linear-gradient(115deg, #059669 0%, #4f46e5 55%, #db2777 100%);
-}
-
-.symbian-upload-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 14px;
+.dz-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .symbian-dropzone {
-  border-color: rgba(34, 197, 94, 0.45);
+  border-color: rgba(34, 197, 94, 0.42);
 }
 
-.symbian-name-wrap,
-.symbian-link-wrap {
+.symbian-name-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 12px;
+  margin-bottom: 14px;
   border-radius: 12px;
   background: var(--surface-2, var(--surface-3));
-  border: 1px solid var(--border);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.symbian-name-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
 }
 
 .badge-symbian {
@@ -576,6 +591,12 @@ code {
 .badge-linked {
   background: rgba(99, 102, 241, 0.18) !important;
   color: #a5b4fc !important;
+}
+
+.badge-nsfw {
+  background: rgba(255, 69, 58, 0.16) !important;
+  color: #ff453a !important;
+  border: 1px solid rgba(255, 69, 58, 0.38);
 }
 
 .dropzone-grid {
