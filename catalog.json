@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T07:25:53.692Z",
+  "updatedAt": "2026-12-26T07:35:22.978Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1349,6 +1349,43 @@
           "midletClass": "GLoftLVNI",
           "sizeBytes": 620774,
           "sha256": "0f1785ba6e9b28384e588dd9a30146bf4d4f750a19c34d43a28d9764448f7403"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-hd",
+      "title": "Assassin's creed HD",
+      "platform": "symbian",
+      "linkedJ2meId": "assassins-creed",
+      "subtitle": "Stealth Action Across the Holy Land",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "17+",
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Stealth Action Across the Holy Land",
+      "accentColor": "#C47A2B",
+      "description": "Jerusalem, 1191 A.D. The Third Crusade is tearing the Holy Land apart. You play Altair, a disgraced Master Assassin, sent to kill eight men (both Saracens and Crusaders) in order to end the Third Crusade. Along the way, you discover that the men share a dark secret - one that threatens not only the Holy Land - but the entire world. Assassin’s Creed is the new franchise that redefines the action/adventure genre with an innovative, rich gameplay that provides a well-balanced mix of stealth, chaotic action and riddle-solving exploration in the midst of 4 vivid, responsive environments.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/assassins-creed.png",
+      "bannerUrl": "assets/banners/assassins-creed.jpg",
+      "screenshots": [
+        "assets/banners/assassins-creed.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/ASCD_HD_Nokia_N95_111_SSigned_N81_N82.sisx",
+          "fileName": "ASCD_HD_Nokia_N95_111_SSigned_N81_N82.sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5299328,
+          "sha256": "8bbc4d82ce7baf46ac8886f43ccdf24a9c17e8a385474e0c6c50ae60979b0f78"
         }
       ]
     }
