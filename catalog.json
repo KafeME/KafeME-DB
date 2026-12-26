@@ -3,11 +3,13 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T03:47:04.584Z",
+  "updatedAt": "2026-12-26T07:24:18.653Z",
   "games": [
     {
       "id": "assassins-creed",
-      "title": "Assassin’s Creed",
+      "title": "Assassin’s Creed HD",
+      "platform": "symbian",
+      "linkedJ2meId": "assassins-creed",
       "subtitle": "Stealth Action Across the Holy Land",
       "vendor": "Gameloft SA",
       "category": "Action",
@@ -31,22 +33,12 @@
         {
           "resolution": "240x320",
           "orientation": "portrait",
-          "path": "Roms/Portrait/AssassinsCreed.jar",
-          "fileName": "AssassinsCreed.jar",
-          "version": "1.0.2",
-          "midletClass": "GLoftASCR",
-          "sizeBytes": 646417,
-          "sha256": "2f8cab7bf99d473aecf5efd7ee1c6474da98826e9a004a9615497370a630acb9"
-        },
-        {
-          "resolution": "320x240",
-          "orientation": "landscape",
-          "path": "Roms/Landscape/AssassinsCreed.jar",
-          "fileName": "AssassinsCreed.jar",
-          "version": "1.0.1",
-          "midletClass": "GLoftASCR",
-          "sizeBytes": 385009,
-          "sha256": "74ce2e943e26ebbf53ac6fa7c059fc2f34df44a90e24f090e58ea2ae166e6200"
+          "path": "Roms/Symbian/ASCD_HD_Nokia_N95_111_SSigned_N81_N82.sisx",
+          "fileName": "ASCD_HD_Nokia_N95_111_SSigned_N81_N82.sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5299328,
+          "sha256": "8bbc4d82ce7baf46ac8886f43ccdf24a9c17e8a385474e0c6c50ae60979b0f78"
         }
       ]
     },
