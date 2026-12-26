@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T17:26:40.864Z",
+  "updatedAt": "2026-12-26T17:30:37.539Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1499,9 +1499,9 @@
       "ratingCount": 72,
       "releaseYear": 2010,
       "language": "EN",
-      "featured": false,
-      "featuredTag": "FEATURED",
-      "featuredHeadline": "The greatest battle lies within",
+      "featured": true,
+      "featuredTag": "EDITOR'S CHOICE",
+      "featuredHeadline": "Save new york with Spidey's adventure",
       "accentColor": "#b81f1f",
       "description": "Spider-Man is in for the fight of his life against a lethal mix of villains Play as Spider-Man in a web-slinging adventure. Can you stop villains New Goblin, Sandman, and Venom from capturing New York?",
       "whatsNew": "",
