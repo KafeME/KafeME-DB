@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T08:49:43.712Z",
+  "updatedAt": "2026-12-26T08:56:19.027Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1396,6 +1396,43 @@
           "midletClass": "GloftPOPZ",
           "sizeBytes": 605308,
           "sha256": "24d90111af22d07ff8ac839d239566919878437561b6f60fcf21faf50e1517f5"
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia-hd",
+      "title": "Prince Of Persia HD",
+      "platform": "symbian",
+      "linkedJ2meId": "prince-of-persia",
+      "subtitle": "A new legend rises from the sands.",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "A new legend rises from the sands.",
+      "accentColor": "#e34949",
+      "description": "Adapted from 2008 Prince of Persia Reboot.\nThe Prince is back in a new kind of adventure where cooperation with the mysterious Elika will let you perform actions never before seen on a mobile. Partnered with Elika, prepare for amazing acrobatics and fight gigantic monsters with a mix of magic and electrifying combat techniques! To save the world from a magical menace that has contaminated everything in its path, you must be ready for anything: ride a dragon, swing from precariously high ropes and fight a multitude of enemies in gigantic environments full of traps and secrets to discover. Save the world from a menace with your partner, Elika! Fight monsters and ride dragons in this 3D platform adventure game on mobile!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/prince-of-persia.png",
+      "bannerUrl": "assets/banners/prince-of-persia.jpg",
+      "screenshots": [
+        "assets/banners/prince-of-persia.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/PrinceOfPersiaHD_NokiaN95_ML_104_signed (N81, N82, N96).sisx",
+          "fileName": "PrinceOfPersiaHD_NokiaN95_ML_104_signed (N81, N82, N96).sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5257272,
+          "sha256": "07e96c96cb04cccd2a4a2c1ea3068c3ccfff2ceedb5e4ec24b8b952c7c0d239f"
         }
       ]
     }
