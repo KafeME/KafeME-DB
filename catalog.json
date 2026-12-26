@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-25T16:41:39.768Z",
+  "updatedAt": "2026-12-26T03:47:04.584Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1312,6 +1312,51 @@
           "midletClass": "GloftNYN2",
           "sizeBytes": 680916,
           "sha256": "823d24f65fba61e19786b25d6cae42d05c439f97eb6b92d500261294707f7ad0"
+        }
+      ]
+    },
+    {
+      "id": "las-vegas-nights-temptations-in-the-city",
+      "title": "Las Vegas Nights: Temptations in The City",
+      "subtitle": "The night is yours!",
+      "vendor": "Gameloft SA",
+      "category": "Strategy",
+      "ageRating": "17+",
+      "rating": 4.2,
+      "ratingCount": 36,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The night is yours!",
+      "accentColor": "#2481f2",
+      "description": "Cruise down the famous Strip with your pockets full of cash, spend fortunes in the most famous casinos, sprawl out in the most incredible suites, enter the city’s hottest clubs, and flirt with the most glamorous stars before it’s your turn to become the king or queen of the city. Once Las Vegas Nights: Temptations in the City is downloaded onto your mobile phone, all this will be within your reach! But hold on…glory and wealth have to be earned. It’s up to you to work (honestly or not!) and meet the right people who can help you achieve your dreams.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/las-vegas-nights-temptations-in-the-city.png",
+      "bannerUrl": "assets/banners/las-vegas-nights-temptations-in-the-city.png",
+      "screenshots": [
+        "assets/banners/las-vegas-nights-temptations-in-the-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/LasVegasNights_SonyEricssonK800_EN_IGP_EU_109.jar",
+          "fileName": "LasVegasNights_SonyEricssonK800_EN_IGP_EU_109.jar",
+          "version": "1.0.9",
+          "midletClass": "GLoftLVNI",
+          "sizeBytes": 626055,
+          "sha256": "abfbea7f059b2d95af1714b09e3a823348c2fdc6f260b696db2fd7927dac3c23"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Las_Vegas_Nights_NokiaE62_EN_EUR_IGP_116_E71.jar",
+          "fileName": "Las_Vegas_Nights_NokiaE62_EN_EUR_IGP_116_E71.jar",
+          "version": "1.1.6",
+          "midletClass": "GLoftLVNI",
+          "sizeBytes": 620774,
+          "sha256": "0f1785ba6e9b28384e588dd9a30146bf4d4f750a19c34d43a28d9764448f7403"
         }
       ]
     }
