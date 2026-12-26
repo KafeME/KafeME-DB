@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T08:47:30.857Z",
+  "updatedAt": "2026-12-26T08:49:43.712Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "prince-of-persia",
-      "title": "Prince of Persia",
+      "title": "Prince Of Persia",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "A new legend rises from the sands.",
