@@ -116,12 +116,19 @@
         <div class="card-head">
           <div class="card-head-text">
             <h2 id="editorHeading">Add New J2ME Game</h2>
-            <p class="muted">Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill metadata &amp; extract the icon.</p>
+            <p class="muted" id="editorSubheading">Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill metadata &amp; extract the icon.</p>
           </div>
           <button type="button" class="btn ghost small hidden" id="cancelEditBtn">New Game</button>
         </div>
 
-        <div class="dropzone-grid">
+        <!-- Platform / Mode Selector: J2ME vs Standalone Symbian vs Linked Symbian -->
+        <div class="platform-selector" id="platformSelector" role="radiogroup" aria-label="Game platform">
+          <button type="button" class="platform-btn active" data-platform-mode="j2me">J2ME (.jar)</button>
+          <button type="button" class="platform-btn" data-platform-mode="symbian_standalone">Symbian (Standalone)</button>
+          <button type="button" class="platform-btn" data-platform-mode="symbian_linked">Symbian (Linked)</button>
+        </div>
+
+        <div class="dropzone-grid" id="j2meDropzones">
           <div class="dropzone" id="dropPortrait" data-orientation="portrait">
             <input type="file" id="filePortrait" accept=".jar" hidden />
             <div class="dz-icon">
@@ -144,6 +151,39 @@
             </div>
             <strong>Landscape 320×240</strong>
             <span class="dz-status" id="landscapeStatus">Tap or drop .jar</span>
+          </div>
+        </div>
+
+        <!-- Symbian ROM Dropzone & Optional Link to Existing J2ME Game -->
+        <div class="symbian-upload-panel hidden" id="symbianUploadPanel">
+          <div class="dropzone symbian-dropzone" id="dropSymbian">
+            <input type="file" id="fileSymbian" accept=".sis,.sisx,.n-gage,.ngage" hidden />
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="3" />
+                <path d="M9 7h6M9 11h6M12 16h.01" />
+              </svg>
+            </div>
+            <strong>Symbian S60v3 / N-Gage ROM (Nokia N95)</strong>
+            <span class="dz-status" id="symbianStatus">Tap or drop .sis / .sisx / .n-gage</span>
+          </div>
+
+          <div class="symbian-name-wrap hidden" id="symbianNameWrap">
+            <label class="field">
+              <span>Symbian Game Name *</span>
+              <input type="text" id="symbianRomName" placeholder="e.g. Asphalt 3: Street Rules HD" />
+            </label>
+            <p class="tiny muted">Synced with Game Title below. Uploaded to <code>Roms/Symbian/</code> and shown in the Store’s High Res tab.</p>
+          </div>
+
+          <div class="symbian-link-wrap hidden" id="symbianLinkWrap">
+            <label class="field">
+              <span>Link to Existing J2ME Game *</span>
+              <select id="fLinkedJ2meId">
+                <option value="">— Select a J2ME game —</option>
+              </select>
+            </label>
+            <p class="tiny muted">Appears under “High Res version available” on the selected J2ME game’s page.</p>
           </div>
         </div>
 

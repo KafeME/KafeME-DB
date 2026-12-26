@@ -36,8 +36,10 @@
     },
     catalogSha: null,
     editingId: null,
+    platformMode: 'j2me', // 'j2me' | 'symbian_standalone' | 'symbian_linked'
     portraitJar: null,
     landscapeJar: null,
+    symbianRom: null,
     customIcon: null,
     customBanner: null,
     existingIconUrl: '',
@@ -62,7 +64,10 @@
       'ghOwner', 'ghRepo', 'ghBranch', 'ghToken', 'rememberToken',
       'connectBtn', 'disconnectBtn',
       'singleSection', 'bulkUploadSection', 'catalogSection', 'tabCatalogCount',
-      'editorHeading', 'cancelEditBtn',
+      'editorHeading', 'editorSubheading', 'cancelEditBtn',
+      'platformSelector', 'j2meDropzones', 'symbianUploadPanel',
+      'dropSymbian', 'fileSymbian', 'symbianStatus',
+      'symbianNameWrap', 'symbianRomName', 'symbianLinkWrap', 'fLinkedJ2meId',
       'dropPortrait', 'filePortrait', 'portraitStatus',
       'dropLandscape', 'fileLandscape', 'landscapeStatus',
       'iconPreviewImg', 'customIconFile', 'bannerPreviewImg', 'customBannerFile',
@@ -631,6 +636,7 @@
     state.existingBannerUrl = '';
     state.existingScreenshots = [];
     state.newScreenshots = [];
+    state.symbianRom = null;
     dom.gameForm.reset();
     dom.fAgeRating.value = '12+';
     dom.fRating.value = '4.8';
@@ -645,7 +651,14 @@
     dom.landscapeStatus.textContent = 'Tap or drop .jar';
     dom.filePortrait.value = '';
     dom.fileLandscape.value = '';
+    if (dom.dropSymbian) dom.dropSymbian.classList.remove('loaded');
+    if (dom.symbianStatus) dom.symbianStatus.textContent = 'Tap or drop .sis / .sisx / .n-gage';
+    if (dom.fileSymbian) dom.fileSymbian.value = '';
+    if (dom.symbianRomName) dom.symbianRomName.value = '';
+    if (dom.symbianNameWrap) dom.symbianNameWrap.classList.add('hidden');
+    if (dom.fLinkedJ2meId) dom.fLinkedJ2meId.value = '';
     dom.manifestSummary.classList.add('hidden');
+    setPlatformMode('j2me');
     dom.editorHeading.textContent = 'Add New J2ME Game';
     dom.cancelEditBtn.classList.add('hidden');
     dom.publishBtn.textContent = 'Publish to KafeME-DB';
@@ -653,10 +666,91 @@
     updatePreview();
   }
 
+  function populateLinkedJ2meDropdown(selectedId = '') {
+    if (!dom.fLinkedJ2meId) return;
+    const j2meGames = state.catalog.games
+      .filter((g) => String(g.platform || '').toLowerCase() !== 'symbian')
+      .slice()
+      .sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    const cur = selectedId || dom.fLinkedJ2meId.value || '';
+    dom.fLinkedJ2meId.innerHTML = '<option value="">— Select a J2ME game —</option>' +
+      j2meGames.map((g) => (
+        `<option value="${escapeHtml(g.id)}"${g.id === cur ? ' selected' : ''}>${escapeHtml(g.title)}</option>`
+      )).join('');
+  }
+
+  function setPlatformMode(mode) {
+    state.platformMode = mode;
+    const isSymbian = mode !== 'j2me';
+    const isLinked = mode === 'symbian_linked';
+    document.querySelectorAll('.platform-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.platformMode === mode);
+    });
+    if (dom.j2meDropzones) dom.j2meDropzones.classList.toggle('hidden', isSymbian);
+    if (dom.symbianUploadPanel) dom.symbianUploadPanel.classList.toggle('hidden', !isSymbian);
+    if (dom.symbianLinkWrap) dom.symbianLinkWrap.classList.toggle('hidden', !isLinked);
+    if (dom.symbianNameWrap) {
+      dom.symbianNameWrap.classList.toggle('hidden', !isSymbian || (!state.symbianRom && !state.editingId));
+    }
+    if (isLinked) populateLinkedJ2meDropdown();
+    if (!state.editingId) {
+      if (mode === 'j2me') {
+        dom.editorHeading.textContent = 'Add New J2ME Game';
+        if (dom.editorSubheading) dom.editorSubheading.innerHTML = 'Drop a 240×320 Portrait and/or 320×240 Landscape <code>.jar</code> to auto-fill metadata &amp; extract the icon.';
+      } else if (mode === 'symbian_linked') {
+        dom.editorHeading.textContent = 'Add Linked Symbian Game';
+        if (dom.editorSubheading) dom.editorSubheading.innerHTML = 'Upload a Symbian <code>.sis</code> / <code>.sisx</code> / <code>.n-gage</code> ROM, name it, and link it to an existing J2ME game.';
+      } else {
+        dom.editorHeading.textContent = 'Add Standalone Symbian Game';
+        if (dom.editorSubheading) dom.editorSubheading.innerHTML = 'Upload a Symbian <code>.sis</code> / <code>.sisx</code> / <code>.n-gage</code> ROM and fill in the game details.';
+      }
+    }
+  }
+
+  async function handleSymbianRomFile(file) {
+    const extMatch = file.name.match(/\.(sisx|sis|n-gage|ngage)$/i);
+    if (!extMatch) {
+      showToast('Please select a .sis, .sisx, or .n-gage file.');
+      return;
+    }
+    const buf = new Uint8Array(await file.arrayBuffer());
+    const sha256 = await sha256Hex(buf);
+    const cleanName = file.name.replace(/\.(sisx|sis|n-gage|ngage)$/i, '').replace(/[_]+/g, ' ').trim();
+    state.symbianRom = {
+      fileName: file.name,
+      bytes: buf,
+      sizeBytes: buf.length,
+      sha256,
+    };
+    dom.dropSymbian.classList.add('loaded');
+    dom.symbianStatus.textContent = `${file.name} (${formatBytes(buf.length)})`;
+    dom.symbianNameWrap.classList.remove('hidden');
+    dom.symbianRomName.value = dom.fTitle.value.trim() || cleanName;
+    if (!dom.fTitle.value.trim()) {
+      dom.fTitle.value = cleanName;
+      if (!state.editingId) dom.fId.value = slugify(cleanName);
+    }
+    if (buf.length > 65 * 1024 * 1024) {
+      showToast('Note: ROM exceeds ~65 MB; GitHub Contents API may reject files over ~70 MB.');
+    }
+    updatePreview();
+  }
+
   function loadGameIntoEditor(game) {
     setMode('single');
     resetEditor();
     state.editingId = game.id;
+    const isSym = String(game.platform || '').toLowerCase() === 'symbian';
+    if (isSym) {
+      setPlatformMode(game.linkedJ2meId ? 'symbian_linked' : 'symbian_standalone');
+      populateLinkedJ2meDropdown(game.linkedJ2meId || '');
+      if (dom.symbianNameWrap) dom.symbianNameWrap.classList.remove('hidden');
+      if (dom.symbianRomName) dom.symbianRomName.value = game.title || '';
+      const sv = (game.variants || [])[0];
+      if (sv && dom.symbianStatus) dom.symbianStatus.textContent = `Existing: ${sv.fileName} (${formatBytes(sv.sizeBytes)})`;
+    } else {
+      setPlatformMode('j2me');
+    }
     dom.editorHeading.textContent = `Edit: ${game.title}`;
     dom.cancelEditBtn.classList.remove('hidden');
     dom.publishBtn.textContent = 'Save & Publish Update';
@@ -683,10 +777,12 @@
     state.existingBannerUrl = game.bannerUrl || '';
     state.existingScreenshots = Array.isArray(game.screenshots) ? [...game.screenshots] : [];
 
-    const pv = (game.variants || []).find((v) => v.orientation === 'portrait');
-    const lv = (game.variants || []).find((v) => v.orientation === 'landscape');
-    if (pv) dom.portraitStatus.textContent = `Existing: ${pv.fileName} (v${pv.version})`;
-    if (lv) dom.landscapeStatus.textContent = `Existing: ${lv.fileName} (v${lv.version})`;
+    if (!isSym) {
+      const pv = (game.variants || []).find((v) => v.orientation === 'portrait');
+      const lv = (game.variants || []).find((v) => v.orientation === 'landscape');
+      if (pv) dom.portraitStatus.textContent = `Existing: ${pv.fileName} (v${pv.version})`;
+      if (lv) dom.landscapeStatus.textContent = `Existing: ${lv.fileName} (v${lv.version})`;
+    }
 
     renderShotsStrip();
     updatePreview();
@@ -701,10 +797,19 @@
 
   async function publishGame(e) {
     e.preventDefault();
-    const id = slugify(dom.fId.value.trim() || dom.fTitle.value.trim());
-    const title = dom.fTitle.value.trim();
+    const isSymbianMode = state.platformMode !== 'j2me';
+    const isLinkedMode = state.platformMode === 'symbian_linked';
+    const symbianTitle = isSymbianMode && dom.symbianRomName?.value.trim() ? dom.symbianRomName.value.trim() : '';
+    const title = (dom.fTitle.value.trim() || symbianTitle);
+    const id = slugify(dom.fId.value.trim() || title);
     if (!id || !title) {
       showToast('Game title and ID are required.');
+      return;
+    }
+
+    const linkedJ2meId = isLinkedMode ? (dom.fLinkedJ2meId?.value || '').trim() : '';
+    if (isLinkedMode && !linkedJ2meId) {
+      showToast('Select an existing J2ME game to link this Symbian ROM to.');
       return;
     }
 
@@ -715,42 +820,67 @@
     const variants = existing ? [...(existing.variants || [])] : [];
     const uploadTasks = [];
 
-    if (state.portraitJar) {
-      const path = `Roms/Portrait/${state.portraitJar.fileName}`;
-      uploadTasks.push({ label: `Uploading Portrait JAR (${state.portraitJar.fileName})…`, path, base64: bytesToBase64(state.portraitJar.bytes) });
-      const entry = {
-        resolution: '240x320', orientation: 'portrait', path,
-        fileName: state.portraitJar.fileName, version: state.portraitJar.version,
-        midletClass: state.portraitJar.midletClass, sizeBytes: state.portraitJar.sizeBytes, sha256: state.portraitJar.sha256,
-      };
-      const idx = variants.findIndex((v) => v.orientation === 'portrait');
-      if (idx >= 0) variants[idx] = entry;
-      else variants.unshift(entry);
-    }
+    if (isSymbianMode) {
+      if (state.symbianRom) {
+        const path = `Roms/Symbian/${state.symbianRom.fileName}`;
+        uploadTasks.push({
+          label: `Uploading Symbian ROM (${state.symbianRom.fileName})…`,
+          path,
+          base64: bytesToBase64(state.symbianRom.bytes),
+        });
+        variants.splice(0, variants.length, {
+          resolution: '240x320',
+          orientation: 'portrait',
+          path,
+          fileName: state.symbianRom.fileName,
+          version: 'N95',
+          midletClass: 'SYMBIAN',
+          sizeBytes: state.symbianRom.sizeBytes,
+          sha256: state.symbianRom.sha256,
+        });
+      }
+      if (!variants.length) {
+        showToast('Upload a Symbian .sis, .sisx, or .n-gage ROM file.');
+        return;
+      }
+    } else {
+      if (state.portraitJar) {
+        const path = `Roms/Portrait/${state.portraitJar.fileName}`;
+        uploadTasks.push({ label: `Uploading Portrait JAR (${state.portraitJar.fileName})…`, path, base64: bytesToBase64(state.portraitJar.bytes) });
+        const entry = {
+          resolution: '240x320', orientation: 'portrait', path,
+          fileName: state.portraitJar.fileName, version: state.portraitJar.version,
+          midletClass: state.portraitJar.midletClass, sizeBytes: state.portraitJar.sizeBytes, sha256: state.portraitJar.sha256,
+        };
+        const idx = variants.findIndex((v) => v.orientation === 'portrait');
+        if (idx >= 0) variants[idx] = entry;
+        else variants.unshift(entry);
+      }
 
-    if (state.landscapeJar) {
-      const path = `Roms/Landscape/${state.landscapeJar.fileName}`;
-      uploadTasks.push({ label: `Uploading Landscape JAR (${state.landscapeJar.fileName})…`, path, base64: bytesToBase64(state.landscapeJar.bytes) });
-      const entry = {
-        resolution: '320x240', orientation: 'landscape', path,
-        fileName: state.landscapeJar.fileName, version: state.landscapeJar.version,
-        midletClass: state.landscapeJar.midletClass, sizeBytes: state.landscapeJar.sizeBytes, sha256: state.landscapeJar.sha256,
-      };
-      const idx = variants.findIndex((v) => v.orientation === 'landscape');
-      if (idx >= 0) variants[idx] = entry;
-      else variants.push(entry);
-    }
+      if (state.landscapeJar) {
+        const path = `Roms/Landscape/${state.landscapeJar.fileName}`;
+        uploadTasks.push({ label: `Uploading Landscape JAR (${state.landscapeJar.fileName})…`, path, base64: bytesToBase64(state.landscapeJar.bytes) });
+        const entry = {
+          resolution: '320x240', orientation: 'landscape', path,
+          fileName: state.landscapeJar.fileName, version: state.landscapeJar.version,
+          midletClass: state.landscapeJar.midletClass, sizeBytes: state.landscapeJar.sizeBytes, sha256: state.landscapeJar.sha256,
+        };
+        const idx = variants.findIndex((v) => v.orientation === 'landscape');
+        if (idx >= 0) variants[idx] = entry;
+        else variants.push(entry);
+      }
 
-    if (!variants.length) {
-      showToast('Drop at least one Portrait or Landscape .jar file.');
-      return;
+      if (!variants.length) {
+        showToast('Drop at least one Portrait or Landscape .jar file.');
+        return;
+      }
     }
 
     let iconUrl = state.existingIconUrl;
     if (state.customIcon) {
       iconUrl = `assets/icons/${id}.${state.customIcon.ext}`;
       uploadTasks.push({ label: 'Uploading custom icon…', path: iconUrl, base64: bytesToBase64(state.customIcon.bytes) });
-    } else if (state.landscapeJar?.iconBytes || state.portraitJar?.iconBytes) {
+    } else if (!isSymbianMode && (state.landscapeJar?.iconBytes || state.portraitJar?.iconBytes)) {
       const iconBytes = state.landscapeJar?.iconBytes || state.portraitJar?.iconBytes;
       iconUrl = `assets/icons/${id}.png`;
       uploadTasks.push({ label: 'Uploading extracted icon…', path: iconUrl, base64: bytesToBase64(iconBytes) });
@@ -775,6 +905,8 @@
 
     const newGameObj = {
       id, title,
+      platform: isSymbianMode ? 'symbian' : 'j2me',
+      linkedJ2meId: isSymbianMode ? (linkedJ2meId || null) : null,
       subtitle: dom.fSubtitle.value.trim(),
       vendor: dom.fVendor.value.trim() || 'Unknown Studio',
       category: dom.fCategory.value,
@@ -1158,6 +1290,7 @@
       : `Showing ${visible.length} of ${allGames.length}`;
 
     updateBulkEditUI(visible);
+    populateLinkedJ2meDropdown();
 
     if (!visible.length) {
       dom.catalogTableBody.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px;">No matching games found.</td></tr>';
@@ -1166,7 +1299,13 @@
 
     dom.catalogTableBody.innerHTML = visible.map((g) => {
       const checked = state.selectedIds.has(g.id);
-      const editions = (g.variants || []).map((v) => `<span class="badge-mini">${escapeHtml(v.resolution.replace('x', '×'))}</span>`).join(' ');
+      const isSym = String(g.platform || '').toLowerCase() === 'symbian';
+      const linkedParent = isSym && g.linkedJ2meId
+        ? state.catalog.games.find((x) => x.id === g.linkedJ2meId)
+        : null;
+      const editions = isSym
+        ? `<span class="badge-mini badge-symbian">SYMBIAN</span>${linkedParent ? ` <span class="badge-mini badge-linked">→ ${escapeHtml(linkedParent.title)}</span>` : ''}`
+        : (g.variants || []).map((v) => `<span class="badge-mini">${escapeHtml(v.resolution.replace('x', '×'))}</span>`).join(' ');
       const statusBadge = `<span class="status-badge${g.featured ? ' featured' : ''}">${g.featured ? 'Featured' : 'Standard'}</span>`;
       const ratingText = `★ ${Number(g.rating || 4.8).toFixed(1)}`;
       return `
@@ -1356,6 +1495,58 @@
     // Single editor
     wireSingleDropzone(dom.dropPortrait, dom.filePortrait, 'portrait');
     wireSingleDropzone(dom.dropLandscape, dom.fileLandscape, 'landscape');
+    document.querySelectorAll('.platform-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setPlatformMode(btn.dataset.platformMode));
+    });
+    if (dom.dropSymbian && dom.fileSymbian) {
+      dom.dropSymbian.addEventListener('click', () => dom.fileSymbian.click());
+      dom.fileSymbian.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handleSymbianRomFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dom.dropSymbian.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dom.dropSymbian.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dom.dropSymbian.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dom.dropSymbian.classList.remove('dragover');
+        });
+      });
+      dom.dropSymbian.addEventListener('drop', (e) => {
+        if (e.dataTransfer?.files?.[0]) handleSymbianRomFile(e.dataTransfer.files[0]);
+      });
+    }
+    if (dom.symbianRomName) {
+      dom.symbianRomName.addEventListener('input', () => {
+        const val = dom.symbianRomName.value;
+        dom.fTitle.value = val;
+        if (!state.editingId) dom.fId.value = slugify(val);
+        updatePreview();
+      });
+    }
+    if (dom.fLinkedJ2meId) {
+      dom.fLinkedJ2meId.addEventListener('change', () => {
+        const parent = state.catalog.games.find((g) => g.id === dom.fLinkedJ2meId.value);
+        if (!parent || state.editingId) return;
+        if (!dom.fVendor.value.trim()) dom.fVendor.value = parent.vendor || '';
+        if (!dom.fSubtitle.value.trim()) dom.fSubtitle.value = parent.subtitle || '';
+        dom.fCategory.value = parent.category || 'Action';
+        dom.fAgeRating.value = parent.ageRating || '12+';
+        dom.fYear.value = parent.releaseYear || 2010;
+        if (!dom.fDescription.value.trim()) dom.fDescription.value = parent.description || '';
+        if (parent.accentColor) {
+          dom.fAccent.value = parent.accentColor;
+          dom.fAccentHex.value = parent.accentColor;
+        }
+        if (!state.customIcon && !state.existingIconUrl) state.existingIconUrl = parent.iconUrl || '';
+        if (!state.customBanner && !state.existingBannerUrl) state.existingBannerUrl = parent.bannerUrl || '';
+        updatePreview();
+      });
+    }
     dom.customIconFile.addEventListener('change', async (e) => {
       if (e.target.files?.[0]) {
         state.customIcon = await readImageFile(e.target.files[0]);
