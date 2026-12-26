@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T08:56:19.027Z",
+  "updatedAt": "2026-12-26T15:59:45.052Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1408,6 +1408,7 @@
       "vendor": "Gameloft SA",
       "category": "Action",
       "ageRating": "12+",
+      "nsfw": false,
       "rating": 4.8,
       "ratingCount": 500,
       "releaseYear": 2008,
@@ -1433,6 +1434,16 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 5257272,
           "sha256": "07e96c96cb04cccd2a4a2c1ea3068c3ccfff2ceedb5e4ec24b8b952c7c0d239f"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Symbian/PrinceOfPersiaHD_Nokia_E71_ML_105_SSigned.sis",
+          "fileName": "PrinceOfPersiaHD_Nokia_E71_ML_105_SSigned.sis",
+          "version": "E71",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5172548,
+          "sha256": "37ce43cdaf643b52d4f1b0c156576e3cf8ce9c6eebcef70d3b13da2ef5a231a3"
         }
       ]
     }
