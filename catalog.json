@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T07:58:13.595Z",
+  "updatedAt": "2026-12-27T08:06:50.961Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2019,44 +2019,6 @@
           "midletClass": "GloftASP3",
           "sizeBytes": 339378,
           "sha256": "2f6e2c4da1d0ba8359ff701d1da3e96d175978b749b7d2629e6455de1b922504"
-        }
-      ]
-    },
-    {
-      "id": "asphalt-3-street-rules-hd",
-      "title": "Asphalt 3: Street Rules HD",
-      "platform": "symbian",
-      "linkedJ2meId": "asphalt-3-street-rules",
-      "subtitle": "Outrun the cops, own the block.",
-      "vendor": "Gameloft SA",
-      "category": "Action",
-      "ageRating": "9+",
-      "nsfw": false,
-      "rating": 4.6,
-      "ratingCount": 52,
-      "releaseYear": 2006,
-      "language": "EN",
-      "featured": false,
-      "featuredTag": "FEATURED",
-      "featuredHeadline": "Outrun the cops, own the block.",
-      "accentColor": "#2e7d48",
-      "description": "The best mobile phone racing game returns to throw you right into the heart of the underground racing world.",
-      "whatsNew": "",
-      "iconUrl": "assets/icons/asphalt-3-street-rules.png",
-      "bannerUrl": "assets/banners/asphalt-3-street-rules.png",
-      "screenshots": [
-        "assets/banners/asphalt-3-street-rules.png"
-      ],
-      "variants": [
-        {
-          "resolution": "240x320",
-          "orientation": "portrait",
-          "path": "Roms/Symbian/Asphalt_3_Street_Rules_Nokia_N73_N95.SISX",
-          "fileName": "Asphalt_3_Street_Rules_Nokia_N73_N95.SISX",
-          "version": "N95",
-          "midletClass": "SYMBIAN",
-          "sizeBytes": 3895392,
-          "sha256": "783125793fda9cbfa0b7627592ebb2809eedd0ffc14b9d14b7e61e11372a3a19"
         }
       ]
     }
