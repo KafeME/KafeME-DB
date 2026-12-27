@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:22:01.211Z",
+  "updatedAt": "2026-12-27T08:36:38.506Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2105,6 +2105,102 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 5213280,
           "sha256": "48396d944ec6d52240da03a350e4be7db1b9487408b5573635cb621e9c026858"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-4-elite-racing",
+      "title": "Asphalt 4 : Elite Racing",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Become the ultimate VIP.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 76,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Become the ultimate VIP.",
+      "accentColor": "#24849c",
+      "description": "Face the world's richest drivers in high-speed races through traffic. Choose among 10 dream cars and bikes from the world's most prestigious manufacturers, such as Ferrari and Bugatti, and zoom through the streets of Monte Carlo, New York, Shanghai, Paris, Dubai, and Beverly Hills to impose your style. Check your rides in your own garage and spend millions to tune them. The police await you in each city with roadblocks and helicopters to try and confiscate your expensive toy, so you'll need to drive to the limit to avoid them. Can you become the ultimate VIP of urban racing?",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-4-elite-racing.png",
+      "bannerUrl": "assets/banners/asphalt-4-elite-racing.png",
+      "screenshots": [
+        "assets/banners/asphalt-4-elite-racing.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Asphalt4_nokiaN95_EN_IGPL_EU_120.jar",
+          "fileName": "Asphalt4_nokiaN95_EN_IGPL_EU_120.jar",
+          "version": "1.2.0",
+          "midletClass": "GloftASP4",
+          "sizeBytes": 617182,
+          "sha256": "b25c855e5b04364e1e5ec36f06f32750f73a9e4a6ef1545a9dbe2b973a6e284b"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Asphalt4_Nokia_C3_00_ML_IGP_BFLL_106_E71.jar",
+          "fileName": "Asphalt4_Nokia_C3_00_ML_IGP_BFLL_106_E71.jar",
+          "version": "1.0.6",
+          "midletClass": "GloftASP4",
+          "sizeBytes": 1159440,
+          "sha256": "6318b47af55af19e0a6fe80c7d2f8c8d3c81d4f9e59881f4087e69893f8bdc84"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-4-elite-racing-hd",
+      "title": "Asphalt 4: Elite Racing HD",
+      "platform": "symbian",
+      "linkedJ2meId": "asphalt-4-elite-racing",
+      "subtitle": "Become the ultimate VIP.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 76,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Become the ultimate VIP.",
+      "accentColor": "#24849c",
+      "description": "Face the world's richest drivers in high-speed races through traffic. Choose among 10 dream cars and bikes from the world's most prestigious manufacturers, such as Ferrari and Bugatti, and zoom through the streets of Monte Carlo, New York, Shanghai, Paris, Dubai, and Beverly Hills to impose your style. Check your rides in your own garage and spend millions to tune them. The police await you in each city with roadblocks and helicopters to try and confiscate your expensive toy, so you'll need to drive to the limit to avoid them. Can you become the ultimate VIP of urban racing?",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-4-elite-racing.png",
+      "bannerUrl": "assets/banners/asphalt-4-elite-racing.png",
+      "screenshots": [
+        "assets/banners/asphalt-4-elite-racing.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/Asphalt4_3D_Nokia_N95_EN_DE_SP_FR_IT_NONIGP_103_signed.sisx",
+          "fileName": "Asphalt4_3D_Nokia_N95_EN_DE_SP_FR_IT_NONIGP_103_signed.sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 4510772,
+          "sha256": "6226026d83ee98c3d186b03e3a50071e953d4b6da8abb850364dcda290a1bea8"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Symbian/Asphalt_4_Elite_Racing_HD_Nokia_E71_v101.sisx",
+          "fileName": "Asphalt_4_Elite_Racing_HD_Nokia_E71_v101.sisx",
+          "version": "E71",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 4587896,
+          "sha256": "2a9ee3e400095d1bbf67730a9c613f51c60c203567693801539948eefec7da16"
         }
       ]
     }
