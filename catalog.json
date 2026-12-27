@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T05:59:50.933Z",
+  "updatedAt": "2026-12-27T06:09:15.136Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1705,6 +1705,44 @@
           "midletClass": "GloftAS2M",
           "sizeBytes": 1394669,
           "sha256": "7de06e3606f34e201e198b2185df9ce29363fbcbe257e39e7789dafee91e2f23"
+        }
+      ]
+    },
+    {
+      "id": "ultimate-spider-man",
+      "title": "Ultimate Spider Man",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Spiderman's ultimate adventure.",
+      "vendor": "Mforma group, Inc",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.1,
+      "ratingCount": 12,
+      "releaseYear": 2005,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Spiderman's ultimate adventure.",
+      "accentColor": "#d60202",
+      "description": "In the story, players can now destroy the criminal elements in the city, not only on behalf of Spider-Man, but from time to time to transform into an evil superhero named Venom. This character is available in particular the long jump. Use your super punches and do not let the enemy defeat you.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/ultimate-spider-man.png",
+      "bannerUrl": "assets/banners/ultimate-spider-man.jpg",
+      "screenshots": [
+        "assets/banners/ultimate-spider-man.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/UltimateSpider-Man_S40v3a (1).jar",
+          "fileName": "UltimateSpider-Man_S40v3a (1).jar",
+          "version": "1.2.19",
+          "midletClass": "SpiderMan",
+          "sizeBytes": 286948,
+          "sha256": "fd38b73afc712aec02fd40efda70ad0846c9a246c0ece780ea700d312b93faf7"
         }
       ]
     }
