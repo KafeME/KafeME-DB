@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:28:28.319Z",
+  "updatedAt": "2026-12-27T15:29:50.307Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2446,7 +2446,7 @@
     },
     {
       "id": "need-for-speed-the-run",
-      "title": "Need for Speed The Run",
+      "title": "Need for Speed: The Run",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "Race for your life.",
