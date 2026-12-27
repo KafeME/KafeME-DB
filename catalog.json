@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:29:50.307Z",
+  "updatedAt": "2026-12-27T15:32:08.258Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2489,6 +2489,54 @@
           "midletClass": "com.ea.nfs10.MonkeyApp",
           "sizeBytes": 578776,
           "sha256": "39a1d1326cce7edaeb42afafd5d14eebf7430f84dd0969dd8d35ae721b9f48bc"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-shift",
+      "title": "Need for Speed: Shift",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Built by racers for racers.",
+      "vendor": "Electronic Arts",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.1,
+      "ratingCount": 32,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Built by racers for racers.",
+      "accentColor": "#d6d6d6",
+      "description": "GET BEHIND THE WHEEL OF THE WORLD'S #1 RACING FRANCHISE! Explode onto the circuit in the fastest, hottest cars around. Tear through the streets of Chicago, Dubai, Italy & London in 24 Street and Pro-Racing events. From the second you hit the gas, start earning points and trophies for Aggressiveness, Precision & Style. Upgrade your ride with Top Speed, Handling, Acceleration & Nitrous features as you race to defeat the world's top 3 professional drivers. Experience the THRILL OF PURE RACING TODAY!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-shift.png",
+      "bannerUrl": "assets/banners/need-for-speed-shift.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-shift.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/electronicarts_needforspeedshift_de_en_es_fr_it_SonyEricsson_W910i_v7_2_2 (1).jar",
+          "fileName": "electronicarts_needforspeedshift_de_en_es_fr_it_SonyEricsson_W910i_v7_2_2 (1).jar",
+          "version": "7.2.2",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 915224,
+          "sha256": "3372356ea26cfaca1da613d9028d0fc6d767f00d6a41a15ac8334372935b1cd8"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/electronicarts_needforspeedshift_de_en_es_fr_it_Nokia_E71_v7_1_40.jar",
+          "fileName": "electronicarts_needforspeedshift_de_en_es_fr_it_Nokia_E71_v7_1_40.jar",
+          "version": "7.1.40",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 836634,
+          "sha256": "b2cd033ca7820f72d53b1b5ca3d0a93f118a64141deb072d0aa7e0d45dea2d73"
         }
       ]
     }
