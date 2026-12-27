@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T07:04:46.250Z",
+  "updatedAt": "2026-12-27T07:08:49.525Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1867,6 +1867,44 @@
           "midletClass": "cMIDlet",
           "sizeBytes": 256562,
           "sha256": "df6d4ed64e06af8ac33bb31c7deda981b5cb729f6aef7ca7c5a3e3b7aad32977"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-urban-gt-3d",
+      "title": "Asphalt Urban GT 3D",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "3D nitro, cops, and speed.",
+      "vendor": "Gameloft",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "3D nitro, cops, and speed.",
+      "accentColor": "#ffdd00",
+      "description": "Race through traffic, including police and opponents' vehicles, on awesome urban circuits (Paris, Miami, and Hong Kong). With the cash you win after each race, buy luxury sports cars, choosing from a range of models from the most prestigious car manufacturers.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-urban-gt-3d.png",
+      "bannerUrl": "assets/banners/asphalt-urban-gt-3d.png",
+      "screenshots": [
+        "assets/banners/asphalt-urban-gt-3d.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AsphaltUrbanGT3D_s40v3a.jar",
+          "fileName": "AsphaltUrbanGT3D_s40v3a.jar",
+          "version": "1.0.5",
+          "midletClass": "Asphalt3D",
+          "sizeBytes": 347678,
+          "sha256": "6bc9122e10e1f6a02d02422a972d8ea3bc15c6f0fe675708a890e3e2b86b68be"
         }
       ]
     }
