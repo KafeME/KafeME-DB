@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T11:51:20.403Z",
+  "updatedAt": "2026-12-27T11:53:06.913Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2350,11 +2350,11 @@
     },
     {
       "id": "need-for-speed-hot-pursuit-bonus-edition",
-      "title": "Need for Speed Hot Pursuit Bonus Edition",
+      "title": "Need for Speed: Hot Pursuit Bonus Edition",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "Which side are you on?",
-      "vendor": "Electronic Arts Inc. by dedomil.net",
+      "vendor": "Electronic Arts Inc.",
       "category": "Racing",
       "ageRating": "9+",
       "nsfw": false,
