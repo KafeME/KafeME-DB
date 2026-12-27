@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T02:10:03.295Z",
+  "updatedAt": "2026-12-27T05:49:23.290Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1609,6 +1609,54 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 2908240,
           "sha256": "e7edc2c0f9e13d56eb0d15996635a2c54a4d96eb12e33dc20a7af51f4b1a4150"
+        }
+      ]
+    },
+    {
+      "id": "the-amazing-spider-man",
+      "title": "The Amazing Spider Man",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "The untold story begins",
+      "vendor": "Gameloft SA",
+      "category": "Action",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.6,
+      "ratingCount": 82,
+      "releaseYear": 2012,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "The untold story begins",
+      "accentColor": "#c7242f",
+      "description": "Peter Parker, an outcast high-schooler, is bitten by a mutated spider and finds himself developing amazing abilities. He soon has to make life-altering choices, master his powers and shape his destiny to become a hero that can stand against the Lizard and his minions, who have invaded the city. Become the Amazing Spider-Man to free the streets of New York, fighting and weaving your way through 10 huge levels including Central Park, the Port District, the Museum District and more.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/the-amazing-spider-man.png",
+      "bannerUrl": "assets/banners/the-amazing-spider-man.jpg",
+      "screenshots": [
+        "assets/banners/the-amazing-spider-man.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/TheAmazingSpiderMan_SonyEricsson_K800i_J108i_J108a_T715_T715a_T818_W580i_W705_W715_W995_EN_IGP_EU_127.jar",
+          "fileName": "TheAmazingSpiderMan_SonyEricsson_K800i_J108i_J108a_T715_T715a_T818_W580i_W705_W715_W995_EN_IGP_EU_127.jar",
+          "version": "1.2.7",
+          "midletClass": "GloftTASM",
+          "sizeBytes": 1575624,
+          "sha256": "2144a4aeeef067fafaeff23d3125a4ba6cf54cdca259d07771408d2aa8e8d071"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/TheAmazingSpiderMan_Nokia_E71_EN_IGP_EU_104.jar",
+          "fileName": "TheAmazingSpiderMan_Nokia_E71_EN_IGP_EU_104.jar",
+          "version": "1.0.4",
+          "midletClass": "GloftTASM",
+          "sizeBytes": 1029589,
+          "sha256": "aaf60712d2f1ed39ddb7f175561a4de0506509dfece4f05e507af87f64ba52b3"
         }
       ]
     }
