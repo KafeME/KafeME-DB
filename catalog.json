@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:36:38.506Z",
+  "updatedAt": "2026-12-27T08:50:34.677Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2201,6 +2201,54 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 4587896,
           "sha256": "2a9ee3e400095d1bbf67730a9c613f51c60c203567693801539948eefec7da16"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-6-adrenaline",
+      "title": "Asphalt 6: Adrenaline",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Race hard. Feel the rush.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.6,
+      "ratingCount": 52,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Race hard. Feel the rush.",
+      "accentColor": "#c235cc",
+      "description": "Get an adrenaline rush in the latest edition of Asphalt 6: Adrenaline. For the time being you can form an opinion about Java-game only on the basis of screenshots available. However, this game does not require a review; everybody will surely try to play Asphalt 6!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-6-adrenaline.png",
+      "bannerUrl": "assets/banners/asphalt-6-adrenaline.png",
+      "screenshots": [
+        "assets/banners/asphalt-6-adrenaline.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Asphalt6_SonyEricsson_K770i_K800i_T818_W580i_W705_W995_EN_IGP_EU_100.jar",
+          "fileName": "Asphalt6_SonyEricsson_K770i_K800i_T818_W580i_W705_W995_EN_IGP_EU_100.jar",
+          "version": "1.0.0",
+          "midletClass": "GloftASP6",
+          "sizeBytes": 1536093,
+          "sha256": "c69fc85a6a7d4b907c8ef7ed9bd02d29ed2c8c34aa1c25f5dbf8bbbdc1572f19"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Asphalt6_Nokia_E71_EN_IGP_EU_102.jar",
+          "fileName": "Asphalt6_Nokia_E71_EN_IGP_EU_102.jar",
+          "version": "1.0.2",
+          "midletClass": "GloftASP6",
+          "sizeBytes": 1058176,
+          "sha256": "f5fbc2ee8dd010a7a52cb9a7dccd8b4a5bf0cd4653b65ea14af44b45ee4a1a77"
         }
       ]
     }
