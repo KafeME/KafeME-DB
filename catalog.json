@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T01:57:17.279Z",
+  "updatedAt": "2026-12-27T02:10:03.295Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1523,6 +1523,92 @@
           "midletClass": "spiderman3MIDlet",
           "sizeBytes": 505015,
           "sha256": "44232824789e3f8179040cfe74a28106a641f9a46f45d53e4a2a68a014ff102c"
+        }
+      ]
+    },
+    {
+      "id": "spider-man-toxic-city",
+      "title": "Spider-Man: Toxic City",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Immerse in goblins and Spiderman",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.5,
+      "ratingCount": 500,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Immerse in goblins and Spiderman",
+      "accentColor": "#d91e1e",
+      "description": "Green Goblin is releasing a serum that will turn innocent civilians into mutant monsters. As Spider-Man, you will encounter arch enemies including Electro, Shocker, Rhino, Vulture, Doc Oc and many more. Defeat these dangerous foes and gather their DNA to produce an antidote to Green Goblin’s mutant serum. As the story unfolds, you will discover exciting new abilities such as web-swinging, wall-crawling and fighting moves. State of the art animation and design faithfully recapture the sleek, dark and comic book essence of the original Spider-Man. Stop Green Goblin's plans in a Spider-Man beat'em up action game. Fight Doc Oc, Rhino, Shocker and more. Even play as Mary Jane and Peter Parker.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/spider-man-toxic-city.png",
+      "bannerUrl": "assets/banners/spider-man-toxic-city.png",
+      "screenshots": [
+        "assets/banners/spider-man-toxic-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/SpiderMan_Toxic_City_1MB_SonyEricsson_K800i_S500i_W580i_W880i_EN_IGP_EU_116.jar",
+          "fileName": "SpiderMan_Toxic_City_1MB_SonyEricsson_K800i_S500i_W580i_W880i_EN_IGP_EU_116.jar",
+          "version": "1.1.6",
+          "midletClass": "GloftSPDN",
+          "sizeBytes": 1019506,
+          "sha256": "eefdfb43834135580e23a751a5fca08e7121b68afbbb24b3cdff23bdff4f695b"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Spiderman_Toxic_City_Nokia_E71_LG_GW300_EN_IGP_EU_122.jar",
+          "fileName": "Spiderman_Toxic_City_Nokia_E71_LG_GW300_EN_IGP_EU_122.jar",
+          "version": "1.2.2",
+          "midletClass": "GloftSPDN",
+          "sizeBytes": 709325,
+          "sha256": "11c32a14f698aea3284bec8484d95711da72eb515c391633f3c90e451377d1df"
+        }
+      ]
+    },
+    {
+      "id": "spider-man-toxic-city-hd",
+      "title": "Spider-Man: Toxic City HD",
+      "platform": "symbian",
+      "linkedJ2meId": "spider-man-toxic-city",
+      "subtitle": "Immerse in goblins and Spiderman",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.5,
+      "ratingCount": 500,
+      "releaseYear": 2009,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Immerse in goblins and Spiderman",
+      "accentColor": "#d91e1e",
+      "description": "Green Goblin is releasing a serum that will turn innocent civilians into mutant monsters. As Spider-Man, you will encounter arch enemies including Electro, Shocker, Rhino, Vulture, Doc Oc and many more. Defeat these dangerous foes and gather their DNA to produce an antidote to Green Goblin’s mutant serum. As the story unfolds, you will discover exciting new abilities such as web-swinging, wall-crawling and fighting moves. State of the art animation and design faithfully recapture the sleek, dark and comic book essence of the original Spider-Man. Stop Green Goblin's plans in a Spider-Man beat'em up action game. Fight Doc Oc, Rhino, Shocker and more. Even play as Mary Jane and Peter Parker.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/spider-man-toxic-city.png",
+      "bannerUrl": "assets/banners/spider-man-toxic-city.png",
+      "screenshots": [
+        "assets/banners/spider-man-toxic-city.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/SpiderMan_Symbian_N81_ALL_NONIGP_V110_ACS_ADV_N95_N82.sisx",
+          "fileName": "SpiderMan_Symbian_N81_ALL_NONIGP_V110_ACS_ADV_N95_N82.sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 2908240,
+          "sha256": "e7edc2c0f9e13d56eb0d15996635a2c54a4d96eb12e33dc20a7af51f4b1a4150"
         }
       ]
     }
