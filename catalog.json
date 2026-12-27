@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T06:27:37.690Z",
+  "updatedAt": "2026-12-27T06:30:07.761Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1614,7 +1614,7 @@
     },
     {
       "id": "the-amazing-spider-man",
-      "title": "The Amazing Spider Man",
+      "title": "The Amazing Spider-Man",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "The untold story begins",
