@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T05:50:48.706Z",
+  "updatedAt": "2026-12-27T05:59:50.933Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1657,6 +1657,54 @@
           "midletClass": "GloftTASM",
           "sizeBytes": 1029589,
           "sha256": "aaf60712d2f1ed39ddb7f175561a4de0506509dfece4f05e507af87f64ba52b3"
+        }
+      ]
+    },
+    {
+      "id": "the-amazing-spider-man-2",
+      "title": "The Amazing Spider Man 2",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Be the hero. Save New York.",
+      "vendor": "Gameloft SA",
+      "category": "Adventure",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 82,
+      "releaseYear": 2014,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Be the hero. Save New York.",
+      "accentColor": "#cc3f3f",
+      "description": "Become the Amazing Spider-Man in this non-stop action, open-world adventure, and face the web-slinger’s greatest challenge in the official mobile game for The Amazing Spider-Man 2 film! New York is under threat from a city-wide gang war and only Spider-Man can stop it! Standing in his way is Electro and other nefarious villains. Can Spider-Man restore order and safety to the Big Apple?!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/the-amazing-spider-man-2.png",
+      "bannerUrl": "assets/banners/the-amazing-spider-man-2.jpg",
+      "screenshots": [
+        "assets/banners/the-amazing-spider-man-2.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/TheAmazingSpiderMan2_SonyEricsson_K800i_EN_IGP_EU_104.jar",
+          "fileName": "TheAmazingSpiderMan2_SonyEricsson_K800i_EN_IGP_EU_104.jar",
+          "version": "1.0.4",
+          "midletClass": "GloftAS2M",
+          "sizeBytes": 2254597,
+          "sha256": "91dc4aa9b8e719984a9350fe2e5cd1557936294ecc589ebb4932da2e9a1ccc86"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/TheAmazingSpiderMan2_Nokia_C3_00_EN_IGP_EU_103.jar",
+          "fileName": "TheAmazingSpiderMan2_Nokia_C3_00_EN_IGP_EU_103.jar",
+          "version": "1.0.3",
+          "midletClass": "GloftAS2M",
+          "sizeBytes": 1394669,
+          "sha256": "7de06e3606f34e201e198b2185df9ce29363fbcbe257e39e7789dafee91e2f23"
         }
       ]
     }
