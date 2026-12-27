@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:13:40.913Z",
+  "updatedAt": "2026-12-27T08:17:31.642Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2029,6 +2029,82 @@
           "midletClass": "GloftASP3",
           "sizeBytes": 376637,
           "sha256": "a9fa679d61fdb31ac451875388bbead9de690b9961b53af0fd1e124e6e9d1d97"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-3-street-rules-3d",
+      "title": "Asphalt 3: Street Rules 3D",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "No speed limits. Just street rules.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.7,
+      "ratingCount": 63,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "No speed limits. Just street rules.",
+      "accentColor": "#79de31",
+      "description": "Asphalt 3: Street Rules 3D is rocketing onto your mobile phone! The third installment of the most famous mobile phone racing game throws you right into the heart of the underground racing world. Take the wheel of your dream car or bike and make a name for yourself at the 4 corners of the world in amazing 3D surroundings. Force your opponents off the road and avoid the police roadblocks to attract TV helicopters filming your exploits live!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-3-street-rules-3d.png",
+      "bannerUrl": "assets/banners/asphalt-3-street-rules-3d.png",
+      "screenshots": [
+        "assets/banners/asphalt-3-street-rules-3d.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Asphalt3_3D_NokiaN71_N73_N75_N93_ML_IGP_115_N81_N82.jar",
+          "fileName": "Asphalt3_3D_NokiaN71_N73_N75_N93_ML_IGP_115_N81_N82.jar",
+          "version": "1.1.5",
+          "midletClass": "GloftA33D",
+          "sizeBytes": 1160265,
+          "sha256": "ccb9e9cdbc838296b0f0dca84490ad7eefbfb38253af1a0a47696cda576009d7"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-3-street-rules-3d-hd",
+      "title": "Asphalt 3: Street Rules 3D HD",
+      "platform": "symbian",
+      "linkedJ2meId": "asphalt-3-street-rules-3d",
+      "subtitle": "No speed limits. Just street rules.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.7,
+      "ratingCount": 63,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "No speed limits. Just street rules.",
+      "accentColor": "#79de31",
+      "description": "Asphalt 3: Street Rules 3D is rocketing onto your mobile phone! The third installment of the most famous mobile phone racing game throws you right into the heart of the underground racing world. Take the wheel of your dream car or bike and make a name for yourself at the 4 corners of the world in amazing 3D surroundings. Force your opponents off the road and avoid the police roadblocks to attract TV helicopters filming your exploits live!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-3-street-rules-3d.png",
+      "bannerUrl": "assets/banners/asphalt-3-street-rules-3d.png",
+      "screenshots": [
+        "assets/banners/asphalt-3-street-rules-3d.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/Asphalt3_3D_Nokia_N95_EN_NONIGP_103_SSigned_N81_N82_N96.SISX",
+          "fileName": "Asphalt3_3D_Nokia_N95_EN_NONIGP_103_SSigned_N81_N82_N96.SISX",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 5213280,
+          "sha256": "48396d944ec6d52240da03a350e4be7db1b9487408b5573635cb621e9c026858"
         }
       ]
     }
