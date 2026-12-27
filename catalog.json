@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T06:09:15.136Z",
+  "updatedAt": "2026-12-27T06:16:22.810Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1743,6 +1743,44 @@
           "midletClass": "SpiderMan",
           "sizeBytes": 286948,
           "sha256": "fd38b73afc712aec02fd40efda70ad0846c9a246c0ece780ea700d312b93faf7"
+        }
+      ]
+    },
+    {
+      "id": "the-amazing-spider-man-webslinger",
+      "title": "The Amazing Spider-Man Webslinger",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Tap the rhythm, rule the skyline.",
+      "vendor": "Hands-On Mobile",
+      "category": "Arcade",
+      "ageRating": "12+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 12,
+      "releaseYear": 2006,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Tap the rhythm, rule the skyline.",
+      "accentColor": "#d62f2f",
+      "description": "Spider-Man Webslinger is based on everybody's favourite arachna-human superhero, but instead of routine jump'n'run action, Hands On have focused on the fun bits. The web slinging.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/the-amazing-spider-man-webslinger.png",
+      "bannerUrl": "assets/banners/the-amazing-spider-man-webslinger.jpg",
+      "screenshots": [
+        "assets/banners/the-amazing-spider-man-webslinger.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Spider-ManWebslinger_s40v3a.jar",
+          "fileName": "Spider-ManWebslinger_s40v3a.jar",
+          "version": "0.1.34",
+          "midletClass": "SpidermanPursuit",
+          "sizeBytes": 237071,
+          "sha256": "86847f560ef551c73f7dd6d2fa0be9ec31fdcce642e45a35e89cb7cfdbff1d0f"
         }
       ]
     }
