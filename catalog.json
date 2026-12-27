@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:54:37.690Z",
+  "updatedAt": "2026-12-27T15:55:56.947Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2542,7 +2542,7 @@
     },
     {
       "id": "need-for-speed-carbon",
-      "title": "Need For Speed Carbon",
+      "title": "Need For Speed: Carbon",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "Own the city, rule the canyon",
