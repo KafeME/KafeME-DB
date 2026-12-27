@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:49:51.627Z",
+  "updatedAt": "2026-12-27T15:54:37.690Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2585,6 +2585,54 @@
           "midletClass": "RMIDlet",
           "sizeBytes": 315089,
           "sha256": "cec64788daf3a9dc238966ddc047847c4413179fe8bc1ccd5ba50f008ec3fd83"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-pro-street",
+      "title": "Need for Speed: Pro Street",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Do Not Ignore.",
+      "vendor": "Electronic Arts",
+      "category": "Action",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 39,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Do Not Ignore.",
+      "accentColor": "#558039",
+      "description": "The groundbreaking franchise explodes out of the underground and goes legit! Steel yourself to withstand the pressures of street racing, build the ultimate race machine and pit your skills and reputation against the world's best street racers. It's no longer enough to rule your neighbourhood - it's time to dominate on a global stage and leave your opponents in a trail of smoking rubber and exhaust fumes. Need For Speed ProStreet - where high speed and unbridled adrenaline collide.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-pro-street.png",
+      "bannerUrl": "assets/banners/need-for-speed-pro-street.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-pro-street.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/electronicarts_needforspeedprostreet_en_SonyEricsson_K800i_v7_0_89.jar",
+          "fileName": "electronicarts_needforspeedprostreet_en_SonyEricsson_K800i_v7_0_89.jar",
+          "version": "7.0.89",
+          "midletClass": "game.MonkeyApp",
+          "sizeBytes": 669113,
+          "sha256": "a206e8819698b09255e95d10055f79ec4f670fe7edd4f9cad395ccb6ef2ae2d6"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NeedforSpeedProStreet_NokiaC3.jar",
+          "fileName": "NeedforSpeedProStreet_NokiaC3.jar",
+          "version": "4.21.28",
+          "midletClass": "game.MonkeyApp",
+          "sizeBytes": 341126,
+          "sha256": "2fdf44e6c556064b59f8a5d2fe46ef0a5deeede5d2a826cf91a70d870eac4c55"
         }
       ]
     }
