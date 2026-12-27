@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T11:22:23.300Z",
+  "updatedAt": "2026-12-27T11:31:47.141Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2297,6 +2297,54 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 3124696,
           "sha256": "a7714dd2b75b0923036d41cd5266876c108c1cd08ccc836e6aa24719821152e1"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need For Speed: Most Wanted",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "One city. No rules. All speed.",
+      "vendor": "Electronic Arts",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.6,
+      "ratingCount": 63,
+      "releaseYear": 2014,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "One city. No rules. All speed.",
+      "accentColor": "#dbdbdb",
+      "description": "Buckle up, hit the gas and hold on tight; you’re in for the ride of your life. Outrun cops and outsmart rivals in the most dangerous Need for Speed yet. Do you dare to be the Most Wanted? Evade a relentless police force and clash with street racers as you race and chase in some of the world’s most exciting cars. Feel the intensity and prove your racing skills in nonstop competition. In this world, there can only be one Most Wanted.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-most-wanted.png",
+      "bannerUrl": "assets/banners/need-for-speed-most-wanted.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-most-wanted.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/needforspeedmostwanted_en_nokia300_W150i.jar",
+          "fileName": "needforspeedmostwanted_en_nokia300_W150i.jar",
+          "version": "0.0.12",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 1532546,
+          "sha256": "a9f6c4204c2904808a189f5f8a10b39c9d33114b616db659dc3f10b053566716"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/needforspeedmostwanted_en_nokia302.jar",
+          "fileName": "needforspeedmostwanted_en_nokia302.jar",
+          "version": "0.0.12",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 1537749,
+          "sha256": "08923cd3871cd4b29efe77cdfeadef515d8fd9706e8429230578f11030e8251b"
         }
       ]
     }
