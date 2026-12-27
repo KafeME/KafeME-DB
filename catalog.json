@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:17:31.642Z",
+  "updatedAt": "2026-12-27T08:22:01.211Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1948,7 +1948,7 @@
     },
     {
       "id": "asphalt-urban-gt-2-3d",
-      "title": "Asphalt: Urban GT 2 3D",
+      "title": "Asphalt: Urban GT 2 HD",
       "platform": "symbian",
       "linkedJ2meId": "asphalt-urban-gt-2",
       "subtitle": "Prepare for the ride of your life",
