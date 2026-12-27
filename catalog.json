@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T10:57:21.541Z",
+  "updatedAt": "2026-12-27T11:08:01.203Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2253,10 +2253,10 @@
       ]
     },
     {
-      "id": "need-for-speed-undercover",
-      "title": "Need for Speed: Undercover",
-      "platform": "symbian",
-      "linkedJ2meId": "need-for-speed-undercover",
+      "id": "need-for-speed-undercover-velocity",
+      "title": "Need for Speed: Undercover Velocity",
+      "platform": "j2me",
+      "linkedJ2meId": null,
       "subtitle": "Trust no one. Outrun everyone.",
       "vendor": "Electronic Arts",
       "category": "Racing",
@@ -2272,7 +2272,7 @@
       "accentColor": "#e8ab1c",
       "description": "Rule the Streets in Need for Speed: Undercover. Hit the gas to race against ruthless gangs running an International crime ring. But watch your back. The thugz aren't your only enemies. Win races to gain street cred and fill your garage with killer cars, like the Porsche 911. Reach the finish line first in circuit races. Bust up the city in bounty challenges. Show your skillz for a shot at gang leaders. Choose between Career or Quick Race mode. Brakes are optional in Need for Speed: Undercover.",
       "whatsNew": "",
-      "iconUrl": "assets/icons/need-for-speed-undercover.png",
+      "iconUrl": "assets/icons/need-for-speed-undercover-velocity.png",
       "bannerUrl": "assets/banners/need-for-speed-undercover.png",
       "screenshots": [
         "assets/banners/need-for-speed-undercover.png"
@@ -2281,12 +2281,22 @@
         {
           "resolution": "240x320",
           "orientation": "portrait",
-          "path": "Roms/Symbian/NeedforSpeedUndercover_sy9s60_efigs_v17_0_14_N95.sis",
-          "fileName": "NeedforSpeedUndercover_sy9s60_efigs_v17_0_14_N95.sis",
-          "version": "N95",
-          "midletClass": "SYMBIAN",
-          "sizeBytes": 3124696,
-          "sha256": "a7714dd2b75b0923036d41cd5266876c108c1cd08ccc836e6aa24719821152e1"
+          "path": "Roms/Portrait/nfs_velocity_n95_byharpreet.jar",
+          "fileName": "nfs_velocity_n95_byharpreet.jar",
+          "version": "1.0.0",
+          "midletClass": "com.ea.nfsmw2.MonkeyApp",
+          "sizeBytes": 1152032,
+          "sha256": "8f33d754eb94c620db219a413012c32f684a9938ac8a4657d84af83b7458c09a"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/nfs_velocity_e61_byharpreet.jar",
+          "fileName": "nfs_velocity_e61_byharpreet.jar",
+          "version": "1.0.0",
+          "midletClass": "com.ea.nfsmw2.MonkeyApp",
+          "sizeBytes": 1035409,
+          "sha256": "eb4a4315a3bd965f059718a66ab078b4354d932e515c31ed47deafa42cbe06b2"
         }
       ]
     }
