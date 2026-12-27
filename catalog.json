@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:50:34.677Z",
+  "updatedAt": "2026-12-27T10:57:21.541Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2249,6 +2249,44 @@
           "midletClass": "GloftASP6",
           "sizeBytes": 1058176,
           "sha256": "f5fbc2ee8dd010a7a52cb9a7dccd8b4a5bf0cd4653b65ea14af44b45ee4a1a77"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-undercover",
+      "title": "Need for Speed: Undercover",
+      "platform": "symbian",
+      "linkedJ2meId": "need-for-speed-undercover",
+      "subtitle": "Trust no one. Outrun everyone.",
+      "vendor": "Electronic Arts",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 52,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Trust no one. Outrun everyone.",
+      "accentColor": "#e8ab1c",
+      "description": "Rule the Streets in Need for Speed: Undercover. Hit the gas to race against ruthless gangs running an International crime ring. But watch your back. The thugz aren't your only enemies. Win races to gain street cred and fill your garage with killer cars, like the Porsche 911. Reach the finish line first in circuit races. Bust up the city in bounty challenges. Show your skillz for a shot at gang leaders. Choose between Career or Quick Race mode. Brakes are optional in Need for Speed: Undercover.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-undercover.png",
+      "bannerUrl": "assets/banners/need-for-speed-undercover.png",
+      "screenshots": [
+        "assets/banners/need-for-speed-undercover.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/NeedforSpeedUndercover_sy9s60_efigs_v17_0_14_N95.sis",
+          "fileName": "NeedforSpeedUndercover_sy9s60_efigs_v17_0_14_N95.sis",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 3124696,
+          "sha256": "a7714dd2b75b0923036d41cd5266876c108c1cd08ccc836e6aa24719821152e1"
         }
       ]
     }
