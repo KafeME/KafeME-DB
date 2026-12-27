@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T11:13:10.569Z",
+  "updatedAt": "2026-12-27T11:19:01.375Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1829,44 +1829,6 @@
           "midletClass": "GloftSMIM",
           "sizeBytes": 1198635,
           "sha256": "fea2400e6c05fbaee8a13bc960f8b711de2ecea1f6dcc7462721cc17228c1cc3"
-        }
-      ]
-    },
-    {
-      "id": "asphalt-urbangt",
-      "title": "Asphalt: Urban GT",
-      "platform": "j2me",
-      "linkedJ2meId": null,
-      "subtitle": "Own every city street.",
-      "vendor": "Gameloft SA",
-      "category": "Racing",
-      "ageRating": "4+",
-      "nsfw": false,
-      "rating": 4,
-      "ratingCount": 26,
-      "releaseYear": 2004,
-      "language": "EN",
-      "featured": false,
-      "featuredTag": "FEATURED",
-      "featuredHeadline": "Own every city street.",
-      "accentColor": "#ffd500",
-      "description": "Race through traffic, including police and opponents' vehicles, on awesome urban circuits (New York, Paris, Miami, Cuba, Las Vegas, and Hong Kong) or in truly outlandish places (an airport, the Chernobyl power plant or a US speedway). With the cash you win after each race, buy luxury sports cars, choosing from a range of models from the most prestigious car manufacturers.",
-      "whatsNew": "",
-      "iconUrl": "assets/icons/asphalt-urbangt.png",
-      "bannerUrl": "assets/banners/asphalt-urbangt.png",
-      "screenshots": [
-        "assets/banners/asphalt-urbangt.png"
-      ],
-      "variants": [
-        {
-          "resolution": "240x320",
-          "orientation": "portrait",
-          "path": "Roms/Portrait/Asphalt-UrbanGT_s40v3a.jar",
-          "fileName": "Asphalt-UrbanGT_s40v3a.jar",
-          "version": "1.0.1",
-          "midletClass": "cMIDlet",
-          "sizeBytes": 256562,
-          "sha256": "df6d4ed64e06af8ac33bb31c7deda981b5cb729f6aef7ca7c5a3e3b7aad32977"
         }
       ]
     },
