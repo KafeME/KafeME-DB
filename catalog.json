@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T08:06:50.961Z",
+  "updatedAt": "2026-12-27T08:13:40.913Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2019,6 +2019,16 @@
           "midletClass": "GloftASP3",
           "sizeBytes": 339378,
           "sha256": "2f6e2c4da1d0ba8359ff701d1da3e96d175978b749b7d2629e6455de1b922504"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/Asphalt3_Nokia_E71_ML_IGPL_100.jar",
+          "fileName": "Asphalt3_Nokia_E71_ML_IGPL_100.jar",
+          "version": "1.0.0",
+          "midletClass": "GloftASP3",
+          "sizeBytes": 376637,
+          "sha256": "a9fa679d61fdb31ac451875388bbead9de690b9961b53af0fd1e124e6e9d1d97"
         }
       ]
     }
