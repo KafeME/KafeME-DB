@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:06:21.697Z",
+  "updatedAt": "2026-12-27T15:28:28.319Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2441,6 +2441,54 @@
           "midletClass": "GloftASGM",
           "sizeBytes": 1117647,
           "sha256": "82a529ce57ad0b20620e51cf13aa4d44d02b6f254054a91da52339a88ffcb665"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-the-run",
+      "title": "Need for Speed The Run",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Race for your life.",
+      "vendor": "Electronic Arts",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.6,
+      "ratingCount": 55,
+      "releaseYear": 2011,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Race for your life.",
+      "accentColor": "#f5c73d",
+      "description": "Race for your life from San Francisco to New York! No speed limits. No rules. No allies. Unlock and upgrade up to 7 fearsome cars and kick asphalt across 7 intense racing environments from coast-to-coast. Jump into the driver’s seat in Quick Race or push it to the limit in The Run. Watch out for Police pursuits - and Mob takedowns. Punch it with a boost of Nitrous when you need it, because you’ll need whatever it takes to survive. Can you make it to the finish line?",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-the-run.png",
+      "bannerUrl": "assets/banners/need-for-speed-the-run.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-the-run.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/needforspeedtherun_en_SonyEricssonK770i_K800i.jar",
+          "fileName": "needforspeedtherun_en_SonyEricssonK770i_K800i.jar",
+          "version": "4.8.27",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 1260645,
+          "sha256": "628cacf25c392c05bb074262e6e634c6082c21aee9709d91c1c9f325897f1a2a"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NeedforSpeedTheRun_NokiaX2-01.jar",
+          "fileName": "NeedforSpeedTheRun_NokiaX2-01.jar",
+          "version": "4.3.97",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 578776,
+          "sha256": "39a1d1326cce7edaeb42afafd5d14eebf7430f84dd0969dd8d35ae721b9f48bc"
         }
       ]
     }
