@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T07:08:49.525Z",
+  "updatedAt": "2026-12-27T07:10:29.455Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1872,7 +1872,7 @@
     },
     {
       "id": "asphalt-urban-gt-3d",
-      "title": "Asphalt Urban GT 3D",
+      "title": "Asphalt: Urban GT 3D",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "3D nitro, cops, and speed.",
