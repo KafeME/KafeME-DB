@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T15:32:08.258Z",
+  "updatedAt": "2026-12-27T15:49:51.627Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2537,6 +2537,54 @@
           "midletClass": "com.ea.nfs10.MonkeyApp",
           "sizeBytes": 836634,
           "sha256": "b2cd033ca7820f72d53b1b5ca3d0a93f118a64141deb072d0aa7e0d45dea2d73"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-carbon",
+      "title": "Need For Speed Carbon",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Own the city, rule the canyon",
+      "vendor": "Electronic Arts",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4,
+      "ratingCount": 23,
+      "releaseYear": 2006,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Own the city, rule the canyon",
+      "accentColor": "#0a84ff",
+      "description": "Gather your crew, blast down city streets and confront rival gangs, making a joke of their lap times with a searing display of speed and drift. But watch your back as other gangs try to muscle in and crash your party. Then test your mettle as you take on-the-edge racing to the mountains in a high-octane duel with the rival boss to own the city and win sweet new rides. It all ends, one way or another, on the twisted and unforgiving hairpins of the Canyon.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-carbon.png",
+      "bannerUrl": "assets/banners/need-for-speed-carbon.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-carbon.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/NeedForSpeedCarbon_Nokia_6210Navigator_en_v1_2_4_N96_N82_N81_N95.jar",
+          "fileName": "NeedForSpeedCarbon_Nokia_6210Navigator_en_v1_2_4_N96_N82_N81_N95.jar",
+          "version": "1.2.4",
+          "midletClass": "RMIDlet",
+          "sizeBytes": 408874,
+          "sha256": "9ee7843e5eb06aad67aacbb4cb0640635c2ca26bb9f9e117fffbfe0cad91a783"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NEEDFORSPEEDCARBON_E72.jar",
+          "fileName": "NEEDFORSPEEDCARBON_E72.jar",
+          "version": "4.13.18",
+          "midletClass": "RMIDlet",
+          "sizeBytes": 315089,
+          "sha256": "cec64788daf3a9dc238966ddc047847c4413179fe8bc1ccd5ba50f008ec3fd83"
         }
       ]
     }
