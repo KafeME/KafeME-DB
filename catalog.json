@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T07:03:27.123Z",
+  "updatedAt": "2026-12-27T07:04:46.250Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1834,7 +1834,7 @@
     },
     {
       "id": "asphalt-urbangt",
-      "title": "Asphalt: UrbanGT",
+      "title": "Asphalt: Urban GT",
       "platform": "j2me",
       "linkedJ2meId": null,
       "subtitle": "Own every city street.",
