@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T07:11:45.217Z",
+  "updatedAt": "2026-12-27T07:29:10.963Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1905,6 +1905,82 @@
           "midletClass": "Asphalt3D",
           "sizeBytes": 347678,
           "sha256": "6bc9122e10e1f6a02d02422a972d8ea3bc15c6f0fe675708a890e3e2b86b68be"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-urban-gt-2",
+      "title": "Asphalt: Urban GT 2",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Prepare for the ride of your life",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.3,
+      "ratingCount": 53,
+      "releaseYear": 2005,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Prepare for the ride of your life",
+      "accentColor": "#f0d8d8",
+      "description": "Asphalt: Urban GT makes a thunderous return on your mobile phone! Discover a thrilling collection of dream cars straight from the most prestigious manufacturers now with powerful motorcycles too! Jazz up your race car any way you want and show your style on various racing circuits in the world’s most famous cities as your radio pumps Moby's hit \"Lift Me Up.\" But don’t forget that you’re there for just one thing the race. The only way you’ll impress the gorgeous girls you’ll meet along the way (played by the lovely Pussycat Dolls) is by winning the top podium spots in the down and dirty crush of steel. Asphalt: Urban GTTM 2 forces the racing game genre up into the corner. Sheer action waits for you around each bend, so prepare your nerves and get ready to face the spectacular pile-ups that will heighten the excitement of each race... but only if you manage to withstand the pressure from the cops who will stop at nothing to chase you down with their cars and choppers!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-urban-gt-2.png",
+      "bannerUrl": "assets/banners/asphalt-urban-gt-2.png",
+      "screenshots": [
+        "assets/banners/asphalt-urban-gt-2.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/Asphalt2_NOKIA_N73_EN_DE_ES_FR_IT_BR_IGP_102.jar",
+          "fileName": "Asphalt2_NOKIA_N73_EN_DE_ES_FR_IT_BR_IGP_102.jar",
+          "version": "1.0.2",
+          "midletClass": "GloftASP2",
+          "sizeBytes": 319368,
+          "sha256": "54365e13ae8ab624a220758e82beca0fefb9b7971df85d78dce08cba12984432"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-urban-gt-2-3d",
+      "title": "Asphalt: Urban GT 2 3D",
+      "platform": "symbian",
+      "linkedJ2meId": "asphalt-urban-gt-2",
+      "subtitle": "Prepare for the ride of your life",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.3,
+      "ratingCount": 53,
+      "releaseYear": 2005,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Prepare for the ride of your life",
+      "accentColor": "#f0d8d8",
+      "description": "Asphalt: Urban GT makes a thunderous return on your mobile phone! Discover a thrilling collection of dream cars straight from the most prestigious manufacturers now with powerful motorcycles too! Jazz up your race car any way you want and show your style on various racing circuits in the world’s most famous cities as your radio pumps Moby's hit \"Lift Me Up.\" But don’t forget that you’re there for just one thing the race. The only way you’ll impress the gorgeous girls you’ll meet along the way (played by the lovely Pussycat Dolls) is by winning the top podium spots in the down and dirty crush of steel. Asphalt: Urban GTTM 2 forces the racing game genre up into the corner. Sheer action waits for you around each bend, so prepare your nerves and get ready to face the spectacular pile-ups that will heighten the excitement of each race... but only if you manage to withstand the pressure from the cops who will stop at nothing to chase you down with their cars and choppers!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-urban-gt-2.png",
+      "bannerUrl": "assets/banners/asphalt-urban-gt-2.png",
+      "screenshots": [
+        "assets/banners/asphalt-urban-gt-2.png"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/Asphalt2_3D_NokiaN95(8GB)_ML_NONIGP_101_signed_N96.sisx",
+          "fileName": "Asphalt2_3D_NokiaN95(8GB)_ML_NONIGP_101_signed_N96.sisx",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 2268692,
+          "sha256": "d55bb082f53deb40b3b4d9f7440b7eb7b7087a648eabc8c8c9cdf1b8aa756b40"
         }
       ]
     }
