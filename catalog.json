@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T11:53:06.913Z",
+  "updatedAt": "2026-12-27T15:06:21.697Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2393,6 +2393,54 @@
           "midletClass": "com.ea.nfs10.MonkeyApp",
           "sizeBytes": 1012049,
           "sha256": "6c114bfcbbe98ea087f5adf43dfd1a4aacb3385f35ed4eb7ef5d90eabd2807ba"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-nitro",
+      "title": "Asphalt Nitro",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Street Racing Unleashed.",
+      "vendor": "Gameloft SA",
+      "category": "Racing",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.6,
+      "ratingCount": 52,
+      "releaseYear": 2015,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Street Racing Unleashed.",
+      "accentColor": "#0a84ff",
+      "description": "Get ready for the most intense racing game on mobile that offers the most polished graphics and a unique realistic physics engine. Take control of luxury licensed cars in breathtaking environments that you will need to tame with the most crazy stunts you can pull off! Fire up your Nitro to be the first to cross the finish line!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/asphalt-nitro.png",
+      "bannerUrl": "assets/banners/asphalt-nitro.jpg",
+      "screenshots": [
+        "assets/banners/asphalt-nitro.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/AsphaltNitro_SonyEricsson_K800i_J108a_EN_IGP_EU_117.jar",
+          "fileName": "AsphaltNitro_SonyEricsson_K800i_J108a_EN_IGP_EU_117.jar",
+          "version": "1.1.7",
+          "midletClass": "GloftASGM",
+          "sizeBytes": 2136505,
+          "sha256": "a96827c5c6539bcaff2d7d23f8bad0cf1dafd8d421af38f97664a25c49fcd9cf"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/AsphaltNitro_Nokia_E71_EN_IGP_EU_115.jar",
+          "fileName": "AsphaltNitro_Nokia_E71_EN_IGP_EU_115.jar",
+          "version": "1.1.5",
+          "midletClass": "GloftASGM",
+          "sizeBytes": 1117647,
+          "sha256": "82a529ce57ad0b20620e51cf13aa4d44d02b6f254054a91da52339a88ffcb665"
         }
       ]
     }
