@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-26T17:42:15.616Z",
+  "updatedAt": "2026-12-27T01:57:17.279Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -1495,7 +1495,7 @@
       "linkedJ2meId": null,
       "subtitle": "The greatest battle lies within",
       "vendor": "Sony Pictures",
-      "category": "Action",
+      "category": "Adventure",
       "ageRating": "12+",
       "nsfw": false,
       "rating": 4.8,
