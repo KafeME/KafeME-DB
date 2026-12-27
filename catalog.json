@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T11:31:47.141Z",
+  "updatedAt": "2026-12-27T11:51:20.403Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2345,6 +2345,54 @@
           "midletClass": "com.ea.nfs10.MonkeyApp",
           "sizeBytes": 1537749,
           "sha256": "08923cd3871cd4b29efe77cdfeadef515d8fd9706e8429230578f11030e8251b"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-hot-pursuit-bonus-edition",
+      "title": "Need for Speed Hot Pursuit Bonus Edition",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Which side are you on?",
+      "vendor": "Electronic Arts Inc. by dedomil.net",
+      "category": "Racing",
+      "ageRating": "9+",
+      "nsfw": false,
+      "rating": 4.3,
+      "ratingCount": 52,
+      "releaseYear": 2010,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Which side are you on?",
+      "accentColor": "#e01052",
+      "description": "Feel the rush of the escape or the thrill of the takedown! Outrun the law or stop racers cold in up to 8 supercars like the Pagani Zonda Cinque and the Lamborghini Gallardo LP 560-4 Spyder across 24 day-and-night tracks. Earn Bounty to upgrade your ride – buy bonuses to get the upper hand. Bring the heat with Need for Speed Hot Pursuit Bonus edition!",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/need-for-speed-hot-pursuit-bonus-edition.png",
+      "bannerUrl": "assets/banners/need-for-speed-hot-pursuit-bonus-edition.jpg",
+      "screenshots": [
+        "assets/banners/need-for-speed-hot-pursuit-bonus-edition.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/NeedForSpeedHotPursuitBonusEdition_K800i.jar",
+          "fileName": "NeedForSpeedHotPursuitBonusEdition_K800i.jar",
+          "version": "4.16.3",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 1630383,
+          "sha256": "3affe9c3f8055bcf630ecdaf8f58b304cf636ce05de52eeb9de710439da95df2"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/NeedForSpeedHotPursuitBonusEdition_E72.jar",
+          "fileName": "NeedForSpeedHotPursuitBonusEdition_E72.jar",
+          "version": "4.17.87",
+          "midletClass": "com.ea.nfs10.MonkeyApp",
+          "sizeBytes": 1012049,
+          "sha256": "6c114bfcbbe98ea087f5adf43dfd1a4aacb3385f35ed4eb7ef5d90eabd2807ba"
         }
       ]
     }
