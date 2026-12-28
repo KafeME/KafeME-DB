@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-28T04:06:58.263Z",
+  "updatedAt": "2026-12-28T04:15:34.658Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2719,6 +2719,82 @@
           "midletClass": "SYMBIAN",
           "sizeBytes": 2559084,
           "sha256": "ed1a6a7541c45dc9ca9660936b3de5e3658e67c70cfc2c7b97c853a878262e22"
+        }
+      ]
+    },
+    {
+      "id": "fifa-09",
+      "title": "FIFA 09",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Let's FIFA 09.",
+      "vendor": "Electronic Arts",
+      "category": "Sports",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.3,
+      "ratingCount": 45,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Let's FIFA 09.",
+      "accentColor": "#b33b61",
+      "description": "Step onto the pitch in EA SPORTS FIFA 09! Pass, tackle and shoot your way to victory with a game that delivers real football action. Control the action with new Side-On View and beat defenders with precision passing. Execute perfect 1-2 passes, crosses and triangle pass plays. Set up spectacular headers and volleys. Choose Season Mode or beat the odds in Challenge Mode.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/fifa-09.png",
+      "bannerUrl": "assets/banners/fifa-09.jpg",
+      "screenshots": [
+        "assets/banners/fifa-09.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/fifa09_en_fr_SonyEricssonC905.jar",
+          "fileName": "fifa09_en_fr_SonyEricssonC905.jar",
+          "version": "4.4.21",
+          "midletClass": "ProjectMain",
+          "sizeBytes": 738854,
+          "sha256": "c186b4bc56f041e22f9dfc02a5eb91ff46aa53419d067de6689d4694844a42ff"
+        }
+      ]
+    },
+    {
+      "id": "fifa-09-hd",
+      "title": "FIFA 09 HD",
+      "platform": "symbian",
+      "linkedJ2meId": "fifa-09",
+      "subtitle": "Let's FIFA 09.",
+      "vendor": "Electronic Arts",
+      "category": "Sports",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.3,
+      "ratingCount": 45,
+      "releaseYear": 2008,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Let's FIFA 09.",
+      "accentColor": "#b33b61",
+      "description": "Step onto the pitch in EA SPORTS FIFA 09! Pass, tackle and shoot your way to victory with a game that delivers real football action. Control the action with new Side-On View and beat defenders with precision passing. Execute perfect 1-2 passes, crosses and triangle pass plays. Set up spectacular headers and volleys. Choose Season Mode or beat the odds in Challenge Mode.",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/fifa-09.png",
+      "bannerUrl": "assets/banners/fifa-09.jpg",
+      "screenshots": [
+        "assets/banners/fifa-09.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/fifa09_s9_1_0_1_efigs.sis",
+          "fileName": "fifa09_s9_1_0_1_efigs.sis",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 2913712,
+          "sha256": "d2c380a9b3c81cd8ec3d441cf8cbb1faf91c9089d7cf3c43da47e8b98c6a47c3"
         }
       ]
     }
