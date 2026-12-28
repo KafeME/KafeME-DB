@@ -3,7 +3,7 @@
   "storeName": "KafeME Store",
   "repository": "KafeME/KafeME-DB",
   "branch": "main",
-  "updatedAt": "2026-12-27T16:02:38.200Z",
+  "updatedAt": "2026-12-28T04:06:58.263Z",
   "games": [
     {
       "id": "assassins-creed",
@@ -2633,6 +2633,92 @@
           "midletClass": "game.MonkeyApp",
           "sizeBytes": 341126,
           "sha256": "2fdf44e6c556064b59f8a5d2fe46ef0a5deeede5d2a826cf91a70d870eac4c55"
+        }
+      ]
+    },
+    {
+      "id": "fifa-08",
+      "title": "FIFA 08",
+      "platform": "j2me",
+      "linkedJ2meId": null,
+      "subtitle": "Can You FIFA 08?",
+      "vendor": "Electronic Arts",
+      "category": "Action",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Can You FIFA 08?",
+      "accentColor": "#9c384a",
+      "description": "Face the biggest test in football and come out on top with FIFA 08. Bringing home the silverware is harder than ever before as you make critical selection decisions and battle bookings, injuries and fatigue to produce a winning team. Defeat the toughest opposition with your in-form players - overpowering teams with quick movement off the ball and a change of pace in attack. Select from fully-licensed teams, raise your game with the help of the crowd and start your quest for glory",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/fifa-08.png",
+      "bannerUrl": "assets/banners/fifa-08.jpg",
+      "screenshots": [
+        "assets/banners/fifa-08.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Portrait/FIFA08N95.jar",
+          "fileName": "FIFA08N95.jar",
+          "version": "4.9.14",
+          "midletClass": "FIFA2008",
+          "sizeBytes": 464682,
+          "sha256": "6a07b647b9d2ee35203c06907179b3bcede0ba28ab173f6c454f7e93f7e06098"
+        },
+        {
+          "resolution": "320x240",
+          "orientation": "landscape",
+          "path": "Roms/Landscape/FIFA08E61.jar",
+          "fileName": "FIFA08E61.jar",
+          "version": "4.9.49",
+          "midletClass": "FIFA2008",
+          "sizeBytes": 457771,
+          "sha256": "1ee3e6bb1d25c25b81da764879cc6b6bacb09e3e26ebc67060b9fd0d8d6a64cb"
+        }
+      ]
+    },
+    {
+      "id": "fifa-08-hd",
+      "title": "FIFA 08 HD",
+      "platform": "symbian",
+      "linkedJ2meId": "fifa-08",
+      "subtitle": "Can You FIFA 08?",
+      "vendor": "Electronic Arts",
+      "category": "Action",
+      "ageRating": "4+",
+      "nsfw": false,
+      "rating": 4.8,
+      "ratingCount": 500,
+      "releaseYear": 2007,
+      "language": "EN",
+      "featured": false,
+      "featuredTag": "FEATURED",
+      "featuredHeadline": "Can You FIFA 08?",
+      "accentColor": "#9c384a",
+      "description": "Face the biggest test in football and come out on top with FIFA 08. Bringing home the silverware is harder than ever before as you make critical selection decisions and battle bookings, injuries and fatigue to produce a winning team. Defeat the toughest opposition with your in-form players - overpowering teams with quick movement off the ball and a change of pace in attack. Select from fully-licensed teams, raise your game with the help of the crowd and start your quest for glory",
+      "whatsNew": "",
+      "iconUrl": "assets/icons/fifa-08.png",
+      "bannerUrl": "assets/banners/fifa-08.jpg",
+      "screenshots": [
+        "assets/banners/fifa-08.jpg"
+      ],
+      "variants": [
+        {
+          "resolution": "240x320",
+          "orientation": "portrait",
+          "path": "Roms/Symbian/fifa08en_N95.sis",
+          "fileName": "fifa08en_N95.sis",
+          "version": "N95",
+          "midletClass": "SYMBIAN",
+          "sizeBytes": 2559084,
+          "sha256": "ed1a6a7541c45dc9ca9660936b3de5e3658e67c70cfc2c7b97c853a878262e22"
         }
       ]
     }
